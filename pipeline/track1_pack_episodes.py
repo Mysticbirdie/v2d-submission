@@ -220,6 +220,7 @@ def process_episode(ep_dir: Path, args) -> None:
                         object_rotation=rotation, object_translation=translation,
                         object_scale=np.asarray(scale, np.float32))
     shutil.copy2(find_object_mesh(ep_dir), mesh_out)
+    shutil.rmtree(tmp, ignore_errors=True)   # verts_native+verts ~300-600MB/ep
     rec(ep_dir, "ok",
         f"T={len(frames)} vert_err_mm_mean={np.nanmean(err):.4f} "
         f"max={np.nanmax(err):.4f} object_scale={scale:.6f} "

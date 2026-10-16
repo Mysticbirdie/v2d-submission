@@ -13,15 +13,21 @@ eval → submission).
   DINO setup, and the per-episode driver (SAM2 masks → CARI4D h5 pack →
   SAM-3D mesh + MoGe depth + FoundationPose autoscale → CARI4D
   inference). One JSONL receipt row per episode; stage markers make
-  every stage independently resumable.
+  every stage independently resumable. `track1_pack_episodes.py` adapts
+  the refined bundles to the packer's npz contract;
+  `track1_pull_done.sh` pulls packed inputs for episodes completed in
+  object storage; `track1_stub_episodes.py` writes format-valid
+  placeholder episodes (used only for pipeline-validation submissions,
+  receipt-marked STUB vs REAL).
 - `pipeline/vertex/` — the parallel-lane orchestration used for part of
   the run: a Vertex AI CustomJob image (`Dockerfile` + `entrypoint.sh`)
   that pulls the venv/kit/weights payloads from object storage, claims
   episodes via object-lock CAS, and syncs per-episode outputs back.
   `submit_jobs.py` renders the job templates; `build.sh` builds the
-  image via Cloud Build. Infra identifiers are environment variables
-  (`GCP_PROJECT`, `V2D_GCS_BUCKET`, `VERTEX_SA`, `GCS_BUCKET`) — nothing
-  project-specific is hardcoded.
+  image via Cloud Build; `drip_feed.py` tops up the pending-job pool.
+  Infra identifiers are environment variables (`GCP_PROJECT`,
+  `V2D_GCS_BUCKET`, `VERTEX_SA`, `GCS_BUCKET`, `V2D_RUNNER_IMAGE`) —
+  nothing project-specific is hardcoded.
 - `pipeline/patches/track1_hotfixes_20261015/` — the exact patch set
   applied to NVIDIA's reconstruction code for this run (refinement
   checkpointing, FoundationPose pose-render chunking, geometry-crop
