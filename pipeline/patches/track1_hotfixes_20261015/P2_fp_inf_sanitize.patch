@@ -1,0 +1,25 @@
+--- prep/run_foundationpose_mhr_export.py.pre_p2_patch	2026-10-15 22:57:25.968217096 +0000
++++ prep/run_foundationpose_mhr_export.py	2026-10-15 22:57:26.007220888 +0000
+@@ -560,7 +560,21 @@
+         selection_diagnostics["fp_full_image_iou"].append(float(metric_values["iou"]))
+         selection_diagnostics["fp_tolerant_precision"].append(float(metric_values["precision"]))
+         selection_diagnostics["fp_tolerant_recall"].append(float(metric_values["recall"]))
+-        selection_diagnostics["fp_centroid_distance"].append(float(metric_values["centroid_distance"]))
++        _raw_cd = float(metric_values["centroid_distance"])
++        if not np.isfinite(_raw_cd):
++            if np.isinf(_raw_cd):
++                print(
++                    f"CARI4D_FP_CENTROID_DISTANCE_SANITIZED "
++                    f"frame={len(selection_diagnostics['fp_centroid_distance'])} "
++                    f"state={state.name} emitted_source={emitted_source.name} "
++                    f"selected_candidate_index={selected_candidate_index} "
++                    f"observed_visible_pixels={metric_values['observed_visible_pixels']} "
++                    f"rendered_visible_pixels={metric_values['rendered_visible_pixels']} "
++                    f"rejection_mask={rejection_mask}",
++                    flush=True,
++                )
++            _raw_cd = float("nan")
++        selection_diagnostics["fp_centroid_distance"].append(_raw_cd)
+         selection_diagnostics["fp_confirmation_count"].append(int(confirmation_count))
+         selection_diagnostics["fp_rejection_mask"].append(int(rejection_mask))
+         selection_diagnostics["fp_reliable"].append(bool(reliable_frame))

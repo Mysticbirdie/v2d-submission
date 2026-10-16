@@ -1,0 +1,11 @@
+--- Utils.py.orig_20261015	2026-10-15 21:45:18.101434015 +0000
++++ Utils.py	2026-10-15 21:45:34.678045817 +0000
+@@ -249,7 +249,7 @@
+   projection_mat = torch.as_tensor(np.stack(projs, axis=0).reshape(-1, 4, 4), device='cuda', dtype=torch.float)
+   mtx = projection_mat @ ob_in_glcams  # (1, 4, 4)@(B, 4, 4) -> (B, 4, 4)
+   pos_homo = to_homo_torch(pts_cam)
+-  pos_clip = (mtx[:, None] @ pos_homo[..., None])[..., 0] # (B, N, 4)
++  pos_clip = pos_homo @ mtx.transpose(-1, -2)  # (B, N, 4) memeq-fix
+   
+   # rasterization 
+   pos_idx = mesh_tensors['faces']

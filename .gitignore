@@ -1,0 +1,31 @@
+# Never commit secrets, credentials, or local environment files
+.env
+.env.*
+*.pem
+*.key
+credentials*
+service_account*
+.kaggle/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Data, weights, outputs — fetched/produced at run time, never committed
+*.parquet
+*.npz
+*.h5
+*.pth
+*.ckpt
+*.onnx
+*.glb
+track1_out/
+track1_in/
+track1_receipts/episodes.jsonl
+v2d_data/
+v2d_weights/
+
+# OS noise
+.DS_Store

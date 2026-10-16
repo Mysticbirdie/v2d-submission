@@ -1,0 +1,47 @@
+# Reproducibility pins — filled at run time and committed before the
+# submission freezes. Verification: clean checkout + reproduce.sh must
+# produce byte-identical artifact hashes on the pinned corpus.
+
+kit:
+  v2d_submission_kit:
+    source: organizer-distributed
+    commit: PENDING        # exact kit revision used
+    sha256: PENDING
+  video_to_data:
+    source: organizer-distributed
+    commit: PENDING
+    sha256: PENDING
+
+corpus:
+  track_1:
+    version: PENDING       # organizer corpus version/snapshot id
+    episodes: 30
+    sha256_manifest: PENDING
+
+weights:
+  cari4d_commercial:
+    source: huggingface nvidia/cari4d_commercial (gated)
+    revision: PENDING
+    sha256: PENDING
+  sam3d_body_dinov3:
+    source: huggingface facebook/sam-3d-body-dinov3 (gated)
+    revision: PENDING
+    sha256: PENDING
+  sam2:
+    source: PENDING
+    revision: PENDING
+    sha256: PENDING
+  grounding_dino:
+    source: PENDING
+    revision: PENDING
+    sha256: PENDING
+  moge:
+    source: PENDING
+    revision: PENDING
+    sha256: PENDING
+  mhr_model:
+    source: Apache-2.0 MHR release
+    sha256: "352e271a..."   # prefix recorded at contract dry-run; fill full
+
+artifact:
+  track1_parquet_sha256: PENDING   # filled at pack time; bound to commit

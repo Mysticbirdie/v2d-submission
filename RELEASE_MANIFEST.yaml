@@ -1,0 +1,128 @@
+# RELEASE_MANIFEST — shipped-file inventory
+# Every file in this repository, with license tag and sha256.
+release:
+  repo: v2d-submission
+  team: Ajoru
+  status: private — organizer verification access only
+
+files:
+  - path: README.md
+    license: none-asserted-evaluation-only
+    sha256: 46c956f8bf43f7d7722daccb6fc81d78aa2de0d570a36aa37cbf258c781a1c95
+  - path: RELEASE_MANIFEST.yaml
+    license: none-asserted-evaluation-only
+    sha256: 0427dbfb00b7a279f2b5c143604e8a2b3983a70bcd20e59f5f476536329e36f7
+  - path: THIRD_PARTY_NOTICES.md
+    license: none-asserted-evaluation-only
+    sha256: 2d01841fe0bfa8842b0ebf9ea08e838eb8d774a23596600a2eced7acc761eabb
+  - path: docs/REPRODUCTION.md
+    license: none-asserted-evaluation-only
+    sha256: 55afa4153117983d87491578a0438bc6fa77f615adbbb4937197eb200c6c4e8b
+  - path: pins.yaml
+    license: none-asserted-evaluation-only
+    sha256: 2d655e03864402c440d2fc2bd5babe6db929c4a905487af9309f5ad805f31113
+  - path: pipeline/patches/track1_hotfixes_20261015/MANIFEST.md
+    license: none-asserted-evaluation-only
+    sha256: 5bb071f6d33a883e9575f48411d6cf23d7ff28c0f2232167db2f721bdeb08305
+  - path: pipeline/patches/track1_hotfixes_20261015/P1a_utils_matmul.patch
+    license: none-asserted-evaluation-only
+    sha256: 8125dbdd606a0b85ccd0e68d17cf2e8e8982d8fbf448c000bf008a06d227b0f3
+  - path: pipeline/patches/track1_hotfixes_20261015/P2_fp_inf_sanitize.patch
+    license: none-asserted-evaluation-only
+    sha256: b628c3cb11f17327f151d2e82cdad08c3e94fe1cad6e5005cfb081c281eef188
+  - path: pipeline/patches/track1_hotfixes_20261015/apply_patches.sh
+    license: none-asserted-evaluation-only
+    sha256: e6c77acbde49c74bd1ac9bca5df93db70b8014fb711602be5b3a527c3177e891
+  - path: pipeline/patches/track1_hotfixes_20261015/patch_fp_render_bs_P6.py
+    license: none-asserted-evaluation-only
+    sha256: ab508c90d58c4c5b4c1210ebf11be281855ad9ddc3e3c69bb256f6f6f24fe1a7
+  - path: pipeline/patches/track1_hotfixes_20261015/patch_geometry_crop_P5_diag.py
+    license: none-asserted-evaluation-only
+    sha256: 3fac3ff96fbff7197ba53bc9f5d60d9d842bb481eff7e6db2a6186328ba3b124
+  - path: pipeline/patches/track1_hotfixes_20261015/patch_geometry_crop_P5_fallback.py
+    license: none-asserted-evaluation-only
+    sha256: 79fa92f9f50f8f83df86376ae708856511f82891bfc5fdb55adfef355fc9c152
+  - path: pipeline/patches/track1_hotfixes_20261015/patch_h5_xyzmap_P3.py
+    license: none-asserted-evaluation-only
+    sha256: 19d5d095849b392aa3dc2a0943043bed037bba29ef6923596941eb7733ea24f8
+  - path: pipeline/patches/track1_hotfixes_20261015/patch_refineout_P1b.py
+    license: none-asserted-evaluation-only
+    sha256: 3e413ccd82153e4b6501e10edcac6567baed079e152c92db46cfa13ca3a4cc47
+  - path: pipeline/patches/track1_hotfixes_20261015/patch_refineout_P4_save_every.py
+    license: none-asserted-evaluation-only
+    sha256: fae42e0d1b0e3e233195d5bbac9fe67804de938c3b6930ed4b28a5f35ca3059d
+  - path: pipeline/patches/track1_hotfixes_20261015/patch_wild_inference_frame_ctx.py
+    license: none-asserted-evaluation-only
+    sha256: 54f684d4a253ca01b01187342d7291cda833775cc13dfccca40090cb095f16aa
+  - path: pipeline/patches/track1_hotfixes_20261015/reprovision_layout.sh
+    license: none-asserted-evaluation-only
+    sha256: 95ae2cfd6910e08a2a4c3434dc5f601a7639d2c6f876fbf5e3a431d15a1e5299
+  - path: pipeline/track1_autoprompt.py
+    license: none-asserted-evaluation-only
+    sha256: 9fec3d903bf4ca3a7b2dcd7c6825a82ad5d6957d8071091ddfee1d290bf6328b
+  - path: pipeline/track1_gcp_env.sh
+    license: none-asserted-evaluation-only
+    sha256: f7e8bc6cc1f86cb1788afc193bb43b29a3256072843a7eb555d23362ca65f1fd
+  - path: pipeline/track1_gdino_setup.sh
+    license: none-asserted-evaluation-only
+    sha256: bed63ae8e587554cb5fc72e367f0b81fbd368d39a6c3f440c346c3a01812521d
+  - path: pipeline/track1_pack_episodes.py
+    license: none-asserted-evaluation-only
+    sha256: df8ba272b86b853d4e3c85edd79e3a027a29fff98bd5a8953fb75d1b89dce4e6
+  - path: pipeline/track1_run_episodes.py
+    license: none-asserted-evaluation-only
+    sha256: 252bff343b2fc18e3e8dea73ea98e0c6a46ee22154f3ad3021dd6263fa593328
+  - path: pipeline/track1_vast_bootstrap.sh
+    license: none-asserted-evaluation-only
+    sha256: 92963cbdc17ccda2d13b0faafa4b732bd601f5833ee280b17083ed03409c143e
+  - path: pipeline/utils3d_numpy_compat.py
+    license: vendored-utils3d-3913c65-see-file-header
+    sha256: c0d721513eb27fcac36d49501c58d37b0fe5c52aac9f4b67d86749aa869d64cf
+  - path: pipeline/vertex/Dockerfile
+    license: none-asserted-evaluation-only
+    sha256: cca00176871b6dceabf6ce51bd9f3dfc769e25f3510db82e7a9d4bf98d94ea05
+  - path: pipeline/vertex/build.sh
+    license: none-asserted-evaluation-only
+    sha256: 40d9be0096a185a810bfdf4013232ed8797acb889122244c8cc423a0fef6ced3
+  - path: pipeline/vertex/customjob_t4_template.yaml
+    license: none-asserted-evaluation-only
+    sha256: 145328f1b77c773ac88a26af1020806e8307b1105756c0e2f52137743eac2a70
+  - path: pipeline/vertex/customjob_template.yaml
+    license: none-asserted-evaluation-only
+    sha256: 01027bc534ea9f05312dcf90a93375b77791dce28992de604682a167b45085d7
+  - path: pipeline/vertex/entrypoint.sh
+    license: none-asserted-evaluation-only
+    sha256: e4888a936cfcfb4a9cfa885bdaab9a2573e13effbb89ac0a940cf9e496d8ac94
+  - path: pipeline/vertex/submit_jobs.py
+    license: none-asserted-evaluation-only
+    sha256: 94112385562b7e190f1a7a1ea528f4763603a8ad3ee928af6c92f1281941024c
+  - path: pipeline/vertex/sweep_stale_locks.sh
+    license: none-asserted-evaluation-only
+    sha256: 679c5287720bebd94eda3f154d18b3ba8c4a18eebb25ca91b816c1aed43f0f49
+  - path: reproduce.sh
+    license: none-asserted-evaluation-only
+    sha256: 9c158f2628fb87c46a2fdcc35d9f9cbe5ec5ae6ddc3110c58c4e64a4d266b12e
+  - path: requirements.txt
+    license: none-asserted-evaluation-only
+    sha256: e05d4607f50528e51046018d3d5f9fd62d0101f0484369ec36acd9c49b72169e
+  - path: .gitignore
+    license: none-asserted-evaluation-only
+    sha256: 4bcc999f1ed4ca77420dde81f54714c259dc92a688632a8fd2376b6f0c6fe705
+
+models:
+  - name: nvidia/cari4d_commercial
+    source: huggingface gated — fetched by consumer; pin in pins.yaml
+  - name: facebook/sam-3d-body-dinov3
+    source: huggingface gated — fetched by consumer; pin in pins.yaml
+  - name: SAM-3D-Objects (optional mesh path)
+    license: SAM License (custom) — see THIRD_PARTY_NOTICES.md
+  - name: SAM2
+    license: Apache-2.0
+  - name: Grounding-DINO
+    license: Apache-2.0
+  - name: mhr_model.pt
+    license: Apache-2.0 MHR release — placed at $V2D_WEIGHTS/mhr_model.pt
+
+competition_data:
+  track_1_corpus: organizer-distributed; version pinned in pins.yaml
+  evaluator: organizer kit (submit/v2d_submit.py)

@@ -1,0 +1,5 @@
+# Pipeline glue uses Python stdlib only (argparse/json/os/subprocess).
+# The reconstruction stack itself is the organizer kit plus cited
+# third-party models — see THIRD_PARTY_NOTICES.md; its dependencies are
+# installed by the kit's own pyproject editable installs
+# (pipeline/track1_vast_bootstrap.sh) and pinned in pins.yaml.

@@ -1,0 +1,44 @@
+# Vertex CustomJob spec — Track-1 recon episodes on SPOT T4 (16 GB).
+# Fallback pool: T4 preemptible quota = 1/region (west1/central1/east1)
+# while L4 spot is contended. Proven schedulable by the 2026-10-15 probe
+# (n1-standard-4 + NVIDIA_TESLA_T4, job <redacted-job-id> SUCCEEDED).
+# Memory-tight env for the 16 GB card: stage-07 refineout peaked ~17 GB
+# at render-chunk 64 on L4; chunk 16 quarters the transient. If stage-07
+# still OOMs, stages 01-06 are already synced to GCS and an L4 worker
+# resumes from stage markers — the T4 run is never wasted.
+displayName: "DISPLAY_NAME"
+jobSpec:
+  workerPoolSpecs:
+    - machineSpec:
+        machineType: n1-standard-8
+        acceleratorType: NVIDIA_TESLA_T4
+        acceleratorCount: 1
+      replicaCount: 1
+      diskSpec:
+        bootDiskType: pd-ssd
+        bootDiskSizeGb: 150
+      containerSpec:
+        imageUri: "IMAGE_URI"
+        env:
+          - name: EP
+            value: "EP_VALUE"
+          - name: GCS_BUCKET
+            value: "GCS_BUCKET_VALUE"
+          - name: TRACK1_POSTOPT_STEPS
+            value: "POSTOPT_STEPS"
+          - name: MHR_POSTOPT_SAVE_EVERY
+            value: "50"
+          - name: MHR_POSTOPT_RENDER_CHUNK
+            value: "16"
+          - name: FP_XYZMAP_CHUNK
+            value: "8"
+          - name: FP_POSE_RENDER_BS
+            value: "16"
+          - name: PYTORCH_CUDA_ALLOC_CONF
+            value: "expandable_segments:True"
+          - name: CUDA_MODULE_LOADING
+            value: "LAZY"
+  scheduling:
+    strategy: SPOT
+    timeout: 172800s      # 48h — T4 refineout is slower than L4
+  serviceAccount: "SERVICE_ACCOUNT"

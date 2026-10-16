@@ -1,0 +1,36 @@
+# Vertex CustomJob spec for Track-1 recon episodes (SPOT L4).
+# submit_jobs.py renders one of these per episode. Fields per
+# google.cloud.aiplatform CustomJob (v1) — verified against the
+# successful 2026-10-15 SPOT T4 probe job (a successful SPOT probe job).
+displayName: "DISPLAY_NAME"
+jobSpec:
+  workerPoolSpecs:
+    - machineSpec:
+        machineType: g2-standard-4
+        acceleratorType: NVIDIA_L4
+        acceleratorCount: 1
+      replicaCount: 1
+      diskSpec:
+        bootDiskType: pd-ssd
+        bootDiskSizeGb: 150
+      containerSpec:
+        imageUri: "IMAGE_URI"
+        env:
+          - name: EP
+            value: "EP_VALUE"
+          - name: GCS_BUCKET
+            value: "GCS_BUCKET_VALUE"
+          - name: TRACK1_POSTOPT_STEPS
+            value: "POSTOPT_STEPS"
+          - name: MHR_POSTOPT_SAVE_EVERY
+            value: "50"
+          - name: FP_XYZMAP_CHUNK
+            value: "16"
+          - name: PYTORCH_CUDA_ALLOC_CONF
+            value: "expandable_segments:True"
+          - name: CUDA_MODULE_LOADING
+            value: "LAZY"
+  scheduling:
+    strategy: SPOT
+    timeout: 108000s      # 30h > worst-case 11h episode
+  serviceAccount: "SERVICE_ACCOUNT"
