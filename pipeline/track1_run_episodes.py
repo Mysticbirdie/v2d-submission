@@ -227,31 +227,37 @@ def process_episode(ep, meta_obj):
              "--object_masks_path", f"{masks}/1",
              "--output_path", h5])
 
-    # 4b — per-object mesh (reused across episodes sharing the object)
+    # 4b — per-object mesh (reused across episodes sharing the object).
+    # Each sub-step is gated on its own output so a partially-restored
+    # objects/ dir only runs what's missing (GCS restore carries raw glb +
+    # depth + intrinsics but may lack the rescaled mesh).
     mesh_glb = f"{IN}/objects/{obj}.glb"
     if not os.path.exists(mesh_glb):
         f100 = f"{IN}/{tag}_f100.png"
         objmask = f"{masks}/1/000100.png"
-        run(ep, "extract_frame",
-            ["ffmpeg", "-y", "-noautorotate", "-i", video,
-             "-vf", "select=eq(n\\,100)", "-frames:v", "1", f100])
         raw_glb = f"{IN}/objects/{obj}_raw.glb"
         depth = f"{IN}/objects/{obj}_depth.png"
         intr = f"{IN}/objects/{obj}_intrinsics.json"
         scale = f"{IN}/objects/{obj}_scale.json"
-        run(ep, "image_to_mesh",
+        if not os.path.exists(f100):
+            run(ep, "extract_frame",
+                ["ffmpeg", "-y", "-noautorotate", "-i", video,
+                 "-vf", "select=eq(n\\,100)", "-frames:v", "1", f100])
+        if not os.path.exists(raw_glb):
+            run(ep, "image_to_mesh",
             ["python", "-m", "v2d.sam3d.lib.image_to_mesh",
              "--image_path", f100, "--mask_path", objmask,
              "--mesh_path", raw_glb,
              "--transform_path", f"{IN}/objects/{obj}_transform.json",
              "--intrinsics_path", f"{IN}/objects/{obj}_sam3d_intrinsics.json",
              "--weights_dir", f"{W}/sam3d"])
-        # metric autoscale: moge frame depth -> foundationpose grid search
-        run(ep, "image_to_depth",
-            ["python", "-m", "v2d.moge.lib.image_to_depth",
-             "--image_path", f100, "--depth_path", depth,
-             "--intrinsics_path", intr,
-             "--weights_path", f"{W}/moge"])
+        if not os.path.exists(depth):
+            # metric autoscale: moge frame depth -> foundationpose grid
+            run(ep, "image_to_depth",
+                ["python", "-m", "v2d.moge.lib.image_to_depth",
+                 "--image_path", f100, "--depth_path", depth,
+                 "--intrinsics_path", intr,
+                 "--weights_path", f"{W}/moge"])
         run(ep, "estimate_mesh_scale",
             ["python", "-m", "v2d.foundation_pose.lib.run_estimate_mesh_scale",
              "--mesh_path", raw_glb, "--rgb_path", f100,
