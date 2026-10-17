@@ -967,6 +967,24 @@ def main() -> int:
                 shutil.copy2(real_npz, npz)
             if not glb.exists():
                 shutil.copy2(real_glb, glb)
+            if v4_ctx is not None:
+                # camera-frame -> GT-frame object-stream correction on
+                # packs written before the adapter fix: verts are GT
+                # frame but object_translation/rotation went out raw
+                # (ep0/1/29 measured ~6m object-human error unflipped,
+                # ~1m flipped). frame_fixed marker keeps re-runs inert.
+                zz = dict(np.load(npz))
+                if "frame_fixed" not in zz:
+                    zz["object_translation"] = (
+                        zz["object_translation"] * V4_FLIP[None, :]
+                    ).astype(np.float32)
+                    zz["object_rotation"] = (
+                        np.diag(V4_FLIP) @ zz["object_rotation"]
+                    ).astype(np.float32)
+                    zz["frame_fixed"] = np.asarray(1, np.int8)
+                    np.savez_compressed(npz, **zz)
+                    rec(receipts, ep, "REAL_FRAME_FIX",
+                        "object rows camera->GT (F=diag(1,-1,-1))")
             rec(receipts, ep, "REAL", f"copied real npz+glb (T required {t})")
             n_real += 1
             continue

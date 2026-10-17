@@ -185,6 +185,14 @@ def process_episode(ep_dir: Path, args) -> None:
     if verts_native.shape[0] != len(frames):
         raise ValueError(f"decoded {verts_native.shape[0]} frames, expected {len(frames)}")
     rotation, translation, scale = object_pose(extract["pose_abs"])
+    # pose_abs is camera-convention (+z into scene); the verts below are
+    # emitted in the Track-1 GT frame via diag(1,-1,-1). The object stream
+    # must match — the scorer's frame-0 Sim(3) transports both together.
+    # Measured on ep0/1/29: unflipped object sits ~6m from the human,
+    # flipped ~1m.
+    _F = np.array([1.0, -1.0, -1.0])
+    translation = (translation * _F[None, :]).astype(np.float32)
+    rotation = (np.diag(_F) @ rotation).astype(np.float32)
 
     if args.dry_run:
         return rec(ep_dir, "DRY_RUN",
