@@ -210,8 +210,11 @@ def process_episode(ep, meta_obj):
     masks = f"{IN}/{tag}_masks"
     h5 = f"{IN}/{tag}_masks_k0.h5"
 
-    # 4a — masks + pack
-    if not (nonempty_dir(f"{masks}/0") and nonempty_dir(f"{masks}/1")):
+    # 4a — masks + pack. When the packed h5 already exists (e.g. restored
+    # from a prior host's sync), the per-frame mask PNGs are dead inputs —
+    # pack_masks is the only consumer and its output is already present.
+    if not os.path.exists(h5) and not (nonempty_dir(f"{masks}/0")
+                                       and nonempty_dir(f"{masks}/1")):
         run(ep, "video_to_masks",
             ["python", "-m", "v2d.sam2.lib.video_to_masks",
              "--video_path", video, "--prompts_path", prompts,
