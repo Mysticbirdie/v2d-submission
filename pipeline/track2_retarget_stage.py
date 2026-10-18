@@ -56,6 +56,19 @@ def _poses_npy(parquet_path: Path) -> np.ndarray:
     pos, quat_wxyz = p7[:, :3].astype(np.float64), p7[:, 3:].astype(np.float64)
     quat = np.concatenate([quat_wxyz[:, 1:4], quat_wxyz[:, 0:1]], axis=1)
     n = np.linalg.norm(quat, axis=-1)
+    # tier-2 corruption can blank a trailing frame entirely (pos+quat zeroed):
+    # hold the previous valid pose so the assert stays meaningful.
+    dead = ~np.isfinite(p7).all(axis=1) | (n < 0.5)
+    if dead.any():
+        bad = np.flatnonzero(dead)
+        for i in bad:
+            assert i > 0, "frame 0 pose is blank — no valid pose to hold"
+            p7[i] = p7[i - 1]
+        pos, quat_wxyz = p7[:, :3], p7[:, 3:]
+        quat = np.concatenate([quat_wxyz[:, 1:4], quat_wxyz[:, 0:1]], axis=1)
+        n = np.linalg.norm(quat, axis=-1)
+        print(f"poses: repaired {len(bad)} blanked frame(s) {bad.tolist()} "
+              f"via hold-last-valid", flush=True)
     assert np.allclose(n, 1.0, atol=1e-3), f"quat norm off: {n.min()}-{n.max()}"
     T = np.repeat(np.eye(4)[None], len(p7), axis=0)
     T[:, :3, :3] = Rot.from_quat(quat).as_matrix()
