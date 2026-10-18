@@ -226,7 +226,8 @@ def process_episode(ep_dir: Path, args) -> None:
     Path(args.episodes_dir).mkdir(parents=True, exist_ok=True)
     np.savez_compressed(npz_out, pose=pose, scales=scales, shape=shape,
                         object_rotation=rotation, object_translation=translation,
-                        object_scale=np.asarray(scale, np.float32))
+                        object_scale=np.asarray(scale, np.float32),
+                        frame_fixed=np.asarray(1, np.int8))
     shutil.copy2(find_object_mesh(ep_dir), mesh_out)
     shutil.rmtree(tmp, ignore_errors=True)   # verts_native+verts ~300-600MB/ep
     rec(ep_dir, "ok",
