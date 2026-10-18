@@ -17,8 +17,11 @@ Tier input mapping:
 
 Provenance is honest by construction:
   eval_script_sha256   = sha256(flash_chord/scripts/evaluate_policy.py)
-  eval_code_sha256     = sha256(concat of sorted per-file digests under
-                        flash_chord/evaluation/)
+  eval_code_sha256     = the real evaluator digest — sha256 over the four
+                        named modules (__init__.py, harness.py, metrics.py,
+                        rollout.py) exactly as
+                        evaluation/harness.py::evaluation_code_sha256()
+                        computes it
   checkpoint_sha256    = 64 zeros — no learned checkpoint exists (per-episode
                         column, constant within episode)
   packer_script_sha256 = sha256(this file) — this script IS the packer
@@ -33,6 +36,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import os
 import re
 import subprocess
 import sys
@@ -45,6 +49,13 @@ import pyarrow.parquet as pq
 KIT = Path("~/.cache/v2d_kit/v2d_submission_kit").expanduser()
 DATA = Path("~/.cache/v2d_data/track_2").expanduser()
 SAMPLE = KIT / "data" / "track_2_sample_submission.csv"
+EVAL_CODE_DIR = Path(os.environ.get(
+    "V2D_EVAL_CODE_DIR",
+    "~/.cache/v2d_kit/video_to_data/robotic_grounding/flash_chord/"
+    "src/flash_chord/evaluation")).expanduser()
+#: The exact module list the evaluator hashes (harness.py:124).
+_EVALUATION_CODE_MODULES = ("__init__.py", "harness.py", "metrics.py",
+                            "rollout.py")
 
 SOURCE = {
     "tier1": "tier_1_multiview_caption",
@@ -62,12 +73,18 @@ def sha256_file(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def sha256_dir(root: Path) -> str:
-    """Stable digest over a code directory: sorted (relpath, file-digest) pairs."""
+def eval_code_sha256() -> str:
+    """Byte-for-byte replica of evaluation/harness.py::evaluation_code_sha256 —
+    sha256 over the four module names + contents. Requires the full clone's
+    evaluation package (the submission kit ships scripts only)."""
+    if not EVAL_CODE_DIR.is_dir():
+        raise SystemExit(f"evaluation code dir not found: {EVAL_CODE_DIR} "
+                         "(set V2D_EVAL_CODE_DIR)")
     h = hashlib.sha256()
-    for f in sorted(root.rglob("*.py")):
-        h.update(str(f.relative_to(root)).encode())
-        h.update(sha256_file(f).encode())
+    for name in sorted(_EVALUATION_CODE_MODULES):
+        h.update(name.encode())
+        h.update(b"\0")
+        h.update((EVAL_CODE_DIR / name).read_bytes())
     return h.hexdigest()
 
 
@@ -146,7 +163,7 @@ def main() -> None:
     prov = {
         "eval_script_sha256": sha256_file(
             KIT / "flash_chord" / "scripts" / "evaluate_policy.py"),
-        "eval_code_sha256": sha256_dir(KIT / "flash_chord" / "evaluation"),
+        "eval_code_sha256": eval_code_sha256(),
         "checkpoint_sha256": "0" * 64,
         "packer_script_sha256": sha256_file(Path(__file__).resolve()),
         "uploader_script_sha256": sha256_file(KIT / "submit" / "v2d_submit.py"),
