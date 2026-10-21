@@ -102,3 +102,75 @@ CARI4D-facing call.
   this repository that produced the artifact.
 - Per-episode receipts (`episodes.jsonl`) record stage inputs,
   checkpoint/weight hashes, and timing for audit.
+
+# Track-2 Learned-Policy Reproduction (Tier-2 blitz)
+
+One Track-2 artifact: per-episode fine-tuned policy rollouts on all 30
+scored episodes → `object_traj.parquet` per episode → official
+`tools/pack_submission.py` → submission CSV (22,989 rows, one `w000`
+row per released reference frame, 30 distinct `checkpoint_sha256` —
+expected for per-sequence policies).
+
+## Inputs
+
+- Track-2 Tier-2 released dataset (per-episode task parquets +
+  reconstructed stage trees)
+- Submission kit (`v2d_submission_kit`, incl. `tools/pack_submission.py`)
+- FlashCHORD runtime (`video_to_data/robotic_grounding/flash_chord`,
+  NVIDIA released eval/train code — its `eval_script_sha256` and
+  `eval_code_sha256` are stamped into every submission row)
+- Donor policy checkpoint (prior large-run warm start) + canonical
+  reshaped init `t2_state0_w64.safetensors`
+- Per-VM payload: `t2_blitz_driver.sh`, `t2_blitz_worker.sh`,
+  `t2_donor_eval.sh` (this repo, `pipeline/`)
+
+## Stages
+
+1. **Canonical init (once)** — the donor `state` checkpoint is
+   rebased on-VM: `user.environment_steps` zeroed, the two
+   world-shaped leaves (`state.0174` reward-normalizer discounted
+   return, `state.0179` per-world exploration noise) reshaped 128→64
+   worlds, manifest metadata updated in lockstep. Safetensors
+   serialization order is nondeterministic, so one canonical file is
+   generated, hashed, and staged; every worker consumes it byte-
+   identically (`init_sha` pinned in each episode manifest).
+2. **Worker bootstrap** — `t2_blitz_worker.sh`: SHA-pinned payload
+   fetch, disjoint `EP_LIST` slice per shard, per-episode loop with
+   ledger skip (`rc=0` + trajectory hash = done), wholesale
+   `blitz_out/$TIER/` rsync to cloud state.
+3. **Per-episode train + eval** — `t2_blitz_driver.sh`: support gate
+   inspects the first-existing support USDA
+   (`<seq>_g1_support.usda` then `<seq>_support.usda`, mirroring the
+   loader's probe order); a missing or shapeless stage means the
+   upstream semantic "no support disks needed" and sets
+   `scene.support=false` (ground-plane collision stays on). Then one
+   isolated docker run per episode: fine-tune 100,352 env steps at
+   `scene.world_count=64` (`training.replay.capacity=131072` bounds
+   the GPU-resident ring buffer), evaluate with
+   `evaluation.reset_mode=explicit` at 64 worlds, emit
+   `object_traj.parquet`, `final_policy.safetensors`,
+   `SHA256SUMS.txt`, and a manifest row (init/final sha,
+   `global_update_step`, `scene_support`).
+4. **Donor zero-shot sweep** — `t2_donor_eval.sh` (analysis lane,
+   not required for the submission): rewrites
+   `task.parquet`/`scene.support` inside a per-episode donor
+   checkpoint copy. Limited to episodes sharing the donor's
+   observation-space structure.
+5. **Pack** — official `tools/pack_submission.py --track
+   track_2_tier2 --results <staged episode_NNNNNN parquets>
+   --dataset-root <released dataset> --code-commit <this-repo commit
+   URL> -o <csv>`; the packer performs frame conversion into the
+   released Track-2 world frame, reference alignment checks, and
+   metric cross-checks.
+6. **Preflight + submit** — `tools/preflight.py` content checks, then
+   `submit/v2d_submit.py <csv> --track track_2_tier2 -m "<msg>"`.
+
+## Provenance
+
+- `code_commit_url` points at the immutable commit of this repository
+  containing the producing pipeline scripts.
+- `checkpoint_sha256` varies per episode by design — each row records
+  the sha of the per-sequence fine-tuned policy that generated it.
+- Per-episode manifests record init-sha → final-sha chains, training
+  counters (`global_update_step`, `environment_steps`), and the
+  support-gate decision for audit.
