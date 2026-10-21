@@ -135,7 +135,7 @@ def write_stub(path: Path, t: int, donor: dict) -> None:
 #     obj_z - hum_z_est                        depth, transform.z vs box-height
 # Anchoring on the donor episode's verified-real frame-0 object position and
 # applying only differences cancels back-projection/intrinsics bias (oracle:
-# absolute box back-projection misses by metres; deltas don't).
+# absolute box back-projection misses by metres; offsets don't).
 
 def _quat_to_mat3(q) -> np.ndarray:
     w, x, y, z = (float(v) for v in q)
@@ -293,9 +293,8 @@ def write_stub_v3(path: Path, t: int, donor: dict, delta: np.ndarray,
         stub=np.asarray(1, np.int8))
 
 
-# --- stub-v4 (CD-O rescue — Argon council ruling 2026-10-17) ---------------
-# Spec: results/cdo_rescue_council_20261017_004924.md (CHAIR RULING §1, §5).
-# Impact map: .devin/impact-maps/track1-stub-v4.md.
+# --- stub-v4 (CD-O rescue) ---------------------------------------------------
+# Spec: results/cdo_rescue_spec.md (§1, §5).
 #
 # THE LAW OF V4 (why v2=1188 and why staged-v3 was never submitted):
 # the scorer fits ONE Sim(3) on frame-0 human VERTICES and transports
@@ -569,7 +568,7 @@ def donor_upright_frames(joints: np.ndarray, cand_idx: np.ndarray,
 
     Track-1 frame is +y up / -z forward (verified on decoded ep0 f0:
     pelvis [-0.72,-0.21,-2.75], head y=+0.38), so up_sign=+1.0 on axis 1.
-    Facing sign is anchored to the first decoded frame (argon blocker 2:
+    Facing sign is anchored to the first decoded frame (blocker 2:
     abs() admits back-facing frames). `joints` may be a subsampled decode;
     cand_idx maps row -> real frame index."""
     pel = joints[:, V4_J_PELVIS]; head = joints[:, V4_J_HEAD]
@@ -659,7 +658,7 @@ def write_stub_v4(path: Path, t: int, donor: dict, f_star: int,
     """root_d/d_gt/rot_gt are in the Track-1 GT (flipped) frame — the frame
     the scorer's Sim(3) transports. Camera-frame d is flipped by the caller."""
     # zero-mean Gaussian, seeded, frame-0 exact: a collinear 1e-4*arange ramp
-    # only lifts rank to 2 AND drifts ~12cm by T=700 (argon blocker 1).
+    # only lifts rank to 2 AND drifts ~12cm by T=700 (blocker 1).
     rng = np.random.default_rng(7)
     t_jit = rng.normal(0.0, 1e-4, size=(t, 3)).astype(np.float32)
     p_jit = rng.normal(0.0, 1e-4, size=(t, 136)).astype(np.float32)
@@ -832,7 +831,7 @@ def main() -> int:
                          "lateral offset (v2's donor-object anchor measured "
                          "WORSE: CD-O 422 -> 1188 on leaderboard)")
     ap.add_argument("--v4", action="store_true",
-                    help="CD-O rescue (Argon council ruling): K-corrected "
+                    help="CD-O rescue variant: K-corrected "
                          "sam3d scale+depth, target-camera human-relative "
                          "offset on the DECODED pelvis root (pose[:, :3] is "
                          "MHR-native units — raw use is the v2/v3 bug), "
@@ -904,7 +903,7 @@ def main() -> int:
                              "units, not metres)")
         if not args.mhr_model.exists():
             raise SystemExit(f"{args.mhr_model} missing — pull "
-                             "gs://airtrek-ai-de887-v2d-track1/weights/mhr_model.pt")
+                             "the staged weights object ($V2D_WEIGHTS_URI)")
         if donor["pose"].shape[1] != 136:
             raise SystemExit("v4 donor pose must be [T,136]")
         audit = audit_episode_objects(args.audit)
@@ -1042,7 +1041,7 @@ def main() -> int:
                     if dmin >= V4_PEN_CLEAR_M:
                         break
                     nrm = np.linalg.norm(d_gt)
-                    # capped below G1's 1.50m hard bound (argon edge case)
+                    # capped below G1's 1.50m hard bound (edge case)
                     d_gt = d_gt * (min(nrm + 0.05, 1.48) / nrm)
                     pushes += 1
                 glb.write_bytes(assets["raw"].read_bytes())

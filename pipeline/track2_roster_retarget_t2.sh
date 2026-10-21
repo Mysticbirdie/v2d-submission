@@ -4,7 +4,7 @@
 # Idempotent: skips episodes whose data.parquet already exists.
 set -uo pipefail
 
-HOME_DIR=/home/kellyhohman
+HOME_DIR="${V2D_HOME:-$HOME}"
 KIT=$HOME_DIR/v2d_kit/video_to_data/robotic_grounding
 TOOLS=$HOME_DIR/t2_tools
 export V2D_DATA_DIR=$HOME_DIR/v2d_data/video_to_data_challenge/track_2

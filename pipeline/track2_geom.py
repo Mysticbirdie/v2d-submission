@@ -1,11 +1,11 @@
 """Light geometry helpers for Track-2 — numpy + scipy only.
 
-Pure-math subset duplicated from track2_repair.py (plus the GLB vertex
+Pure-math subset duplicated from the parent driver (plus the GLB vertex
 reader) so tools that only need pose math do not drag that driver's
-heavy transitive imports (v2d.run_v2d/Stella, ingest/ffmpeg, arms,
-torch). If the math changes, change both copies — single-source
-consolidation deferred; track2_repair keeps its inline copies for
-stability mid-campaign. No Stella imports, no challenge-data reads.
+heavy transitive imports (ingest/ffmpeg, torch). If the math changes,
+change both copies — single-source dedup deferred; the parent driver
+keeps its inline copies for stability mid-campaign. No heavyweight
+internal imports, no challenge-data reads.
 """
 from __future__ import annotations
 

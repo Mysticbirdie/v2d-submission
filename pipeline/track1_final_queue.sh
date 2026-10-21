@@ -1,6 +1,6 @@
 #!/bin/bash
 # track1_final_queue.sh — T1 final-pass episode queue (A100 final run)
-# Order per argon council ruling 2026-10-17:
+# Order per final-pass review:
 #   stage-6 resume trio -> complete their object groups -> stage-4 resume ->
 #   groups by ascending missing-frame sum -> ep2 strictly last (mask canary
 #   gate before its coconet attempt is handled by the caller, not here).
@@ -10,7 +10,7 @@ set -u
 export M=/root/v2d_kit/video_to_data/reconstruction/modules
 export PYOPENGL_PLATFORM=egl OPENCV_IO_ENABLE_OPENEXR=1 HYDRA_FULL_ERROR=1
 export LIDRA_SKIP_INIT=1 CUDA_HOME=/usr/local/cuda
-set -a; . /root/.env_v2d; set +a
+set -a; . "${V2D_ENV_FILE:?set V2D_ENV_FILE}"; set +a
 mkdir -p /root/track1_receipts
 
 QUEUE="3 5 6 4 28 27 14 13 12 25 24 26 16 17 15 8 7 19 20 18 21 23 22 9 10 11"
