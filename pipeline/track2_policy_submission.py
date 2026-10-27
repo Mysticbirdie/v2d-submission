@@ -184,6 +184,15 @@ def main() -> None:
     ap.add_argument("--outdir", type=Path, default=Path("."))
     args = ap.parse_args()
 
+    raise SystemExit(
+        "RETIRED: track2_policy_submission.py is disabled. Its `--tier all` "
+        "path emitted byte-identical CSVs by building all three tiers from ONE "
+        "coverage directory; the resulting files carried tier_2_synthetic_noise "
+        "manifests onto the tier-1 and tier-3 boards (Oct-27 wrong-tier "
+        "incident). Build per-tier entries with the official kit packer "
+        "(tools/pack_submission.py --track track_2_tierN) driven by "
+        "independently verified per-tier rollouts only.")
+
     prov = {
         "eval_script_sha256": sha256_file(
             KIT / "flash_chord" / "scripts" / "evaluate_policy.py"),
