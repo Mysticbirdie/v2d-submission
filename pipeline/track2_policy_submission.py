@@ -188,6 +188,7 @@ def main() -> None:
         "eval_script_sha256": sha256_file(
             KIT / "flash_chord" / "scripts" / "evaluate_policy.py"),
         "eval_code_sha256": eval_code_sha256(),
+        "checkpoint_sha256": None,  # per-row (per-episode) value, set in build()
         "packer_script_sha256": sha256_file(Path(__file__).resolve()),
         "uploader_script_sha256": sha256_file(KIT / "submit" / "v2d_submit.py"),
         "code_commit_url": commit_url(),
