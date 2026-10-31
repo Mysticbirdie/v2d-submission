@@ -1,0 +1,77 @@
+{
+  "schema": "v2d.curated_ep18_variant.v1",
+  "status": "curated_audit_summary_not_original_receipt",
+  "generated_utc": "2026-10-31T11:52:42Z",
+  "episode": 18,
+  "variant": "fresh residual learner, body residual scale 0.03, zero-mean residual head, 3072000 steps, 128 training worlds",
+  "checkpoint_sha256": "7a9de9e204758d5c7fa692587da6c7b1668c1fe7e5edcca4545518a6aa8cf3ef",
+  "execution_evidence": {
+    "completion": "training/evaluation artifacts at 1024000, 2048000 and 3072000 plus final explicit-reset 64-world evaluation were retained",
+    "no_claim": "checkpoint presence is not an initialization or intermediate evaluation receipt"
+  },
+  "all_world_metrics": {
+    "object_position_error_m": 0.7237029543929154,
+    "object_orientation_error_deg": 93.08243523662735,
+    "mppe_cm": 72.5383777910628,
+    "add_auc": 0.016677820877039628,
+    "chord_success_rate": 0.0,
+    "maniptrans_success_rate": 0.0,
+    "step_count": 858,
+    "world_count": 64,
+    "metric_kind": "self_tracking_evaluator_metrics_not_leaderboard_clean_reference_metrics"
+  },
+  "prescribed_world0_metrics": {
+    "object_position_mean_m": 0.9831268191337585,
+    "object_rotation_mean_deg": 113.91819763183594,
+    "sustained_pelvis_fall_frame": 356,
+    "stability_guard_frame": 690,
+    "reference_net_object_displacement_m": 0.4573669135570526,
+    "achieved_net_object_displacement_m": 1.6268502473831177
+  },
+  "configuration_comparison": {
+    "shared_properties": [
+      "fresh learner",
+      "residual actor head",
+      "zero_dense mean head",
+      "body residual scale 0.03",
+      "finger residual scale 0.15",
+      "initial std and target sigma 0.01",
+      "actor learning-rate multiplier 0.25",
+      "128 training worlds and 3072000 environment steps"
+    ],
+    "deviations_from_selected_recipe": [
+      "retains nine-stage curriculum instead of a single terminal stage at threshold 0",
+      "reset_voc_scale recorded as 0",
+      "voc_scale_override recorded as 0",
+      "immediate first-frame reset probability recorded as 0, while selected recipe records 0.5 and retains standard recovery-reset assistance"
+    ],
+    "interpretation": "a completed failed configuration variant, not a clean test or falsification of the selected recipe"
+  },
+  "object_lineage_check": {
+    "source_sha256": "32062bfbcb3fd86f847c3a2703b9a71f7de7898565c779e10a4c71a0ebeb88de",
+    "consumed_sha256": "d1e3edb9ab89245a87828bb35906a549ad7cbd81792b29ed54bdcba2459c5168",
+    "frames": 858,
+    "full_unique_frame_index": true,
+    "max_position_error_m": 0.00000007065788783255178,
+    "max_rotation_error_deg": 0.0000025066580308173276,
+    "source_transform_policy": "one proper LEFT transform fixed only from source and consumed first-frame poses; no released clean trajectory used",
+    "consumed_reference_matches_final_eval_reference": true,
+    "eligibility_certified": false,
+    "scope": "numerical object pose and rotation consistency; does not prove human-stream origin, all build-chain hashes, mesh/body-frame contracts or whole-entry eligibility"
+  },
+  "human_bridge_evidence": {
+    "prior_reported_measurements_not_rerun_here": {
+      "native_consumer_mesh_median_cm": 0.6614234447479248,
+      "native_consumer_mesh_p95_cm": 3.4126999378204346,
+      "world_rotation_step_median_deg": 1.791819302454927,
+      "world_rotation_step_p95_deg": 8.436749323967591,
+      "full_sequence_retarget_return_code": 0
+    },
+    "correction": "newer native-consumer and retarget reports supersede an older failed internal-frame bridge diagnostic; human-chain certification remains unresolved"
+  },
+  "verdict": {
+    "submission_ready": false,
+    "selected_recipe_result": "not measured by this variant",
+    "action": "do not scale, replace a submission, or cite as a winning recipe; preserve as completed failure evidence"
+  }
+}

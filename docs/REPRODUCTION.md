@@ -103,74 +103,49 @@ CARI4D-facing call.
 - Per-episode receipts (`episodes.jsonl`) record stage inputs,
   checkpoint/weight hashes, and timing for audit.
 
-# Track-2 Learned-Policy Reproduction (Tier-2 blitz)
+# Track-2 Saved-Output Evidence (2026-10-31)
 
-One Track-2 artifact: per-episode fine-tuned policy rollouts on all 30
-scored episodes → `object_traj.parquet` per episode → official
-`tools/pack_submission.py` → submission CSV (22,989 rows, one `w000`
-row per released reference frame, 30 distinct `checkpoint_sha256` —
-expected for per-sequence policies).
+The prior section described an earlier per-episode fine-tuning lane. The
+current saved sweep uses one shared actor checkpoint and a donor-evaluation
+adapter, so **do not expect 30 distinct checkpoint hashes** for these saved
+outputs.
 
-## Inputs
+## Producing tools in this repository
 
-- Track-2 Tier-2 released dataset (per-episode task parquets +
-  reconstructed stage trees)
-- Submission kit (`v2d_submission_kit`, incl. `tools/pack_submission.py`)
-- FlashCHORD runtime (`video_to_data/robotic_grounding/flash_chord`,
-  NVIDIA released eval/train code — its `eval_script_sha256` and
-  `eval_code_sha256` are stamped into every submission row)
-- Donor policy checkpoint (prior large-run warm start) + canonical
-  reshaped init `t2_state0_w64.safetensors`
-- Per-VM payload: `t2_blitz_driver.sh`, `t2_blitz_worker.sh`,
-  `t2_donor_eval.sh` (this repo, `pipeline/`)
+- `pipeline/track2_retarget_stage.py` — converts the released motion data
+  into the evaluator motion contract for the selected tier.
+- `pipeline/track2_to_soma_npz.py` — builds the consumed representation.
+- `pipeline/track2_donor_eval.py` — prepares/evaluates learned-policy
+  rollouts from a supplied reference. Its current producing digest is
+  `a84ecbec84b37ea38fb4cb511524ff619eecbbd60b18900836d6af92e578a338`.
+- `pipeline/track2_policy_submission.py` — **retired** after it could emit
+  same-bytes outputs under multiple tier labels. Its regression test must
+  keep it closed.
 
-## Stages
+## Current audit result
 
-1. **Canonical init (once)** — the donor `state` checkpoint is
-   rebased on-VM: `user.environment_steps` zeroed, the two
-   world-shaped leaves (`state.0174` reward-normalizer discounted
-   return, `state.0179` per-world exploration noise) reshaped 128→64
-   worlds, manifest metadata updated in lockstep. Safetensors
-   serialization order is nondeterministic, so one canonical file is
-   generated, hashed, and staged; every worker consumes it byte-
-   identically (`init_sha` pinned in each episode manifest).
-2. **Worker bootstrap** — `t2_blitz_worker.sh`: SHA-pinned payload
-   fetch, disjoint `EP_LIST` slice per shard, per-episode loop with
-   ledger skip (`rc=0` + trajectory hash = done), wholesale
-   `blitz_out/$TIER/` rsync to cloud state.
-3. **Per-episode train + eval** — `t2_blitz_driver.sh`: support gate
-   inspects the first-existing support USDA
-   (`<seq>_g1_support.usda` then `<seq>_support.usda`, mirroring the
-   loader's probe order); a missing or shapeless stage means the
-   upstream semantic "no support disks needed" and sets
-   `scene.support=false` (ground-plane collision stays on). Then one
-   isolated docker run per episode: fine-tune 100,352 env steps at
-   `scene.world_count=64` (`training.replay.capacity=131072` bounds
-   the GPU-resident ring buffer), evaluate with
-   `evaluation.reset_mode=explicit` at 64 worlds, emit
-   `object_traj.parquet`, `final_policy.safetensors`,
-   `SHA256SUMS.txt`, and a manifest row (init/final sha,
-   `global_update_step`, `scene_support`).
-4. **Donor zero-shot sweep** — `t2_donor_eval.sh` (analysis lane,
-   not required for the submission): rewrites
-   `task.parquet`/`scene.support` inside a per-episode donor
-   checkpoint copy. Limited to episodes sharing the donor's
-   observation-space structure.
-5. **Pack** — official `tools/pack_submission.py --track
-   track_2_tier2 --results <staged episode_NNNNNN parquets>
-   --dataset-root <released dataset> --code-commit <this-repo commit
-   URL> -o <csv>`; the packer performs frame conversion into the
-   released Track-2 world frame, reference alignment checks, and
-   metric cross-checks.
-6. **Preflight + submit** — `tools/preflight.py` content checks, then
-   `submit/v2d_submit.py <csv> --track track_2_tier2 -m "<msg>"`.
+- 30 saved trajectory outputs passed independent present-byte readback,
+  retained actor/runtime pin agreement and basic recorded-coverage checks.
+- That is storage integrity, **not** submission eligibility.
+- The unmodified official `pack_submission.py --track track_2_tier2` run
+  exited 1 and wrote no package. It rejected episodes 6, 7, 12, 13, 28 and
+  29.
+- Independent input hashes prove those six episodes consumed released
+  Tier-1 inputs while the manifests declared Tier-2. The remaining 24 hash
+  to Tier-2 inputs.
+- The retained manifests still carry `diagnostic_only=true`,
+  `gpu_runtime_verified=false`, and
+  `submission_eligibility_verified=false`.
 
-## Provenance
+Before packing or submission, replace/reconcile the wrong inputs, resolve
+the runtime/eligibility caveats, close the retarget/source timing question,
+and verify all 30 required learned-policy trajectories under the official
+path.
 
-- `code_commit_url` points at the immutable commit of this repository
-  containing the producing pipeline scripts.
-- `checkpoint_sha256` varies per episode by design — each row records
-  the sha of the per-sequence fine-tuned policy that generated it.
-- Per-episode manifests record init-sha → final-sha chains, training
-  counters (`global_update_step`, `environment_steps`), and the
-  support-gate decision for audit.
+## Tier-3 ep18 evidence boundary
+
+A 3.072M-step ep18 variant exists and is preserved, but it failed the
+prescribed stability/object checks and used a reset/curriculum configuration
+different from the selected recovery recipe. A narrow object-lineage check
+passes on all 858 frames; human-stream origin and whole-entry eligibility
+remain unresolved. See `receipts/20261031/ep18_variant_summary.json`.

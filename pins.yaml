@@ -45,3 +45,14 @@ weights:
 
 artifact:
   track1_parquet_sha256: PENDING   # filled at pack time; bound to commit
+
+# 2026-10-31 audit snapshot — curated evidence pins; historical PENDING
+# entries above remain unresolved and were not invented.
+audit_20261031:
+  shared_actor_checkpoint_sha256: "71c098f812e6ad71115d66d55aa32bc530e7b473c3d6ecae05da4a9bd67fe2ca"
+  runtime_source_sha256: "4ea038f3749d6b5bbe6d56756eb812c21aa3f4d1791fa93cdc024f78122c657c"
+  evaluator_code_sha256: "b1b3ebe3ae4629d1687a83f420149e3f6fdfc154d70acad55c12fc8fa69811a1"
+  track2_adapter_sha256: "a84ecbec84b37ea38fb4cb511524ff619eecbbd60b18900836d6af92e578a338"
+  ep18_variant_checkpoint_sha256: "7a9de9e204758d5c7fa692587da6c7b1668c1fe7e5edcca4545518a6aa8cf3ef"
+  ep18_cpu_contract_source_revision: "193382a184308f6800331f3db829f76dc4294cfe"
+  evidence_note: "These pins bind named artifacts. They do not certify input eligibility, runtime attestation, human provenance or a replacement package."

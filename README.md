@@ -1,63 +1,62 @@
-# V2D Challenge — Track 1 Submission (Team: Ajoru)
+# V2D Challenge — producing code and audit evidence (Team: Ajoru)
 
-Producing code and reproduction documentation for the NVIDIA
-Video-to-Data Challenge, Track 1 (monocular human+object
-reconstruction on the 30 scored episodes → packed Parquet → local
-eval → submission).
-
-## What this repository is
-
-- `pipeline/` — the glue that drives the public NVIDIA reconstruction
-  stack on the Track-1 corpus: deterministic SAM2 auto-prompting
-  (GroundingDINO boxes → `Sam2Prompts` JSON), host bootstrap, Grounding
-  DINO setup, and the per-episode driver (SAM2 masks → CARI4D h5 pack →
-  SAM-3D mesh + MoGe depth + FoundationPose autoscale → CARI4D
-  inference). One JSONL receipt row per episode; stage markers make
-  every stage independently resumable. `track1_pack_episodes.py` adapts
-  the refined bundles to the packer's npz contract;
-  `track1_pull_done.sh` pulls packed inputs for episodes completed in
-  object storage; `track1_stub_episodes.py` writes format-valid
-  placeholder episodes (used only for pipeline-validation submissions,
-  receipt-marked STUB vs REAL).
-- `pipeline/vertex/` — the parallel-lane orchestration used for part of
-  the run: a Vertex AI CustomJob image (`Dockerfile` + `entrypoint.sh`)
-  that pulls the venv/kit/weights payloads from object storage, claims
-  episodes via object-lock CAS, and syncs per-episode outputs back.
-  `submit_jobs.py` renders the job templates; `build.sh` builds the
-  image via Cloud Build; `drip_feed.py` tops up the pending-job pool.
-  Infra identifiers are environment variables (`GCP_PROJECT`,
-  `V2D_GCS_BUCKET`, `VERTEX_SA`, `GCS_BUCKET`, `V2D_RUNNER_IMAGE`) —
-  nothing project-specific is hardcoded.
-- `pipeline/patches/track1_hotfixes_20261015/` — the exact patch set
-  applied to NVIDIA's reconstruction code for this run (refinement
-  checkpointing, FoundationPose pose-render chunking, geometry-crop
-  fallback, layout reprovision). These mutate producing code, so they
-  are part of the submission's provenance.
-- `reproduce.sh` — one-command reproduction driver (preflight →
-  auto-prompts → episode driver → pack → local eval); fails fast on
-  missing inputs, no silent fallback.
-- `pins.yaml` — reproducibility pins: kit revision, corpus version,
-  weight hashes, artifact hash (filled at run time, frozen before the
-  submission commit).
-- `docs/REPRODUCTION.md` — stage-by-stage reproduction guide.
-- `RELEASE_MANIFEST.yaml` — file/provenance inventory with patent-class
-  and license tags per artifact.
-- `THIRD_PARTY_NOTICES.md` — third-party license inventory and pins.
-
-Run receipts and per-episode audit artifacts are generated at run time
-under `$TRACK1_RECEIPTS/` — they are run artifacts, not repository
-contents.
+This repository documents the code and audit trail for our NVIDIA
+Video-to-Data Challenge work. It is currently a private,
+organizer-verification repository, not a public release.
 
 ## Scope
 
-This repository is the complete producing code for the submission:
-the organizer kit (referenced, not vendored), the pipeline glue in
-`pipeline/`, and the kit hotfixes in `pipeline/patches/`. Everything
-needed to reproduce the packed artifact from the released corpus and
-weights is here.
+- Track 1 reconstruction pipeline (`pipeline/track1_*`, kit hotfixes and
+  `reproduce.sh`), preserved for provenance.
+- Track 2 policy/evaluation tooling (`pipeline/track2_*`), including the
+  independently hash-pinned `track2_donor_eval.py` adapter.
+- `docs/` and `receipts/` — current audit state, technical-report evidence
+  summaries, and explicit validity caveats.
+- `tests/` — regression guards for retired packaging paths and the curated
+  evidence contract.
 
-## Status
+## Current status
 
-Pre-submission. This repository is private during the competition
-period; access is granted to the V2D organizers for verification
-purposes.
+**No new submission-ready package is claimed in this update.**
+
+The latest Tier-2 evidence pass found 30 saved outputs, but the unmodified
+official packer rejected episodes 6, 7, 12, 13, 28 and 29. Independent input
+hashes show those six consumed released Tier-1 inputs while carrying Tier-2
+manifests. See `docs/STATUS_20261031.md` and
+`receipts/20261031/tier2_evidence_summary.json`.
+
+The retained ep18 3.072M-step variant completed and failed its prescribed
+world-0 stability/object targets. Its configuration differs from the
+selected fresh-residual recipe; it is failure evidence for that variant,
+not a valid Tier-3 entry or a clean test of that recipe. See
+`receipts/20261031/ep18_variant_summary.json`.
+
+## Repository contents
+
+- `pipeline/` — reconstruction, retarget and policy/evaluation glue. The
+  Track-2 adapter digest is
+  `a84ecbec84b37ea38fb4cb511524ff619eecbbd60b18900836d6af92e578a338`.
+- `pipeline/patches/track1_hotfixes_20261015/` — exact producing hotfixes
+  for the preserved Track-1 run.
+- `docs/REPRODUCTION.md` — reproduction notes for each lane, with current
+  Track-2 provenance corrected against evidence.
+- `docs/METHODOLOGY.md` — the audit method and its limits.
+- `docs/STATUS_20261031.md` — current validity state and blockers.
+- `receipts/README.md` and `receipts/20261031/` — curated evidence subset.
+  Raw transcripts, datasets, weights and private audit internals are
+  intentionally omitted.
+- `RELEASE_MANIFEST.yaml` — regenerated shipped-file inventory. The file is
+  intentionally self-excluded from its own hash table.
+- `pins.yaml` — known artifact/tool pins and the unresolved historical pins.
+
+## Verification
+
+```bash
+python3 -m unittest tests/test_20261031_receipts.py
+python3 -m unittest tests/test_track2_policy_submission_guard.py
+python3 tools/generate_release_manifest.py
+```
+
+Do not replace an entry, upload a package, alter a tier label, or stamp a
+new code-commit URL onto an old artifact without an independently verified
+replacement.

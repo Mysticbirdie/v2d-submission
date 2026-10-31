@@ -1,0 +1,37 @@
+{
+  "schema": "v2d.curated_review_index.v1",
+  "generated_utc": "2026-10-31T11:52:42Z",
+  "status": "execution_metadata_only_not_transcript",
+  "purpose": "record that bounded multi-model review evidence existed and where its immutable internal artifacts were preserved; it is not an admission, organizer ruling, eligibility certificate, or transcript dump",
+  "participants": {
+    "argon": "gemini-4-argon",
+    "elorian_t2": "elorian/glimpse",
+    "elorian_t3": "elorian/glimpse",
+    "kimi_k3_cloud": "kimi-k3",
+    "deepseek_v4_pro_cloud": "deepseek-v4-pro",
+    "glm_5_3_cloud": "glm-5.3",
+    "kimi_k2_7_code_cloud": "kimi-k2.7-code",
+    "mistral_large_4_cloud": "mistral-large-4",
+    "minimax_m3_cloud": "minimax-m3",
+    "muse_spark_open_cloud": "muse-spark-open",
+    "nemotron_3_ultra_cloud": "nemotron-3-ultra",
+    "glm_5_2_cloud": "glm-5.2",
+    "deepseek_v4_1_flash_cloud": "deepseek-v4.1-flash"
+  },
+  "responses": 13,
+  "independent_reviewers": 12,
+  "verdict_summary": "conditional support for read-only saved-output verification and one unmodified official packer test; no support for duplicate GPU execution, hidden caveat removal, submission replacement, or inferring eligibility from packer/receipt success",
+  "not_included": [
+    "raw prompts",
+    "raw transcripts",
+    "private governance and unrelated internal material",
+    "model internals",
+    "weights/data/trajectory payload bytes"
+  ],
+  "internal_evidence_root": "internal controlled audit storage; location intentionally omitted",
+  "limitations": [
+    "reviewers inspected a brief, not all primary artifacts",
+    "review statements are advisory and were independently adjudicated against bytes and official tooling",
+    "reviewer claims about organizer behavior are not authoritative challenge rulings"
+  ]
+}
