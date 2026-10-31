@@ -60,3 +60,11 @@ python3 tools/generate_release_manifest.py
 Do not replace an entry, upload a package, alter a tier label, or stamp a
 new code-commit URL onto an old artifact without an independently verified
 replacement.
+
+## License
+
+Apache-2.0 — see `LICENSE`. Third-party components are consumed at run
+time only (fetched by the operator/evaluator, never redistributed here);
+their terms are listed in `THIRD_PARTY_NOTICES.md` and remain with their
+owners. Organizer-distributed challenge data and the evaluation kit are
+not covered by this license.

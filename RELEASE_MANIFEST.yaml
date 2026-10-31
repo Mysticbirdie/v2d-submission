@@ -21,176 +21,179 @@ allowances:
 
 files:
   - path: .gitignore
-    license: none-asserted-evaluation-only
+    license: Apache-2.0
     sha256: 4bcc999f1ed4ca77420dde81f54714c259dc92a688632a8fd2376b6f0c6fe705
   - path: README.md
-    license: none-asserted-evaluation-only
-    sha256: 49dbadc9382a2b6b41f9d54ee82b45542cf9d15453757b24528516872fc3ae05
+    license: Apache-2.0
+    sha256: f7a9ca3bc67c9451713344f218ebc789f82d6631e43477f611f33566e3fa4acd
   - path: THIRD_PARTY_NOTICES.md
-    license: none-asserted-evaluation-only
+    license: Apache-2.0
     sha256: 2d01841fe0bfa8842b0ebf9ea08e838eb8d774a23596600a2eced7acc761eabb
   - path: docs/METHODOLOGY.md
-    license: none-asserted-evaluation-only
+    license: Apache-2.0
     sha256: 561b0c5105e5e8a09d3de3bf003a209e32a1252d4e45487f50dfaf1f49f4450c
   - path: docs/REPRODUCTION.md
-    license: none-asserted-evaluation-only
+    license: Apache-2.0
     sha256: 14b9a99c4083386a1654a5e85a7f7a1af5b313c54530cd2de8ebf55cbabd9c87
   - path: docs/STATUS_20261031.md
-    license: none-asserted-evaluation-only
+    license: Apache-2.0
     sha256: 38ef6a15c4b67a5d85dd04ccff08ba1ed2a054296c3b381d0964b9f2aa237b6a
   - path: pins.yaml
-    license: none-asserted-evaluation-only
+    license: Apache-2.0
     sha256: b139ffe572874e12a37abdf2acb6acc206737e14b24bfdf4e5c39e97c9996957
   - path: pipeline/patches/track1_hotfixes_20261015/MANIFEST.md
-    license: none-asserted-evaluation-only
+    license: Apache-2.0
     sha256: 5bb071f6d33a883e9575f48411d6cf23d7ff28c0f2232167db2f721bdeb08305
   - path: pipeline/patches/track1_hotfixes_20261015/P1a_utils_matmul.patch
-    license: none-asserted-evaluation-only
+    license: Apache-2.0
     sha256: 8125dbdd606a0b85ccd0e68d17cf2e8e8982d8fbf448c000bf008a06d227b0f3
   - path: pipeline/patches/track1_hotfixes_20261015/P2_fp_inf_sanitize.patch
-    license: none-asserted-evaluation-only
+    license: Apache-2.0
     sha256: b628c3cb11f17327f151d2e82cdad08c3e94fe1cad6e5005cfb081c281eef188
   - path: pipeline/patches/track1_hotfixes_20261015/apply_patches.sh
-    license: none-asserted-evaluation-only
+    license: Apache-2.0
     sha256: e6c77acbde49c74bd1ac9bca5df93db70b8014fb711602be5b3a527c3177e891
   - path: pipeline/patches/track1_hotfixes_20261015/patch_fp_render_bs_P6.py
-    license: none-asserted-evaluation-only
+    license: Apache-2.0
     sha256: ab508c90d58c4c5b4c1210ebf11be281855ad9ddc3e3c69bb256f6f6f24fe1a7
   - path: pipeline/patches/track1_hotfixes_20261015/patch_geometry_crop_P5_diag.py
-    license: none-asserted-evaluation-only
+    license: Apache-2.0
     sha256: 3fac3ff96fbff7197ba53bc9f5d60d9d842bb481eff7e6db2a6186328ba3b124
   - path: pipeline/patches/track1_hotfixes_20261015/patch_geometry_crop_P5_fallback.py
-    license: none-asserted-evaluation-only
+    license: Apache-2.0
     sha256: 79fa92f9f50f8f83df86376ae708856511f82891bfc5fdb55adfef355fc9c152
   - path: pipeline/patches/track1_hotfixes_20261015/patch_h5_xyzmap_P3.py
-    license: none-asserted-evaluation-only
+    license: Apache-2.0
     sha256: 19d5d095849b392aa3dc2a0943043bed037bba29ef6923596941eb7733ea24f8
   - path: pipeline/patches/track1_hotfixes_20261015/patch_refineout_P1b.py
-    license: none-asserted-evaluation-only
+    license: Apache-2.0
     sha256: 3e413ccd82153e4b6501e10edcac6567baed079e152c92db46cfa13ca3a4cc47
   - path: pipeline/patches/track1_hotfixes_20261015/patch_refineout_P4_save_every.py
-    license: none-asserted-evaluation-only
+    license: Apache-2.0
     sha256: fae42e0d1b0e3e233195d5bbac9fe67804de938c3b6930ed4b28a5f35ca3059d
   - path: pipeline/patches/track1_hotfixes_20261015/patch_wild_inference_frame_ctx.py
-    license: none-asserted-evaluation-only
+    license: Apache-2.0
     sha256: 54f684d4a253ca01b01187342d7291cda833775cc13dfccca40090cb095f16aa
   - path: pipeline/patches/track1_hotfixes_20261015/reprovision_layout.sh
-    license: none-asserted-evaluation-only
+    license: Apache-2.0
     sha256: 95ae2cfd6910e08a2a4c3434dc5f601a7639d2c6f876fbf5e3a431d15a1e5299
   - path: pipeline/t2_blitz_driver.sh
-    license: none-asserted-evaluation-only
+    license: Apache-2.0
     sha256: 0a14218d9b4746c687e35df906f4eee36de1b89e7d7a194a2b359af1677ddd92
   - path: pipeline/t2_blitz_worker.sh
-    license: none-asserted-evaluation-only
+    license: Apache-2.0
     sha256: c07295ad61f57c801990e33359493b8eb0381bc6d81baea645f7f5f477bda732
   - path: pipeline/t2_donor_eval.sh
-    license: none-asserted-evaluation-only
+    license: Apache-2.0
     sha256: f92375177091e79e4541dae67bc21854306fa675ed819e422a4e8ee4592f5029
   - path: pipeline/track1_autoprompt.py
-    license: none-asserted-evaluation-only
+    license: Apache-2.0
     sha256: 9fec3d903bf4ca3a7b2dcd7c6825a82ad5d6957d8071091ddfee1d290bf6328b
   - path: pipeline/track1_final_queue.sh
-    license: none-asserted-evaluation-only
+    license: Apache-2.0
     sha256: e8599a801797c7f7c58e3fd68ff52d588bc0bc62218d49516481b1f45926e111
   - path: pipeline/track1_gcp_env.sh
-    license: none-asserted-evaluation-only
+    license: Apache-2.0
     sha256: f7e8bc6cc1f86cb1788afc193bb43b29a3256072843a7eb555d23362ca65f1fd
   - path: pipeline/track1_gdino_setup.sh
-    license: none-asserted-evaluation-only
+    license: Apache-2.0
     sha256: bed63ae8e587554cb5fc72e367f0b81fbd368d39a6c3f440c346c3a01812521d
   - path: pipeline/track1_pack_episodes.py
-    license: none-asserted-evaluation-only
+    license: Apache-2.0
     sha256: 1c5866bb3a06367a1bccb7b1ed0568eb3bb2324e85bb2264764efe6956ea9ada
   - path: pipeline/track1_pull_done.sh
-    license: none-asserted-evaluation-only
+    license: Apache-2.0
     sha256: 6c7c5f11fd9c9903b2fa70c7581675efb2f73cec8c007e1605e8df11c2bfd4e1
   - path: pipeline/track1_run_episodes.py
-    license: none-asserted-evaluation-only
+    license: Apache-2.0
     sha256: 950e2c9f341ade9d19041971c8a3257103c54a5be88ced6502fdf818b29336d1
   - path: pipeline/track1_spend_guard.sh
-    license: none-asserted-evaluation-only
+    license: Apache-2.0
     sha256: 7a33785f6baf78c2a34c984bed4bd0232979d4a71c17a369ec45f57d59b5125b
   - path: pipeline/track1_stub_episodes.py
-    license: none-asserted-evaluation-only
+    license: Apache-2.0
     sha256: 2dfd08511081a0f06e9e6306371b75b1fdda2e49be80db3eb3b11f79bd8d1a68
   - path: pipeline/track1_vast_bootstrap.sh
-    license: none-asserted-evaluation-only
+    license: Apache-2.0
     sha256: 92963cbdc17ccda2d13b0faafa4b732bd601f5833ee280b17083ed03409c143e
   - path: pipeline/track2_donor_eval.py
-    license: none-asserted-evaluation-only
+    license: Apache-2.0
     sha256: a84ecbec84b37ea38fb4cb511524ff619eecbbd60b18900836d6af92e578a338
   - path: pipeline/track2_floor_submission.py
-    license: none-asserted-evaluation-only
+    license: Apache-2.0
     sha256: ef9546ffa97c6fb43707149082c85cb633e99621313e1097633d0d25a1790a1e
   - path: pipeline/track2_geom.py
-    license: none-asserted-evaluation-only
+    license: Apache-2.0
     sha256: 2536188ebfe315d822cc00990281501001256abacf040f6a17da495a43be783a
   - path: pipeline/track2_policy_submission.py
-    license: none-asserted-evaluation-only
+    license: Apache-2.0
     sha256: 08f4a3043628573b73c5ab96c9bb73cade03fe4e960b6bc4d8d9a6d8cbc07995
   - path: pipeline/track2_retarget_stage.py
-    license: none-asserted-evaluation-only
+    license: Apache-2.0
     sha256: 75abf724c80c51bb170f2814118be845db97da7c8458e07458a8b05d1d7a211c
   - path: pipeline/track2_roster_retarget_t2.sh
-    license: none-asserted-evaluation-only
+    license: Apache-2.0
     sha256: e2329da71d85957d03bcb8e130bf0b1491667fb0baca120f1f5a97d42269c37d
   - path: pipeline/track2_to_soma_npz.py
-    license: none-asserted-evaluation-only
+    license: Apache-2.0
     sha256: fd71e04427787aaedf3833d6617dbcbbe5a9a8219c82247d6945c36910293b52
   - path: pipeline/utils3d_numpy_compat.py
     license: vendored-utils3d-3913c65-see-file-header
     sha256: c0d721513eb27fcac36d49501c58d37b0fe5c52aac9f4b67d86749aa869d64cf
   - path: pipeline/vertex/Dockerfile
-    license: none-asserted-evaluation-only
+    license: Apache-2.0
     sha256: cca00176871b6dceabf6ce51bd9f3dfc769e25f3510db82e7a9d4bf98d94ea05
   - path: pipeline/vertex/build.sh
-    license: none-asserted-evaluation-only
+    license: Apache-2.0
     sha256: 40d9be0096a185a810bfdf4013232ed8797acb889122244c8cc423a0fef6ced3
   - path: pipeline/vertex/customjob_t4_template.yaml
-    license: none-asserted-evaluation-only
+    license: Apache-2.0
     sha256: 145328f1b77c773ac88a26af1020806e8307b1105756c0e2f52137743eac2a70
   - path: pipeline/vertex/customjob_template.yaml
-    license: none-asserted-evaluation-only
+    license: Apache-2.0
     sha256: 01027bc534ea9f05312dcf90a93375b77791dce28992de604682a167b45085d7
   - path: pipeline/vertex/drip_feed.py
-    license: none-asserted-evaluation-only
+    license: Apache-2.0
     sha256: af8622e126a8ebcf7ce18c8d760afc2a637b7143412973d092ac79b26b819847
   - path: pipeline/vertex/entrypoint.sh
-    license: none-asserted-evaluation-only
+    license: Apache-2.0
     sha256: 14c455b9b5580e52fa213ed3bd83ff81610d5217e6075e765f925da3c692c909
   - path: pipeline/vertex/submit_jobs.py
-    license: none-asserted-evaluation-only
+    license: Apache-2.0
     sha256: 94112385562b7e190f1a7a1ea528f4763603a8ad3ee928af6c92f1281941024c
   - path: pipeline/vertex/sweep_stale_locks.sh
-    license: none-asserted-evaluation-only
+    license: Apache-2.0
     sha256: 679c5287720bebd94eda3f154d18b3ba8c4a18eebb25ca91b816c1aed43f0f49
+  - path: receipts/20261031/audit_scorecard.json
+    license: Apache-2.0
+    sha256: 07acc26c0c3947f5df96655d1a41e50d34bf42eda1d193c2e386635f76af4d53
   - path: receipts/20261031/ep18_variant_summary.json
-    license: none-asserted-evaluation-only
+    license: Apache-2.0
     sha256: d88afccc1ecccf889923a24c6d312f2707144530354652dc79d008f25b8625f7
   - path: receipts/20261031/review_index.json
-    license: none-asserted-evaluation-only
+    license: Apache-2.0
     sha256: d38190bf271a9046cd9f93def74f839da9d9d3df6f6c9a67fbb25a854a6b601f
   - path: receipts/20261031/tier2_evidence_summary.json
-    license: none-asserted-evaluation-only
+    license: Apache-2.0
     sha256: af6bfbc658a799c86c14d3f97b5fc118336b1379ee2ebf9cbb7f85370d354749
   - path: receipts/README.md
-    license: none-asserted-evaluation-only
+    license: Apache-2.0
     sha256: 8cfec174422ae845d98f78be22c5bdfbadc3a295c6a14dc060f684070e74fe61
   - path: reproduce.sh
-    license: none-asserted-evaluation-only
+    license: Apache-2.0
     sha256: 9c158f2628fb87c46a2fdcc35d9f9cbe5ec5ae6ddc3110c58c4e64a4d266b12e
   - path: requirements.txt
-    license: none-asserted-evaluation-only
+    license: Apache-2.0
     sha256: e05d4607f50528e51046018d3d5f9fd62d0101f0484369ec36acd9c49b72169e
   - path: tests/test_20261031_receipts.py
-    license: none-asserted-evaluation-only
+    license: Apache-2.0
     sha256: 5410c4ec1022eb2cba8b6f244352cf2812e89da2e58097f6b841b90f61df66c8
   - path: tests/test_track2_policy_submission_guard.py
-    license: none-asserted-evaluation-only
+    license: Apache-2.0
     sha256: a9e30d7abadd485759bc9ab63a8e8ddbcb0041b5042c9d91aad63aeca6e95137
   - path: tools/generate_release_manifest.py
-    license: none-asserted-evaluation-only
-    sha256: 85080a0593d894ea050d91c5173179bfb685f6a166924ffbdd0608d3ec3493ca
+    license: Apache-2.0
+    sha256: bb28262769f448511ff48ad542472f196f9c266579a339735d5093d672f0f87b
 models:
   - name: nvidia/cari4d_commercial
     source: huggingface gated — fetched by consumer; pin in pins.yaml

@@ -64,7 +64,7 @@ def render(paths: list[str], root: Path) -> str:
         if not path.is_file():
             raise FileNotFoundError(rel)
         license_tag = LICENSE_OVERRIDES.get(
-            rel, "none-asserted-evaluation-only"
+            rel, "Apache-2.0"
         )
         lines.extend(
             (
