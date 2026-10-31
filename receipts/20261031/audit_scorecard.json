@@ -1,0 +1,48 @@
+{
+  "schema": "v2d.curated_audit_scorecard.v1",
+  "status": "curated_audit_summary_not_original_receipt",
+  "generated_utc": "2026-10-31T13:00:00Z",
+  "purpose": "Measured performance of the multi-agent audit process itself: what its gates caught before shipment, what humans caught that the gates missed, and what limits apply. This evidence exists so the methodology claims are checkable rather than asserted. It certifies nothing about challenge eligibility.",
+  "source": {
+    "kind": "append-only internal selftest journal",
+    "entries_at_snapshot": 21,
+    "window": "2026-10-29 through 2026-10-31",
+    "location": "internal controlled audit storage; location intentionally omitted"
+  },
+  "counts": {
+    "entries": 21,
+    "system_catches": 15,
+    "human_caught_misses": 5,
+    "resource_notes": 1
+  },
+  "entries": [
+    {"utc": "2026-10-29", "check": "documented_framemap", "class": "system_catch", "caught": "6 false-positive lineages (searched-offset artifacts) demoted", "would_have_been": "reported as verified"},
+    {"utc": "2026-10-29", "check": "quality_gate", "class": "system_catch", "caught": "ep02 positive-lineage but broken recon (1.03m off GT)", "would_have_been": "reused as good ingredient"},
+    {"utc": "2026-10-29", "check": "regression_test", "class": "system_catch", "caught": "verifier rejects roster-substitution + GT-as-input on real data", "would_have_been": "shipped v3-style conditioning"},
+    {"utc": "2026-10-29T18:40Z", "check": "native_route_topology+3frame", "class": "system_catch", "caught": "parametric route dead (missing npz assets) before any fitting; low_lod import bug; absolute_pose convention needed", "would_have_been": "wrong-route investment + silently wrong round-trip joints"},
+    {"utc": "2026-10-30", "check": "kelly_review", "class": "human_catch", "missed_by": "ajoru", "caught": "d1 runbook encoded 100352-step under-trained recipe", "would_have_been": "repeated early-checkpoint failure"},
+    {"utc": "2026-10-30", "check": "kelly_review", "class": "human_catch", "missed_by": "ajoru", "caught": "d2 G1 used clean-GT threshold as operational gate (leak-by-gate)", "would_have_been": "subtle GT leak into input construction"},
+    {"utc": "2026-10-30", "check": "kelly_review", "class": "human_catch", "missed_by": "ajoru", "caught": "d3 ep16 T2-donor result labeled as T3 evidence/dominant cause", "would_have_been": "misattributed improvement claim"},
+    {"utc": "2026-10-30", "check": "lint_t3_manifest", "class": "system_catch", "caught": "d1+d2 defects still present in SKILL.md (file agent actually reads) — lint now covers all instruction files, launch hashes receipted", "missed_by": "ajoru had fixed manifest/runbook but not SKILL.md — consistency check added"},
+    {"utc": "2026-10-30", "check": "rotation_arbitration", "class": "system_catch", "caught": "consumed==pose_abs_postopt full pose verified all 5 positives (rot<=0.2deg); 'orientation bug' was fp canonical-frame artifact — prevented misdirected conversion fix", "would_have_been": "wrong repair target"},
+    {"utc": "2026-10-30", "check": "throughput_measure", "class": "system_catch", "caught": "sustained 1473 env-steps/s -> full recipe ~66h/ep -> '30 eps in 48h/$80' infeasible by ~2 orders", "would_have_been": "silent under-trained campaign"},
+    {"utc": "2026-10-30", "check": "resource", "class": "resource_note", "note": "L4 stockout us-central1-c; measurement completed via read-only disk mount on e2-small instead — $0.03 vs blocked"},
+    {"utc": "2026-10-31T00:17:40.618577Z", "check": "advisor premise: 13 mask_static eps have frozen object cols + all have cari4d ckpts", "class": "system_catch", "caught": true, "would_have_been": "object-column injection attempted on already-moving donor parquets; 11 missing pose_abs_postopt sources assumed present"},
+    {"utc": "2026-10-31T00:17:40.618577Z", "check": "zerores verdict framing: done/trunc vs baseline", "class": "system_catch", "caught": true, "would_have_been": "claimed 0/64 terminations as new evidence; baseline also 0/64 (termination disabled) — corrected to pelvis-height timing"},
+    {"utc": "2026-10-31T00:17:40.618577Z", "check": "donor-runtime parquet = eligible T3 conditioning", "class": "system_catch", "caught": true, "would_have_been": "moving streams reported as eligibility; lineage marked UNVERIFIED in staging table"},
+    {"utc": "2026-10-31T11:52:42Z", "check": "t2 live storage receipts versus stale nine-episode ledger", "class": "system_catch", "caught": true, "would_have_been": "Duplicate GPU evaluation of nine episodes already completed at 05:16-05:31 UTC"},
+    {"utc": "2026-10-31T11:52:42Z", "check": "ep18 saved checkpoint config versus selected work order", "class": "system_catch", "caught": true, "would_have_been": "Completed zero-reset-assistance/immediate-FFP-zero variant misrepresented as the exact selected arm"},
+    {"utc": "2026-10-31T11:52:42Z", "check": "official T2 packer rejection plus released-input SHA exclusion", "class": "system_catch", "caught": true, "would_have_been": "Six Tier-1-conditioned preserved episodes with Tier-2 labels presented as a valid complete Tier-2 entry"},
+    {"utc": "2026-10-31T11:52:42Z", "check": "source-rotation verifier branch and independent full858-frame pose comparison", "class": "system_catch", "caught": true, "would_have_been": "A supplied --source-rot argument treated as numerical rotation verification without loading the source"},
+    {"utc": "2026-10-31T11:52:42Z", "check": "later native-SOMA consumer/retarget reports versus older failed bridge diagnostic", "class": "system_catch", "caught": true, "would_have_been": "Older failed internal-frame metrics used as proof the latest full-sequence human bridge was unavailable, prompting unnecessary redo"},
+    {"utc": "2026-10-31T12:40:00Z", "check": "council brief vs work order", "class": "human_catch", "missed_by": "ajoru", "caught": "brief asked GO/NO-GO on a 3-episode pilot that does not exist in the work order (selected arm is ep18-only); council verdicts were conditioned on the misframed question", "would_have_been": "council NO-GO misread as blocking the prescribed arm"},
+    {"utc": "2026-10-31T12:40:00Z", "check": "untargeted /impact invocation", "class": "human_catch", "missed_by": "ajoru", "caught": "skill invoked without map target; reviewer picked unrelated draft map on production worktree and appended review notes", "would_have_been": "stray reviewer edits lingering on production main worktree"}
+  ],
+  "limitations": [
+    "would_have_been is an inference, not a counterfactual measurement: prevented outcomes are claimed, not observed",
+    "misses are recorded only when noticed; defects nobody caught are invisible to this ledger",
+    "the scorecard measures audit-process hygiene, not model or challenge correctness",
+    "a catch does not certify the fixed artifact as correct, eligible, or submittable",
+    "counts cover one campaign window only; they are not a rate or a guarantee"
+  ]
+}

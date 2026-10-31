@@ -52,6 +52,37 @@ trajectory-hash), and this document together let an auditor answer
 the submitter's word — the review trail is the evidence.
 
 
+## Measured audit-system performance
+
+The gate methodology is itself measured, not just asserted. An append-only
+internal journal records each check, what it caught, and what would have
+happened without it. The curated snapshot (`receipts/20261031/audit_scorecard.json`)
+covers the 2026-10-29 → 2026-10-31 window: **15 system catches, 5
+human-caught misses, 1 resource note** across 21 entries.
+
+Representative catches: a stale ledger claiming nine evaluations were
+missing (would have duplicated GPU spend); six Tier-1-conditioned inputs
+carrying Tier-2 labels (would have shipped as a complete entry); a
+completed 3.072M-step variant whose saved config deviated from the
+selected recipe (would have been reported as the recipe's result); a
+verifier flag that recorded a rotation source without loading it (would
+have read as numerical verification); a throughput measurement showing
+the campaign plan was infeasible by ~2 orders of magnitude (would have
+been a silent under-trained campaign).
+
+The misses matter as much as the catches. Five defects were caught by
+the human owner after the gates passed: an under-trained recipe
+embedded in a runbook, a clean-GT threshold used as an operational gate
+(a subtle ground-truth leak), a Tier-2 donor result mislabeled as
+Tier-3 evidence, a council brief that asked about a pilot configuration
+absent from the work order, and an untargeted review invocation that
+reached an unrelated draft on a production worktree. Recording them is
+deliberate: a scorecard that shows zero misses is evidence of
+laundering, not of quality. The current honest claim is **catches
+exceed misses and misses are recorded** — not flawlessness, and not a
+rate guarantee beyond this window.
+
+
 ## Evidence boundary
 
 A green review, saved artifact, schema pass or package-generation success

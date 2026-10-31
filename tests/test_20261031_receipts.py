@@ -71,12 +71,43 @@ class Ep18Variant(unittest.TestCase):
         self.assertIn("does not prove human-stream origin", lineage["scope"])
 
 
+class AuditScorecard(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.data = load("audit_scorecard.json")
+
+    def test_counts_are_internally_consistent(self):
+        counts = self.data["counts"]
+        entries = self.data["entries"]
+        self.assertEqual(counts["entries"], len(entries))
+        by_class = {"system_catch": 0, "human_catch": 0, "resource_note": 0}
+        for entry in entries:
+            self.assertIn(entry["class"], by_class)
+            by_class[entry["class"]] += 1
+        self.assertEqual(counts["system_catches"], by_class["system_catch"])
+        self.assertEqual(counts["human_caught_misses"], by_class["human_catch"])
+        self.assertEqual(counts["resource_notes"], by_class["resource_note"])
+
+    def test_misses_cannot_be_laundered_to_zero(self):
+        human_misses = [
+            e for e in self.data["entries"]
+            if e["class"] == "human_catch" and e.get("missed_by")
+        ]
+        self.assertGreater(len(human_misses), 0)
+
+    def test_limitations_block_overclaiming(self):
+        limitations = " ".join(self.data["limitations"])
+        self.assertIn("not a counterfactual measurement", limitations)
+        self.assertIn("does not certify", limitations)
+
+
 class ReceiptSurface(unittest.TestCase):
     def test_curated_files_are_present_and_json(self):
         for name in (
             "tier2_evidence_summary.json",
             "ep18_variant_summary.json",
             "review_index.json",
+            "audit_scorecard.json",
         ):
             data = load(name)
             self.assertTrue(data["schema"].startswith("v2d.curated"))

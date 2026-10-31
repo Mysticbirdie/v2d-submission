@@ -20,6 +20,11 @@ hashes and release-relative descriptions.
 - `20261031/review_index.json` — review execution metadata only: seat names,
   artifact hashes, response hashes and timestamps. Raw prompts, transcripts
   and private adjudication material remain internal.
+- `20261031/audit_scorecard.json` — measured performance of the audit
+  process itself: 21 journal entries split into system catches (15),
+  human-caught misses (5) and resource notes (1), with explicit
+  limitations. Evidence that the review trail catches real defects —
+  including its own earlier state — while recording where it did not.
 
 ## Evidence boundary
 

@@ -31,7 +31,7 @@ files:
     sha256: 2d01841fe0bfa8842b0ebf9ea08e838eb8d774a23596600a2eced7acc761eabb
   - path: docs/METHODOLOGY.md
     license: none-asserted-evaluation-only
-    sha256: bb73c027e2ebdef14d84e17274566c2c54ef7896e155744ea83c884c675b9d42
+    sha256: 561b0c5105e5e8a09d3de3bf003a209e32a1252d4e45487f50dfaf1f49f4450c
   - path: docs/REPRODUCTION.md
     license: none-asserted-evaluation-only
     sha256: 14b9a99c4083386a1654a5e85a7f7a1af5b313c54530cd2de8ebf55cbabd9c87
@@ -175,7 +175,7 @@ files:
     sha256: af6bfbc658a799c86c14d3f97b5fc118336b1379ee2ebf9cbb7f85370d354749
   - path: receipts/README.md
     license: none-asserted-evaluation-only
-    sha256: dacb8217fc9b0c918b102bd45821d4ea990748a9a443779d79adf5b97d811c0e
+    sha256: 8cfec174422ae845d98f78be22c5bdfbadc3a295c6a14dc060f684070e74fe61
   - path: reproduce.sh
     license: none-asserted-evaluation-only
     sha256: 9c158f2628fb87c46a2fdcc35d9f9cbe5ec5ae6ddc3110c58c4e64a4d266b12e
@@ -184,7 +184,7 @@ files:
     sha256: e05d4607f50528e51046018d3d5f9fd62d0101f0484369ec36acd9c49b72169e
   - path: tests/test_20261031_receipts.py
     license: none-asserted-evaluation-only
-    sha256: 9e6a00c3d58c2d0961977636820b154813fecda9a296a46d50b591a3c14a192f
+    sha256: 5410c4ec1022eb2cba8b6f244352cf2812e89da2e58097f6b841b90f61df66c8
   - path: tests/test_track2_policy_submission_guard.py
     license: none-asserted-evaluation-only
     sha256: a9e30d7abadd485759bc9ab63a8e8ddbcb0041b5042c9d91aad63aeca6e95137
