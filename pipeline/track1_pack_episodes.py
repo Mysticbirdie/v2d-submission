@@ -56,6 +56,171 @@ MHR_PARAM_KEYS = ("mhr_global_rot6d", "mhr_trans", "mhr_body_pose_cont",
                   "mhr_hand", "mhr_shape", "mhr_scale", "mhr_face")
 POSE_ABS_RTOL = 1e-4          # per-frame object scale drift tolerance
 EP_RE = "episode_"
+PACKER_VERSION = 2            # v2: provenance + npz bridge
+
+# provenance tiers — adjudication 2026-10-23, shared schema with
+# Lane-B (object-side fp coast = coasted_high_conf). Integer codes ride in
+# npz as frame_provenance[T]; names ride as provenance_tier_names.
+PROV_OBSERVED = 0
+PROV_COASTED = 1              # coasted_high_conf   (<=15f coast)
+PROV_BRIDGED = 2              # bridged_low_conf    (interior bridge)
+PROV_TAIL = 3                 # unrecoverable_tail  (zero-order hold)
+PROV_PAD = 4                  # padded_outside_crop (crop remap fill rows)
+PROV_TIER_NAMES = ["observed", "coasted_high_conf", "bridged_low_conf",
+                   "unrecoverable_tail", "padded_outside_crop"]
+_TIER_CODE = {n: i for i, n in enumerate(PROV_TIER_NAMES)}
+
+
+def _mat_to_quat(R: np.ndarray) -> np.ndarray:
+    """R[...,3,3] -> quat[...,4] (w,x,y,z). Shepperd's method, branch-free
+    per-matrix selection; input must be proper rotations."""
+    R = np.asarray(R, dtype=np.float64)
+    q = np.empty(R.shape[:-2] + (4,), dtype=np.float64)
+    for i in np.ndindex(R.shape[:-2]):
+        r = R[i]
+        t = np.trace(r)
+        if t > 0:
+            s = 0.5 / np.sqrt(t + 1.0)
+            q[i] = [0.25 / s, (r[2, 1] - r[1, 2]) * s,
+                    (r[0, 2] - r[2, 0]) * s, (r[1, 0] - r[0, 1]) * s]
+        else:
+            k = int(np.argmax([r[0, 0], r[1, 1], r[2, 2]]))
+            if k == 0:
+                s = 2 * np.sqrt(1 + r[0, 0] - r[1, 1] - r[2, 2])
+                q[i] = [(r[2, 1] - r[1, 2]) / s, 0.25 * s,
+                        (r[0, 1] + r[1, 0]) / s, (r[0, 2] + r[2, 0]) / s]
+            elif k == 1:
+                s = 2 * np.sqrt(1 + r[1, 1] - r[0, 0] - r[2, 2])
+                q[i] = [(r[0, 2] - r[2, 0]) / s, (r[0, 1] + r[1, 0]) / s,
+                        0.25 * s, (r[1, 2] + r[2, 1]) / s]
+            else:
+                s = 2 * np.sqrt(1 + r[2, 2] - r[0, 0] - r[1, 1])
+                q[i] = [(r[1, 0] - r[0, 1]) / s, (r[0, 2] + r[2, 0]) / s,
+                        (r[1, 2] + r[2, 1]) / s, 0.25 * s]
+    n = np.linalg.norm(q, axis=-1, keepdims=True)
+    return q / np.where(n == 0, 1.0, n)
+
+
+def _quat_to_mat(q: np.ndarray) -> np.ndarray:
+    """quat[...,4] (w,x,y,z) -> R[...,3,3]."""
+    q = np.asarray(q, dtype=np.float64)
+    w, x, y, z = q[..., 0], q[..., 1], q[..., 2], q[..., 3]
+    R = np.empty(q.shape[:-1] + (3, 3), dtype=np.float64)
+    R[..., 0, 0] = 1 - 2 * (y * y + z * z)
+    R[..., 0, 1] = 2 * (x * y - z * w)
+    R[..., 0, 2] = 2 * (x * z + y * w)
+    R[..., 1, 0] = 2 * (x * y + z * w)
+    R[..., 1, 1] = 1 - 2 * (x * x + z * z)
+    R[..., 1, 2] = 2 * (y * z - x * w)
+    R[..., 2, 0] = 2 * (x * z - y * w)
+    R[..., 2, 1] = 2 * (y * z + x * w)
+    R[..., 2, 2] = 1 - 2 * (x * x + y * y)
+    return R
+
+
+def _hermite(p0, p1, m0, m1, w):
+    """Cubic Hermite — same basis as mhr_patch_v3."""
+    w = np.asarray(w, dtype=np.float64)
+    while w.ndim < p0.ndim:
+        w = w[..., None]
+    return ((2 * w**3 - 3 * w**2 + 1) * p0 + (w**3 - 2 * w**2 + w) * m0
+            + (-2 * w**3 + 3 * w**2) * p1 + (w**3 - w**2) * m1)
+
+
+def _runs(flags):
+    """sorted unique flag positions -> contiguous [lo,hi] inclusive runs."""
+    idx = sorted(set(int(f) for f in flags))
+    if not idx:
+        return []
+    runs, lo = [], idx[0]
+    for a, b in zip(idx, idx[1:] + [idx[-1] + 2]):
+        if b != a + 1:
+            runs.append((lo, a)); lo = b
+    return runs
+
+
+def bridge_runs(flags, n):
+    """Classify flagged runs: interior -> bridged_low_conf; boundary-touching
+    -> unrecoverable_tail (hold, mirrors mhr_patch_v3 adjudication)."""
+    out = []
+    for lo, hi in _runs(flags):
+        tier = PROV_BRIDGED if (lo > 0 and hi < n - 1) else PROV_TAIL
+        out.append((lo, hi, tier))
+    return out
+
+
+def _anchors(lo, hi, clean):
+    """nearest clean positions outside [lo,hi]; None when missing on a side."""
+    a0 = max((c for c in clean if c < lo), default=None)
+    a1 = min((c for c in clean if c > hi), default=None)
+    return a0, a1
+
+
+def bridge_array(a: np.ndarray, runs, n: int) -> np.ndarray:
+    """Hermite-bridge interior runs; zero-order-hold boundary runs.
+    a: [n, ...] any per-frame array (verts flattened, trans, quat)."""
+    a = a.astype(np.float64).copy()
+    clean = sorted(set(range(n)) - {i for lo, hi, _ in runs
+                                    for i in range(lo, hi + 1)})
+    for lo, hi, tier in runs:
+        a0, a1 = _anchors(lo, hi, clean)
+        for b in range(lo, hi + 1):
+            if tier == PROV_TAIL or a0 is None or a1 is None:
+                ref = a0 if a0 is not None else a1
+                a[b] = a[ref]
+                continue
+            w = (b - a0) / (a1 - a0)
+            dt = a1 - a0
+            p0 = clean[clean.index(a0) - 1] if clean.index(a0) > 0 else a0
+            p1 = clean[clean.index(a1) + 1] if clean.index(a1) < len(clean) - 1 else a1
+            m0 = (a[a0] - a[p0]) / max(a0 - p0, 1) * dt
+            m1 = (a[p1] - a[a1]) / max(p1 - a1, 1) * dt
+            a[b] = _hermite(a[a0], a[a1], m0, m1, w)
+    return a
+
+
+def bridge_quats(q: np.ndarray, runs, n: int) -> np.ndarray:
+    """Quaternion Hermite + renorm with hemisphere unroll (mhr_patch_v3).
+    Hermite output leaves the unit sphere — renormalize before use."""
+    q = np.asarray(q, dtype=np.float64).copy()
+    for i in range(1, n):
+        if np.dot(q[i], q[i - 1]) < 0:
+            q[i] = -q[i]
+    q = bridge_array(q, runs, n)
+    return q / np.linalg.norm(q, axis=-1, keepdims=True)
+
+
+def load_init_repair_history(ep_dir: Path, n: int):
+    """mhr_init/*.pkl repair_history (v3 patcher) -> [(lo,hi,tier_code), ...]
+    in pre-pad frame space. v2-patched pkls carry no history -> []."""
+    runs = []
+    for pkl in sorted(ep_dir.glob("mhr_init/*.pkl")):
+        try:
+            with pkl.open("rb") as f:
+                mhr = pickle.load(f)
+        except Exception as e:
+            raise ValueError(f"{pkl.name}: unreadable mhr_init pkl ({e})")
+        hist = mhr.get("repair_history") if isinstance(mhr, dict) else None
+        if not hist:
+            continue
+        for blk in hist.get("blocks", []):
+            lo, hi = (int(x) for x in blk["range"])
+            tier = _TIER_CODE.get(blk.get("tier"), PROV_BRIDGED)
+            if lo < 0 or hi >= n:
+                raise ValueError(f"{pkl.name}: repair block [{lo},{hi}] "
+                                 f"outside decoded frame range 0..{n - 1}")
+            runs.append((lo, hi, tier))
+    return runs
+
+
+def load_npz_flags(path: Path):
+    """adjudicated flags file -> ({ep_idx: [pos]}, quarantined set)."""
+    if not path or not Path(path).is_file():
+        return {}, set()
+    spec = json.loads(Path(path).read_text())
+    flags = {int(k): v["flags"] for k, v in spec.get("episodes", {}).items()}
+    quarantined = {int(k) for k in spec.get("quarantined", {})}
+    return flags, quarantined
 
 
 def rec(ep_dir: Path, status: str, note: str = "", receipts_dir: Path = PACK) -> None:
@@ -170,6 +335,11 @@ def process_episode(ep_dir: Path, args) -> None:
         return rec(ep_dir, "REFINED_MISSING", "run_inference has not completed",
                    args.episodes_dir)
     ep = episode_index(ep_dir)
+    if ep in args.quarantined:
+        return rec(ep_dir, "QUARANTINED",
+                   "episode is quarantined in t1_npz_bridge_flags.json — "
+                   "refusing to pack (audit garbage verdict)",
+                   args.episodes_dir)
     npz_out = Path(args.episodes_dir) / f"episode_{ep:06d}.npz"
     mesh_out = Path(args.episodes_dir) / f"episode_{ep:06d}_object.glb"
     if npz_out.exists() and mesh_out.exists() and not args.overwrite:
@@ -212,6 +382,34 @@ def process_episode(ep_dir: Path, args) -> None:
     if not np.isfinite(extent) or extent <= 0:
         raise ValueError(f"decoded verts degenerate (y extent {extent})")
     verts_m = verts_flip / 100.0 if extent > 10.0 else verts_flip
+
+    # --- provenance + npz bridge (adjudication 2026-10-23) ----------------
+    # Two repair sources merge into one per-frame tier array:
+    #   1. mhr_init repair_history — init-level v3 patches (ep10/22 etc.)
+    #   2. npz flags — adjudicated post-opt census; bridged HERE, at pack.
+    # Frame space for both = position in `frames` = pre-crop-pad npz row.
+    n = len(frames)
+    npz_flags = sorted(set(args.npz_flags.get(ep, [])))
+    if npz_flags and (min(npz_flags) < 0 or max(npz_flags) >= n):
+        raise ValueError(f"{ep_dir.name}: npz flags outside decoded range "
+                         f"0..{n - 1}: {npz_flags}")
+    npz_runs = bridge_runs(npz_flags, n)
+    if npz_runs and not args.dry_run:
+        verts_m = bridge_array(
+            verts_m.reshape(n, -1), npz_runs, n).reshape(verts_m.shape)
+        q = bridge_quats(_mat_to_quat(rotation), npz_runs, n)
+        rotation = _quat_to_mat(q).astype(np.float32)
+        translation = bridge_array(translation, npz_runs, n).astype(np.float32)
+    init_runs = load_init_repair_history(ep_dir, n)
+    prov_n = np.full(n, PROV_OBSERVED, np.int8)
+    for lo, hi, tier in init_runs + npz_runs:
+        prov_n[lo:hi + 1] = np.maximum(prov_n[lo:hi + 1], tier)
+    repair_blocks = np.asarray(
+        [[lo, hi, tier] for lo, hi, tier in sorted(init_runs + npz_runs)],
+        np.int32).reshape(-1, 3)
+    sources = [s for s, r in (("mhr_init_repair_history", init_runs),
+                              ("npz_bridge", npz_runs)) if r]
+
     conv = convert_verts(Path(args.mesh_to_mhr), Path(args.mhr_model), verts_m,
                          tmp, args.device, args.precision)
     pose = np.asarray(conv["pose"], np.float32)
@@ -223,17 +421,53 @@ def process_episode(ep_dir: Path, args) -> None:
         raise ValueError(f"converter returned pose{pose.shape} scales{scales.shape} "
                          f"shape{shape.shape}; expected [{len(frames)},136]/[68]/[45]")
 
+    # crop-offset remap: cropped runs emit local indices [0,crop_len); the
+    # scored-frame contract indexes SOURCE frames, so shift rows into place
+    # and pad head+tail to full source length. Rows outside the crop are
+    # never scored (scored = [crop_lo+25, crop_hi-25]).
+    crop_p = ep_dir / "crop.json"
+    if crop_p.is_file():
+        import json as _json
+        cj = _json.loads(crop_p.read_text())
+        crop_lo = int(cj["crop_lo"])
+        out_len = int(cj.get("source_video_frames", crop_lo + len(frames)))
+        if out_len < crop_lo + len(frames):
+            raise ValueError(f"{ep_dir.name}: crop declares {out_len} source "
+                             f"frames but decoded {crop_lo + len(frames)}")
+        def _pad(a):
+            full = np.empty((out_len,) + a.shape[1:], a.dtype)
+            full[:crop_lo] = a[0]
+            full[crop_lo:crop_lo + len(frames)] = a
+            full[crop_lo + len(frames):] = a[-1]
+            return full
+        pose, rotation, translation = _pad(pose), _pad(rotation), _pad(translation)
+        prov = np.full(out_len, PROV_PAD, np.int8)
+        prov[crop_lo:crop_lo + n] = prov_n
+        repair_blocks = repair_blocks + np.asarray([crop_lo, crop_lo, 0],
+                                                   np.int32)
+        print(f"  {ep_dir.name}: crop remap +{crop_lo} -> len {out_len}",
+              file=sys.stderr)
+    else:
+        prov = prov_n
+
     Path(args.episodes_dir).mkdir(parents=True, exist_ok=True)
     np.savez_compressed(npz_out, pose=pose, scales=scales, shape=shape,
                         object_rotation=rotation, object_translation=translation,
                         object_scale=np.asarray(scale, np.float32),
-                        frame_fixed=np.asarray(1, np.int8))
+                        frame_fixed=np.asarray(1, np.int8),
+                        frame_provenance=prov,
+                        provenance_tier_names=np.asarray(PROV_TIER_NAMES),
+                        repair_blocks=repair_blocks,
+                        repair_sources=np.asarray(sources),
+                        packer_version=np.asarray(PACKER_VERSION, np.int32))
     shutil.copy2(find_object_mesh(ep_dir), mesh_out)
     shutil.rmtree(tmp, ignore_errors=True)   # verts_native+verts ~300-600MB/ep
+    counts = {PROV_TIER_NAMES[t]: int((prov == t).sum())
+              for t in np.unique(prov)}
     rec(ep_dir, "ok",
         f"T={len(frames)} vert_err_mm_mean={np.nanmean(err):.4f} "
         f"max={np.nanmax(err):.4f} object_scale={scale:.6f} "
-        f"precision={args.precision}", args.episodes_dir)
+        f"precision={args.precision} prov={counts}", args.episodes_dir)
 
 
 def main() -> int:
@@ -261,6 +495,10 @@ def main() -> int:
                          "Do NOT point at the sam3d_body bundled copy — the kit doc "
                          "notes it ships under a different licence")
     ap.add_argument("--episodes", default=None, help="comma list of episode indices")
+    ap.add_argument("--npz-flags",
+                    default=str(Path(__file__).parent / "t1_npz_bridge_flags.json"),
+                    help="adjudicated post-opt flag set for npz-level bridging "
+                         "(t1_npz_bridge_flags.json); missing file = no npz repairs")
     ap.add_argument("--device", default="cuda")
     ap.add_argument("--precision", default="float64",
                     choices=["float64", "float32"],
@@ -291,6 +529,11 @@ def main() -> int:
         if not Path(path).exists():
             print(f"missing {what}: {path}", file=sys.stderr)
             return 2
+
+    args.npz_flags, args.quarantined = load_npz_flags(Path(args.npz_flags))
+    if args.quarantined:
+        print(f"quarantine list active: {sorted(args.quarantined)}",
+              file=sys.stderr)
 
     ep_dirs = sorted(p for p in Path(args.results_root).glob(f"{EP_RE}*") if p.is_dir())
     if args.episodes:
