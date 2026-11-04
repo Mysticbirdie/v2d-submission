@@ -153,6 +153,22 @@ layer the experiments sat on top of:
   boundary where most of this campaign's documented failures were
   caught (§4).
 
+**Case: one episode, five failure classes.** ep04 exercised every
+mechanism above before it produced a verified artifact: a garbage
+output caught by kinematic checks and quarantined (IoU 0.0, 1.32 m/frame
+teleport — not packed); a crop re-encode off-by-one (575 vs 574
+frames — diagnosed frame-exact against source, re-encoded, requeued
+under one-shot-retry semantics); two worker-script defects surfaced only
+on this episode (unbound env vars under `set -u`; a frame check reading
+uncropped metadata); a clean rerun that completed and receipted (574
+crop-aware frames, sha256 recorded, ~$3–5 on a spot A100); and finally a
+lane-boundary bookkeeping hazard — the done marker and checkpoint
+landed on a side bucket prefix while the canonical tree still presented
+the episode as held and incomplete, caught at audit before the repack
+could consume the wrong tree. Each class produced a plausible-looking
+"done" or "failed" surface; the receipts are what separated them
+(archive §Nov-4 closeout).
+
 The falsifier of these resilience claims is the dated run receipts
 contradicting the stated recovery behavior — so counts above carry
 their observed dates and are not converted into final totals. The

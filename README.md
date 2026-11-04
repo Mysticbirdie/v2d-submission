@@ -39,7 +39,10 @@ pipeline:
   floor score is never conflated with reconstruction quality.
 - **Consumer-contract checks** examined input lineage, frame coverage,
   representation conventions, and artifact suitability — not merely
-  whether output files exist (historical findings below).
+  whether output files exist. The ep04 saga — five distinct failure
+  classes on a single episode, each caught by a different check — is
+  the concrete case (`docs/INNOVATION_AWARD_REPORT.md` §2; historical
+  findings below).
 
 **Innovation evaluated alongside the competition entries.** Alongside
 the Track-1/Track-2 work, the campaign evaluated **Stella** — a
