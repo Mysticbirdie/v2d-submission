@@ -28,7 +28,7 @@ files:
     sha256: dd543043ab5be93c6644d8856bd4f700d81f1642737b8734b096ce98cff81b93
   - path: README.md
     license: proprietary — private evaluation
-    sha256: b49444dec9f431a13b4c9dac22a32b2d62af30f9690d4d2958a11b1dca82ca56
+    sha256: d026a93d3c0fdd53ae28d0879205602653227e4453e6910acb6ccd56d7de0305
   - path: THIRD_PARTY_NOTICES.md
     license: proprietary — private evaluation
     sha256: 2d01841fe0bfa8842b0ebf9ea08e838eb8d774a23596600a2eced7acc761eabb
@@ -43,7 +43,7 @@ files:
     sha256: bf24b7b459ada4568e8541547bba5fd9a27e1e104ffbf06cd34b6147fcdb82de
   - path: docs/INNOVATION_AWARD_REPORT.md
     license: proprietary — private evaluation
-    sha256: 10bf8664c1b149dc84a6197b1dc51473e8c768f0b6537a623ba433e0ec7bc890
+    sha256: 3f6a9e3bc6ed1d02561063fa6eb21e70079257c1e3049e42b3d5735d711d91fe
   - path: docs/METHODOLOGY.md
     license: proprietary — private evaluation
     sha256: 561b0c5105e5e8a09d3de3bf003a209e32a1252d4e45487f50dfaf1f49f4450c
@@ -55,13 +55,16 @@ files:
     sha256: 38ef6a15c4b67a5d85dd04ccff08ba1ed2a054296c3b381d0964b9f2aa237b6a
   - path: docs/STATUS_20261104.md
     license: proprietary — private evaluation
-    sha256: 928c1930691599cf364bc81e31752469113f4cadfa3f0b2bf3a9a3f4091c565a
+    sha256: 3a15129e90a23507e8e0f63ed46aaa0eaa371e60a410572527dd9ddc1f40bfa0
   - path: docs/TECHNICAL_REPORT.md
     license: proprietary — private evaluation
-    sha256: fc4cae8b85e901bd6ac31be23c5126a1fe4d8fd7fba30a770bff84e4efe4a2bd
+    sha256: 6c09c48866b5eb80cb82ed7f0233b378953d33fa24d74237abef2cfe716d0fb2
   - path: pins.yaml
     license: proprietary — private evaluation
     sha256: b139ffe572874e12a37abdf2acb6acc206737e14b24bfdf4e5c39e97c9996957
+  - path: pipeline/npz_reindex_to_source.py
+    license: proprietary — private evaluation
+    sha256: 66a1dd8f48c3197391b5d3fe0ee47b9ec46bb4f4f93b7f6a0f08e13058e54b30
   - path: pipeline/patches/track1_hotfixes_20261015/MANIFEST.md
     license: proprietary — private evaluation
     sha256: 5bb071f6d33a883e9575f48411d6cf23d7ff28c0f2232167db2f721bdeb08305

@@ -47,7 +47,12 @@ patches, failures, experiments, and receipts behind it.
 **Campaign status (dated 2026-11-04):** a full 30-episode Track-1
 candidate pack is in final packing and validation on CPU workers;
 final scores are reported only after the repack artifact and audit
-land. Track-2 board presence was recorded October 25 (AUC 0.2005, a
+land. One reconciliation item is open: ep04's clean checkpoint and
+`done` marker landed on a side bucket prefix (`t1_ep04_clean/`) rather
+than the canonical `t1_finish/` tree — a lane-boundary bookkeeping
+hazard the audit caught, queued for graft/reconciliation before the
+repack consumes it. Track-2 board presence was recorded October 25
+(AUC 0.2005, a
 dated observation); the October-31 audited output set failed official
 packaging on input lineage, and category disposition remains pending.
 Current organizer-facing status: `v2d-submission/docs/STATUS_20261104.md`.

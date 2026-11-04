@@ -95,7 +95,7 @@ still apply. See `docs/STATUS_20261104.md`.
 
 | Dimension | State (2026-11-04) |
 |---|---|
-| Artifact generation | In progress — real30 repack on CPU workers |
+| Artifact generation | In progress — real30 repack on CPU workers; ep04 lane-graft reconciliation queued for the pack audit |
 | Local format validation | Pending final pack audit |
 | Platform submission | Track-2 board presence recorded Oct-25 (AUC 0.2005, dated observation); the Oct-31 audited output set failed official packaging on input lineage — disposition pending. Track-1 real30 not yet uploaded |
 | Input-lineage verification | Qualified — documented finding on six Tier-2 episodes |
