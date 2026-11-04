@@ -11,11 +11,13 @@ Private organizer-verification repository · not a public release</p>
 solar-powered cabin and ~$1,800 of campaign spend (mostly cloud
 credits) — inside a field of specialist academic robotics teams.**
 
-This campaign produced a resource-constrained video-to-robot execution
-workflow on the challenge reference pipeline with documented
-engineering adaptations: resumable cloud execution, artifact
-provenance, and submission-format validation. Three things make the
-producing side unusual:
+The challenge ran three tracks: **Track 1** — video→3D object/scene
+reconstruction; **Track 2** — robot-policy evaluation on reconstructed
+inputs; **Track 3** — egocentric manipulation. This campaign produced a
+resource-constrained video-to-robot execution workflow on the challenge
+reference pipeline with documented engineering adaptations: resumable
+cloud execution, artifact provenance, and submission-format validation.
+Three things make the producing side unusual:
 
 - **The released pipeline needed six audited patch families** to
   produce a valid artifact at all — every deviation from stock is
