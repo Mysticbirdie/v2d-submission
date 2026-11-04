@@ -10,46 +10,57 @@ Private organizer-verification repository · not a public release</p>
 **One developer. No prior robotics experience. A 16 GB M1 in a
 solar-powered cabin and ~$1,800 of campaign spend (mostly cloud
 credits) — inside a field of specialist academic robotics teams.**
-Work began October 7, following discovery of the challenge through a
-LinkedIn launch video, after the September 21 opening.
+Work began October 7, after discovering the challenge through a
+LinkedIn launch video, following the September 21 opening.
 
-The challenge ran three tracks: **Track 1** — video→3D object/scene
-reconstruction; **Track 2** — robot-policy evaluation on reconstructed
-inputs; **Track 3** — egocentric manipulation. This campaign produced a
-resource-constrained video-to-robot execution workflow on the challenge
-reference pipeline with documented engineering adaptations: resumable
-cloud execution, artifact provenance, and submission-format validation.
-Three things make the producing side unusual:
+**Primary campaign: Track 1 and Track 2.** The campaign centered on
+two competition entries: Track-1 video→3D reconstruction and Track-2
+robot-policy evaluation, with submissions appearing on their respective
+leaderboards. The work spanned reconstruction, retargeting,
+policy/evaluation tooling, artifact conversion, and submission
+validation — leaderboard presence, input-lineage findings, and category
+eligibility are reported separately in the status section below.
 
-- **The released pipeline needed six audited patch families** to
-  produce a valid artifact at all — every deviation from stock is
-  hash-pinned and disclosed under `pipeline/patches/`.
-- **Receipts are first-class artifacts.** Every episode carries REAL
-  vs STUB status, checkpoint hashes and stage markers — a floor score
-  is never conflated with reconstruction quality.
-- **Consumer-contract validation.** The campaign checks input lineage,
-  frame coverage, representation conventions and artifact suitability —
-  not merely whether output files exist (historical findings below).
+For Track 1, the campaign progressed through successive reconstruction
+submissions toward a full 30-real-episode candidate, currently in final
+packing and validation. Track 2 involved substantial retargeting,
+policy-rollout, evaluation, and provenance-audit work — not merely an
+exploratory pilot.
 
-**Track 3 (egocentric) — scoped, priced, deliberately not entered.**
-The campaign ran the track's minimum path far enough to measure it: a
-mesh canary rejected the tested single-view mesh output as unsuitable
-for the intended simulation path, and a full
-loader→retarget→collider→train→eval pilot ran
-one episode end-to-end at a bounded ~$4.3 budget. Extrapolating the
-measured throughput priced the full roster near ~$1,500 and two
-serial weeks — with 8/20 episodes behind a single-rigid-object
-loader — so the track was deprioritized before major spend. The
-pilot's job was to price the track; it did (receipts under
-`receipts/20261028/`).
+Executing those tracks on rented, interruptible cloud resources
+required documented engineering adaptations to the challenge reference
+pipeline:
 
-Alongside the scored pipeline, the campaign trialed **Stella** — a
-persistent artifact-memory layer designed around exactly these failure
-classes ("which inputs produced this artifact", "what did we already
-try on this failure"). It is named here for context only: no Stella
-code or mechanism detail ships in this repository; its standalone
-evaluator is provided to organizers through the award channel —
-documented in `docs/INNOVATION_AWARD_REPORT.md`.
+- **Six audited patch families** addressed memory limits and execution
+  failures; the preserved changes are hash-pinned and disclosed under
+  `pipeline/patches/`.
+- **Resumable execution and artifact receipts** preserved stage
+  outputs, checkpoint identities, and explicit REAL/STUB status — a
+  floor score is never conflated with reconstruction quality.
+- **Consumer-contract checks** examined input lineage, frame coverage,
+  representation conventions, and artifact suitability — not merely
+  whether output files exist (historical findings below).
+
+**Innovation evaluated alongside the competition entries.** Alongside
+the Track-1/Track-2 work, the campaign evaluated **Stella** — a
+persistent artifact-memory layer addressing questions such as "which
+inputs produced this artifact?" and "what did we already try on this
+failure?". The scored submission pipeline and the memory experiments
+are separate evidence streams: this repository contains the producing
+pipeline and curated audit evidence; Stella's standalone evaluator is
+prepared for separate organizer delivery. Its measured contributions
+and limitations are described in `docs/INNOVATION_AWARD_REPORT.md`.
+
+**Additional exploration: Track 3.** In addition to the main
+Track-1/Track-2 campaign, the developer investigated the separate
+egocentric track — feasibility work, not a completed competition entry.
+A mesh canary rejected the tested single-view mesh output as unsuitable
+for the intended simulation path, and a bounded end-to-end pilot on one
+episode cost approximately $4.3. Extrapolation from measured throughput
+projected ~$1,500 and two serial weeks for the roster, with loader
+limitations affecting 8 of 20 episodes — so Track 3 was deprioritized
+to concentrate remaining resources on the primary entries. Supporting
+receipts are under `receipts/20261028/`.
 
 ## Start here
 
