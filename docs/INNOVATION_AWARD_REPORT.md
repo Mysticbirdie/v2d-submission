@@ -394,10 +394,20 @@ with an outcome delta of +0.019, 95% CI [−0.13, +0.17] spanning zero —
 no positive effect established, and not a proven zero effect (G4).
 The bounded claim is "no documented development-loop assistance
 found," not "no assistance occurred" — and the conventional-comparator
-strength is demonstrated, not assumed. Closing the gap needs the
-paired experiment: comparable repair tasks with memory access vs flat
-retrieval vs none, scored on repeated failures and time-to-validated-
-fix. That experiment has not been run.
+strength is demonstrated, not assumed. A first post-closeout pilot of
+that shape has now been run (`reuse_ablation_20261104/` — six
+retrospective artifact-reuse tasks × three arms: primaries +
+declared-edge side-channel / matched-budget flat / no retrieval, × two
+reps, forced retrieval, deterministic keys, local model). The accuracy
+result was a **tie — 12/12 for both retrieval arms**, so an incremental
+accuracy benefit over flat retrieval is not demonstrated. Two bounded
+signals did emerge: the relational arm delivered identical decisive-
+record coverage at ~22% of the evidence volume, and the no-retrieval
+arm failed exactly the two tasks requiring campaign-specific facts
+(supersession currency, lane-split checkpoint state). Retrospective
+cases, single small model, small N — a mechanism check, not a
+validation. The full paired experiment (spontaneous adoption, frontier
+models, larger adversarial corpus) remains open.
 
 | # | What was measured | Result | Baseline received same info + output budget? | Real or synthetic |
 |---|---|---|---|---|
