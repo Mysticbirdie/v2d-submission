@@ -52,6 +52,12 @@ below.
 |---|---|---|---|
 | tier-1 boards | `track2_blitz30_official.csv` | 0.20048 | resubmit receipts `upload_receipt_tier1_probe_20261022` (+resubmit after board reset; ledger §31/40) |
 | tier-2 boards | `track2_blitz30_official.csv` | 0.20048 | auc 57505039 · sp-sr 57505058 · mp-sr 57505071 · mppe 57505083 |
+
+The selected file is a uniform 30-episode fleet trained and rolled
+under released Tier-2 conditioning — disclosed in its own submission
+message and recorded reproducibility-audit-clean in the ledger. The
+Oct-31 six-episode input-lineage finding below applies to a different
+audited output set, not to this selected file.
 | tier-3 boards | `track2_tier3_learned30_v3.csv` | 0.00000 | sha `90221966…`; auc 57715449 · sp-sr 57715468 · mp-sr 57715497 · mppe 57715525 — only own-reconstruction entry; scored provisional candidate, eligibility unresolved on the disclosed human-input lineage question |
 
 A Nov-3 provisional selection record (clean-input candidates
@@ -85,13 +91,14 @@ superseded by these final UI selections. GT-argmin-derived variants
   entry whose eligibility is unresolved on the disclosed human-input
   lineage question (flagged at-risk in the ledger).
 - **Displayed-vs-selected (observed Nov-4 board, ~21:3x UTC):** the
-  tier-3 leaderboard displays our *best-scoring* entry at ~11th of 19
-  teams (AUC 0.2120, last entry Nov-2) — that entry is a
+  Track-2 Tier-3 leaderboard displays our *best-scoring* entry at
+  ~11th of 19 teams (AUC 0.2120, last entry Nov-2) — that entry is a
   Tier-2-conditioned artifact, ineligible on this board and **not**
   our selected submission. The selected own-reconstruction entry
-  scored 0.00000. The ~0.21 AUC gap between them is the measured size
-  of the conditioning question itself — the board's displayed rank
-  is not a claimable result.
+  scored 0.00000. The displayed and selected candidates differ by
+  ~0.212 AUC — a between-candidate comparison, not an isolated
+  measurement of the effect of conditioning. The displayed rank is
+  not claimed as an eligible final result.
 - **Tier-2 finding**: the Oct-31 input-lineage audit (six episodes
   hash to released Tier-1 inputs under Tier-2 manifests) stands as a
   documented finding on specific artifacts; acceptance for the

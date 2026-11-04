@@ -37,9 +37,9 @@ provenance-audit work — not merely an exploratory pilot.
 | T1 cd_h | `track1_ext_v1.parquet` | 40.598 | ref 57526835 |
 | T1 cd_o | `pack_vSO_T.parquet` | 88.618 | ref 57961510 |
 | T1 acc_h / acc_o / pen | `staged_submission.parquet` (Oct-16) | 0.180 / 0.084 / 0.000 | refs 57281958/62/67 |
-| T2 tier-1 + tier-2 | `track2_blitz30_official.csv` | AUC 0.20048 | audit-clean fleet |
+| T2 tier-1 + tier-2 | `track2_blitz30_official.csv` | AUC 0.20048 | uniform 30-ckpt fleet, tier-2-conditioned (disclosed); own reproducibility audit clean — a different artifact set from the Oct-31 lineage finding below |
 | T2 tier-3 | `track2_tier3_learned30_v3.csv` | 0.00000 | provisional — eligibility unresolved |
-| T3 board (displayed) | ineligible T2-conditioned entry | ~11th/19 (AUC 0.2120) | not the selected submission |
+| Track 2, Tier 3 — displayed, not selected | ineligible T2-conditioned entry | ~11th/19 (AUC 0.2120) | not the selected submission |
 
 Confirmed on the competition UI; aggregate displays lag ~24h. **Selected
 and scored ≠ category-approved** — caveats and delivery status:

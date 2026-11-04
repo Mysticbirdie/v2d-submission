@@ -28,7 +28,7 @@ files:
     sha256: dd543043ab5be93c6644d8856bd4f700d81f1642737b8734b096ce98cff81b93
   - path: README.md
     license: proprietary — private evaluation
-    sha256: 0f449e3846bfcfee68f1e20d3fcda71fb2b4e8cdc29a1717083dcdd9abbce851
+    sha256: 4b9eb143353163334f929b6c99e296183234bfe0b69c925aa7af78f924bd6ccd
   - path: THIRD_PARTY_NOTICES.md
     license: proprietary — private evaluation
     sha256: 2d01841fe0bfa8842b0ebf9ea08e838eb8d774a23596600a2eced7acc761eabb
@@ -43,7 +43,7 @@ files:
     sha256: bf24b7b459ada4568e8541547bba5fd9a27e1e104ffbf06cd34b6147fcdb82de
   - path: docs/FINAL_SELECTIONS_20261104.md
     license: proprietary — private evaluation
-    sha256: c9dbb4125ef2d9729fa436163b9abe17ca4700f4b2c14011e6d5e5f04e01bde9
+    sha256: 16bdc6b357a944243b0ea1454ed96ebcbf04742327b22b5c6a1e7a3e6d31bf7f
   - path: docs/INNOVATION_AWARD_REPORT.md
     license: proprietary — private evaluation
     sha256: 5c3eb496abd771412c9166fc53728cf3be99423e774b68d692b436bb1cbf533b
