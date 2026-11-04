@@ -49,7 +49,7 @@ files:
     sha256: 561b0c5105e5e8a09d3de3bf003a209e32a1252d4e45487f50dfaf1f49f4450c
   - path: docs/REPRODUCTION.md
     license: proprietary — private evaluation
-    sha256: aba88ee8fb47c5734bbb6715bc5ea44127117e275f36f578dba7754965838f15
+    sha256: 100cee8442fd81acf5b35d7b696ddb79e3cba30ca9b855ec5641b5101d9da455
   - path: docs/STATUS_20261031.md
     license: proprietary — private evaluation
     sha256: 38ef6a15c4b67a5d85dd04ccff08ba1ed2a054296c3b381d0964b9f2aa237b6a
@@ -101,6 +101,12 @@ files:
   - path: pipeline/patches/track1_hotfixes_20261015/reprovision_layout.sh
     license: proprietary — private evaluation
     sha256: 95ae2cfd6910e08a2a4c3434dc5f601a7639d2c6f876fbf5e3a431d15a1e5299
+  - path: pipeline/t1_fleet_worker.sh
+    license: proprietary — private evaluation
+    sha256: 4a354ee7bec9532618ae8b3c42a69c61995b7d8dc48b61cd4c2e9d3f0dcd47c9
+  - path: pipeline/t1_yaw_repair.py
+    license: proprietary — private evaluation
+    sha256: 0a519beea7611cb579008c5bb16d7911991be922f45e3fe3acb4f37e304b7029
   - path: pipeline/t2_blitz_driver.sh
     license: proprietary — private evaluation
     sha256: 0a14218d9b4746c687e35df906f4eee36de1b89e7d7a194a2b359af1677ddd92

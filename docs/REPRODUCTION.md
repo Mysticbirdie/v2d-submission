@@ -57,6 +57,12 @@ outputs.
    §4c CARI4D `run_inference` (8 stages). Skips finished outputs;
    receipts to `track1_receipts/episodes.jsonl`; per-episode failures
    recorded, not fatal.
+6b. **Fleet worker** — `pipeline/t1_fleet_worker.sh`: the cloud-lane
+   orchestrator that ran the driver at scale. Episode-claim markers
+   (`todo`/`claimed`/`done`/`failed`/`todo_hold`), `set -u`-safe env
+   gating (the `T1_SYMMETRIC_EPS`/`T1_FP_SEQMODE` defect class is fixed
+   here), crop-aware frame-count checks, and a SIGTERM trap that
+   releases the episode claim on spot preemption.
 7. **Pack adapter** — `pipeline/track1_pack_episodes.py`: reads each
    `episode_NNNNNN/inference/refined.pth` bundle, decodes MHR vertices
    from the refined `pr` parameters with the pipeline's own layer,
