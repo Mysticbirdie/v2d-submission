@@ -44,15 +44,17 @@ submission-valid artifacts. §2 summarizes that operational record; the
 accompanying technical archive (`TECH_REPORT_DRAFT.md`) preserves the
 patches, failures, experiments, and receipts behind it.
 
-**Campaign status (dated 2026-11-04):** a full 30-episode Track-1
-candidate pack is in final packing and validation on CPU workers;
-final scores are reported only after the repack artifact and audit
-land. One reconciliation item is open: ep04's clean checkpoint and
-`done` marker landed on a side bucket prefix (`t1_ep04_clean/`) rather
-than the canonical `t1_finish/` tree — a lane-boundary bookkeeping
-hazard the audit caught, queued for graft/reconciliation before the
-repack consumes it. Track-2 board presence was recorded October 25
-(AUC 0.2005, a
+**Campaign status (dated 2026-11-04, post-freeze):** final per-board
+selections are owner-confirmed on the UI — Track-1 selections across
+five boards and Track-2 `blitz30_official` (AUC 0.20048) on the
+tier-1/tier-2 boards, `learned30_v3` (weak-but-legal) on tier-3; the
+recorded table with submission refs is in the repository's
+`FINAL_SELECTIONS_20261104.md`. ep04's clean reconstruction completed
+and receipted but its audited replacement row missed the freeze
+window — the scored candidate carries an ep04 placeholder, and the
+surviving fit runs post-cutoff. Aggregate board displays lag ~24h;
+scoring is not category approval. Track-2 board presence was recorded
+October 25 (AUC 0.2005, a
 dated observation); the October-31 audited output set failed official
 packaging on input lineage, and category disposition remains pending.
 Current organizer-facing status: `v2d-submission/docs/STATUS_20261104.md`.
@@ -167,7 +169,10 @@ landed on a side bucket prefix while the canonical tree still presented
 the episode as held and incomplete, caught at audit before the repack
 could consume the wrong tree. Each class produced a plausible-looking
 "done" or "failed" surface; the receipts are what separated them
-(archive §Nov-4 closeout).
+(archive §Nov-4 closeout). An ordinary manifest, hash join, and
+validation script could catch most of these classes too — the
+engineering claim is integration and reuse under audit, not exclusive
+capability.
 
 The falsifier of these resilience claims is the dated run receipts
 contradicting the stated recovery behavior — so counts above carry
@@ -323,6 +328,15 @@ used as the pipeline's input-verification stage), not another
 document.
 
 ## 5. Evidence (plain-language table)
+
+**Contribution-to-criteria map** (what a reviewer can and cannot
+conclude from the receipts):
+
+| Contribution | Demonstrated evidence | Not established | How to verify |
+|---|---|---|---|
+| Relationship-aware artifact retrieval | Frozen-corpus comparisons with declared controls (R1) | Reduced robotics-development effort or cost | Pinned benchmark + evaluator command |
+| Lineage-preserving deduplication | Resident-item counts and tested lineage checks (R3) | Total storage-cost reduction | Receipts and stated test conditions |
+| Reusable artifact-suitability checks | Constructed-mismatch detections in the campaign record (ep04 five-class case, §2) | That it prevented campaign failures historically — detections were audit-driven | Fixture, checker, expected output |
 
 | # | What was measured | Result | Baseline received same info + output budget? | Real or synthetic |
 |---|---|---|---|---|

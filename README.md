@@ -67,6 +67,9 @@ receipts are under `receipts/20261028/`.
 
 ## Start here
 
+- **`docs/FINAL_SELECTIONS_20261104.md`** — the freeze outcome:
+  per-board selected artifacts, scores, submission refs, and what
+  remains unsettled.
 - **`docs/INNOVATION_AWARD_REPORT.md`** — the short award-facing
   argument: contributions, measured boundaries, evaluator context.
 - **`docs/TECHNICAL_REPORT.md`** — the chronological evidence archive
@@ -91,16 +94,20 @@ receipts are under `receipts/20261028/`.
 
 ## Current status
 
-**Update (2026-11-04):** Track-1 ep04 completed a clean rerun (574
-frames, receipted); the real30 repack is in flight on CPU workers. The
-enabling provisional was filed today (USPTO 64/191,372); release gates
-still apply. See `docs/STATUS_20261104.md`.
+**Update (2026-11-04):** the freeze passed — final per-board
+selections are owner-confirmed on the UI and recorded in
+`docs/FINAL_SELECTIONS_20261104.md` (aggregate board displays lag
+~24h). Track-1 ep04 completed a clean rerun (574 frames, receipted)
+but its audited replacement row missed the window — the scored v6
+candidate shipped an ep04 placeholder instead; the remaining fit runs
+post-cutoff. The enabling provisional was filed today (USPTO
+64/191,372); release gates still apply. See `docs/STATUS_20261104.md`.
 
 | Dimension | State (2026-11-04) |
 |---|---|
-| Artifact generation | In progress — real30 repack on CPU workers; ep04 lane-graft reconciliation queued for the pack audit |
-| Local format validation | Pending final pack audit |
-| Platform submission | Track-2 board presence recorded Oct-25 (AUC 0.2005, dated observation); the Oct-31 audited output set failed official packaging on input lineage — disposition pending. Track-1 real30 not yet uploaded |
+| Artifact generation | Freeze selections recorded (`docs/FINAL_SELECTIONS_20261104.md`); real30 repack continues post-cutoff; ep04 lane-graft reconciliation queued for the pack audit |
+| Local format validation | Selected artifacts packer-accepted and scored on boards; final real30 pack audit pending |
+| Platform submission | **Final per-board selections confirmed Nov-4 ~3PM MST** — Track-2 `blitz30_official` (AUC 0.20048) on tier-1+tier-2, `learned30_v3` on tier-3; Track-1 five-board table in the selections doc. Aggregate display lags ≤24h |
 | Input-lineage verification | Qualified — documented finding on six Tier-2 episodes |
 | Category eligibility | Awaiting organizer clarification on the exact configuration |
 | Award reproduction access | Evaluator prepared for separate delivery — `stella_eval_repo/` (`./reproduce.sh`, NumPy-only); not yet handed off |
