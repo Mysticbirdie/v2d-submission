@@ -1,11 +1,6 @@
 <p align="center">
-  <a href="https://ajoru.com"><img src="assets/ajoru-logo-mark.png" alt="Ajoru" width="170"></a>
+  <a href="https://ajoru.com"><img src="assets/ajoru-hero.png" alt="Ajoru — Intelligence. Taking shape." width="840"></a>
 </p>
-
-<h1 align="center">AJORU</h1>
-
-<p align="center"><i>Intelligence. Taking shape.</i><br>
-<a href="https://ajoru.com">ajoru.com</a></p>
 
 <p align="center"><b>NVIDIA Video-to-Robot Challenge — producing code and audit evidence</b><br>
 Private organizer-verification repository · not a public release</p>

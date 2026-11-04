@@ -28,16 +28,13 @@ files:
     sha256: dd543043ab5be93c6644d8856bd4f700d81f1642737b8734b096ce98cff81b93
   - path: README.md
     license: proprietary — private evaluation
-    sha256: 047cec2b17bc6f27eec23cba9d736b6d6d85bd327d3982c32a7b4339cf60cafb
+    sha256: 2951a032ecba9a4cc1f6fe3b79296c4ef465ef9cf0cea119f3ff8058e3a12c68
   - path: THIRD_PARTY_NOTICES.md
     license: proprietary — private evaluation
     sha256: 2d01841fe0bfa8842b0ebf9ea08e838eb8d774a23596600a2eced7acc761eabb
-  - path: assets/ajoru-logo-mark.png
+  - path: assets/ajoru-hero.png
     license: proprietary — private evaluation
-    sha256: c5ac30b93682bbc5f62156f25f4dbe48166a7e707c67da62a88bd93646152e83
-  - path: assets/ajoru-mark.svg
-    license: proprietary — private evaluation
-    sha256: fcc07321b622f69528546e2dbb714309f0dccd13a26828e0a6c49e0d771f3fee
+    sha256: ee352177fe510d7a4e26788c3809295b280c69e4a467b8a7ee93f10283588cfb
   - path: benchmarks/v2d_repair/v2d/pack_t2_bestof.py
     license: proprietary — private evaluation
     sha256: 61c8e8e1ca891585d901f060f3131cbd348ea661ab3336c486303c8f6fc770c3
