@@ -14,7 +14,7 @@ uncovered disclosure still burns EPO/CN novelty.
 
 **Role update (2026-10-31):** this document is now the **evidence
 archive**. The short submission-facing argument lives in
-[`INNOVATION_AWARD_REPORT.md`](INNOVATION_AWARD_REPORT.md) and cites numbered
+[`AWARD_REPORT_DRAFT.md`](AWARD_REPORT_DRAFT.md) and cites numbered
 sections/receipts below. Keep adding measured material here; keep the
 front report short and linked.
 
@@ -47,7 +47,7 @@ No causal improvement in official policy performance from Stella is established.
 
 This is a chronological evidence archive. Earlier dated baselines are not the
 current capability/deployment summary. The short award-facing report is
-INNOVATION_AWARD_REPORT.md; historical product/design/review context is private
+AWARD_REPORT_DRAFT.md; historical product/design/review context is private
 supporting material, not evidence that its proposals shipped.
 
 | Surface | Current status | Scope boundary | Supersedes |
@@ -5385,12 +5385,37 @@ receipt — 574 frames (crop-aware `crop_len`, not `expected_frames`),
 refined weights sha256
 `e454dbf0fc124286b5613e1a7f6937540a47c9c75424d903fc5d15bdb452e6dc`,
 wall 8,135s, seven stage markers landed, VM self-terminated on drain.
-The recurring ep04 failures were root-caused to two worker-script
-defects — unbound variables under `set -u` (`T1_SYMMETRIC_EPS`,
-`T1_FP_SEQMODE`) killing `run_episode` mid-function, and a frame-count
-check reading uncropped `meta.json` instead of `crop.json` — not
-capacity or env. ep09/ep10 refits completed earlier; done-markers
-verified in object storage.
+ep09/ep10 refits completed earlier; done-markers verified in object
+storage.
+
+**ep04 took four distinct failure classes to finish — each diagnosed
+to root cause, none retried blind:**
+
+1. *Garbage output, quarantined (observed Oct-20/21):* the first ep04
+   output scored IoU 0.0 with 1.32 m/frame teleport — moved to
+   `todo_hold` (`ep04_moved_to_todo_hold`) rather than packed.
+2. *Crop frame off-by-one (observed Oct-22,
+   `T1_EP04_EP22_DIAG_20261022.md`):* `ValueError: Wild video declares
+   575 frames, expected 574` in stage-01 depth — the crop re-encode
+   had kept source frames [100..674] inclusive = 575 versus spec
+   [100..674) = 574. Verified frame-exact against the source video
+   (mad alignment at head and tail), re-encoded to exactly 574 frames,
+   and requeued under the supervisor's one-shot-retry semantics — a
+   second failure would have left the episode permanently failed.
+3. *Worker-script defects (observed Nov-3/4):* two latent bugs
+   surfaced only on this episode — unbound variables under `set -u`
+   (`T1_SYMMETRIC_EPS`, `T1_FP_SEQMODE`) killing `run_episode`
+   mid-function, and a frame-count check reading uncropped
+   `meta.json` instead of `crop.json`. Neither was capacity or
+   environment; both were fixed in the worker script.
+4. *Clean rerun (observed Nov-4):* the receipt above — the episode's
+   first fully-receipted pass after all three failure classes were
+   closed.
+
+The episode is the campaign's clearest demonstration that "output
+exists" and "output is a verified artifact" are different states —
+three separate defects each produced plausible-looking failure or
+success surfaces before the receipts caught them.
 
 **Probe-pack measurements (fixed-v5 diagnostic pack, server-scored).**
 V-SO-T ep10 object-translation smoothing produced a measured pack-level
