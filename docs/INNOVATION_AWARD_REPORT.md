@@ -395,19 +395,23 @@ no positive effect established, and not a proven zero effect (G4).
 The bounded claim is "no documented development-loop assistance
 found," not "no assistance occurred" — and the conventional-comparator
 strength is demonstrated, not assumed. A first post-closeout pilot of
-that shape has now been run (`reuse_ablation_20261104/` — six
-retrospective artifact-reuse tasks × three arms: primaries +
-declared-edge side-channel / matched-budget flat / no retrieval, × two
-reps, forced retrieval, deterministic keys, local model). The accuracy
-result was a **tie — 12/12 for both retrieval arms**, so an incremental
-accuracy benefit over flat retrieval is not demonstrated. Two bounded
-signals did emerge: the relational arm delivered identical decisive-
-record coverage at ~22% of the evidence volume, and the no-retrieval
-arm failed exactly the two tasks requiring campaign-specific facts
-(supersession currency, lane-split checkpoint state). Retrospective
-cases, single small model, small N — a mechanism check, not a
-validation. The full paired experiment (spontaneous adoption, frontier
-models, larger adversarial corpus) remains open.
+that shape has now been run (`reuse_ablation_20261104/`): six
+retrospective artifact-reuse decision tasks, each repeated twice, under
+three retrieval conditions plus a post-hoc equal-consumption control.
+Relationship-expanded retrieval and flat retrieval each achieved 12/12
+correct responses; the no-retrieval condition achieved 8/12, failing
+exactly the two tasks requiring campaign-specific facts (supersession
+currency, lane-split checkpoint state). The relationship-expanded
+configuration supplied a mean of 653 evidence characters versus 2,937
+for the budget-filling flat arm — a descriptive volume difference, not
+an efficiency claim: a flat control held to the relational arm's exact
+per-task record count also scored 12/12, missing only one of 32
+designated decisive records (an edge-delivered neighbor on T3). No
+decision-accuracy advantage was observed at any budget. The retrieval
+arm is a purpose-written adjacency expansion over declared edges —
+the relational design, not the shipped Stella engine — and the scoring
+amendment and task limitations are documented with the results
+(`reuse_ablation_20261104/RESULTS.md`).
 
 | # | What was measured | Result | Baseline received same info + output budget? | Real or synthetic |
 |---|---|---|---|---|
