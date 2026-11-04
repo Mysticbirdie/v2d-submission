@@ -362,6 +362,30 @@ conclude from the receipts):
 | Lineage-preserving deduplication | Resident-item counts and tested lineage checks (R3) | Total storage-cost reduction | Receipts and stated test conditions |
 | Reusable artifact-suitability checks | Constructed Experiment-C mismatch corpus + standalone evaluator (§7); historical ep04 audits (§2) motivated the design, did not demonstrate it | That it prevented campaign failures historically — detections were audit-driven | Fixture, checker, expected output |
 
+**Reuse inventory (from dated campaign receipts, Nov-4).** What
+actually got reused during the campaign, by what mechanism — including
+the negative cases and an honest participation column:
+
+| Reuse event | Mechanism | Stella participated? | Evidence |
+|---|---|---|---|
+| `npz_reindex_to_source` tool built once, then applied to ep13/ep19/ep25 preserving bitwise scored values | committed tool + sha-parity receipts | No — conventional tooling | ledger §11-04; `pipeline/` |
+| ep04 clean rerun resumed from per-stage checkpoints after interruption (`resumed:1` receipts) | checkpoint markers + stage resume | No | tech report Nov-4 closeout |
+| `set -u` fix + `crop_len` frame check baked into the fleet worker — every subsequent episode reused the lesson | code fix in `t1_fleet_worker.sh` | No | tech report closeout |
+| `sm_75` kernel-image defect class recognized at the pack lane → bounded CPU fallback (same class as the provisioning torch pin) | documented stderr signature → targeted fallback | No | commit `31b53501` |
+| **Negative:** wronglock defect class re-hit ep02/ep13/ep19/ep22 after initial quarantine | markers caught each occurrence; no class-level prevention | No | status dashboard 10-25 |
+| **Negative:** stale-marker class recurred 3× (ep04/ep10/ep22 holds) | audit caught each; no systemic fix | No | dashboard refresh deltas |
+| Manual steps still required for reproduction: crop re-encode + requeue (ep04), staging-path fix (ep16), ep04 lane graft (pending), env vars, gated weights | documented in `docs/REPRODUCTION.md` | No | reproduction guide |
+
+Every demonstrated reuse event in this campaign ran on conventional
+mechanisms — checkpoints, markers, hash receipts, runbooks, a fix
+committed to code. Stella's participation in these saves is zero by
+design: it never entered the producing pipeline, so its reuse benefit
+is unmeasured rather than disproven — and the conventional-comparator
+strength is demonstrated, not assumed. Closing the claim needs the
+paired experiment: comparable repair tasks with memory access vs flat
+retrieval vs none, scored on repeated failures and time-to-validated-
+fix. That experiment has not been run.
+
 | # | What was measured | Result | Baseline received same info + output budget? | Real or synthetic |
 |---|---|---|---|---|
 | R1 | Related-artifact recovery under constrained search | Relational channel recovered suites no primary surface served (4/6 suites at full scan; strict-recall +0.28 at starved targets) | Equal-return deep-pull controls alongside every row; they still win primary-fed suites — disclosed | Real (63K items) |
