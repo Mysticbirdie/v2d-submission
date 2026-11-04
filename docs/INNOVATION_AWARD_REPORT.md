@@ -30,6 +30,18 @@ exploration of the separate egocentric Track 3 — in a field that
 included specialist academic robotics teams. The developer worked
 solo, with agentic coding and model-review assistance — not unaided.
 
+**Why I entered.** I approached V2D as a solo developer without prior
+robotics experience, using a human-directed, agent-assisted development
+environment built over approximately two years. I initially relied on
+agents and programmatic inspection, only personally reviewing the
+videos late in the campaign. My question was how far this workflow
+could carry an unfamiliar-domain engineering effort — and where it
+would fail. The campaign produced improved selected geometry scores
+alongside revealing failures in artifact suitability, provenance
+handling, and downstream integration. These observations describe the
+overall workflow; they are not a controlled test of agent autonomy or
+evidence that Stella caused the score improvements.
+
 The human-directed, agent-assisted campaign improved selected Track-1
 human Chamfer from 67.09885 to 40.59809 and object Chamfer from
 422.22380 to 88.61777 relative to the October-16 scored submission —
