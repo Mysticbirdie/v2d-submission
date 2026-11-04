@@ -25,6 +25,11 @@ hashes show those six consumed released Tier-1 inputs while carrying Tier-2
 manifests. See `docs/STATUS_20261031.md` and
 `receipts/20261031/tier2_evidence_summary.json`.
 
+**Update (2026-11-04):** Track-1 ep04 completed a clean rerun (574 frames,
+receipted); the real30 repack is in flight on CPU workers. The enabling
+provisional was filed today (USPTO 64/191,372); release gates still apply.
+See `docs/STATUS_20261104.md`.
+
 The retained ep18 3.072M-step variant completed and failed its prescribed
 world-0 stability/object targets. Its configuration differs from the
 selected fresh-residual recipe; it is failure evidence for that variant,
