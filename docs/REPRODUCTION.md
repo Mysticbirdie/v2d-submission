@@ -30,15 +30,16 @@ outputs.
 4. **Grounding DINO setup** — `pipeline/track1_gdino_setup.sh`:
    editable install for the detector used by auto-prompting.
 4b. **Kit hotfixes** — `pipeline/patches/track1_hotfixes_20261015/apply_patches.sh`
-   (`V2D_KIT` env var points at the kit root): nine semantics-preserving
-   patches to the reconstruction stack — broadcast-matmul rewrite,
+   (`V2D_KIT` env var points at the kit root): nine patch files across
+   six fix families — memory-bounding and crash-hardening adaptations
+   to the reconstruction stack: broadcast-matmul rewrite,
    chunked rendering/xyzmap/pose-batch loops, checkpoint cadence,
    `inf`→`nan` validator conformance at the persistence funnel, and
    geometry-failure diagnostics/fallback routing. Required: without
    them the unpatched kit OOMs or emits non-conforming values on
-   long/dense episodes. Idempotent and re-runnable; see the patch
-   `MANIFEST.md` for the per-file table. Output semantics are
-   unchanged — these are memory-bounding and crash-hardening fixes.
+   long/dense episodes. Idempotent and re-runnable; numerical-equivalence
+   scope and intentional failure-path changes are documented per patch
+   in `MANIFEST.md`.
 5. **Auto-prompts (once, all episodes)** —
    `pipeline/track1_autoprompt.py`: deterministic GroundingDINO pass
    over `episodes_metadata.object_prompt` → frame-0 box →
@@ -122,7 +123,11 @@ outputs.
   same-bytes outputs under multiple tier labels. Its regression test must
   keep it closed.
 
-## Current audit result
+## Historical audit result — October 31
+
+*Dated; superseded as current status by `STATUS_20261104.md`. Retained
+because it records the Tier-2 input-lineage finding's original
+measurement.*
 
 - 30 saved trajectory outputs passed independent present-byte readback,
   retained actor/runtime pin agreement and basic recorded-coverage checks.

@@ -66,10 +66,10 @@ still apply. See `docs/STATUS_20261104.md`.
 |---|---|
 | Artifact generation | In progress — real30 repack on CPU workers |
 | Local format validation | Pending final pack audit |
-| Platform submission | Tier-2 pack live on boards; real30 not yet uploaded |
+| Platform submission | Track-2 board presence recorded Oct-25 (AUC 0.2005, dated observation); the Oct-31 audited output set failed official packaging on input lineage — disposition pending. Track-1 real30 not yet uploaded |
 | Input-lineage verification | Qualified — documented finding on six Tier-2 episodes |
 | Category eligibility | Awaiting organizer clarification on the exact configuration |
-| Award reproduction access | Evaluator delivered via award channel |
+| Award reproduction access | Evaluator prepared for separate delivery — `stella_eval_repo/` (`./reproduce.sh`, NumPy-only); not yet handed off |
 
 A scored artifact is not automatically category-approved; an
 unresolved category question is not a rejection. **No new
@@ -140,9 +140,14 @@ the separate chain documented in `docs/REPRODUCTION.md`.
 
 ## License
 
-Private — all rights reserved. Shared with the V2D organizers for
-evaluation and verification only; no license to use, copy, or
-redistribute is granted by this repository. Third-party components are
+**Current access and release intent.** This repository is provided
+privately for organizer evaluation and verification; it is not yet a
+public release. If required for Innovation Award eligibility, we are
+prepared to release the applicable original submission code under
+Apache License 2.0. The required release scope will be confirmed with
+the organizers, including whether it encompasses the separately
+supplied Stella evaluator or additional implementation components.
+Third-party components are
 consumed at run time only (fetched by the operator/evaluator, never
 redistributed here); their terms are listed in `THIRD_PARTY_NOTICES.md`
 and remain with their owners. Organizer-distributed challenge data and

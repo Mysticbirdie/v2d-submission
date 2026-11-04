@@ -446,7 +446,15 @@ effort savings is the named open experiment, not an assumed one.
   licensing remain under verification. The enabling filing was made
   2026-11-04 (USPTO provisional 64/191,372); the remaining gates —
   leak gate, secrets scan, provenance lock, license decision — stand
-  before any invite or release.
+  before any invite or release. If required for award eligibility,
+  the producing submission code is prepared for release under Apache
+  License 2.0, with scope confirmed against the applicable terms —
+  including whether it encompasses the separately supplied evaluator.
+- This submission is presented on the merits of its reusable
+  engineering contributions, demonstrated artifact-memory mechanisms,
+  and auditable execution under constrained resources. Leaderboard
+  results are reported separately and are not presented as evidence
+  of state-of-the-art reconstruction or policy performance.
 - Organizers' own verification model mirrors this artifact-evidence
   pattern (Oct-19 Discord): no held-out eval — leaderboard ranking is
   the award basis; top submissions must supply a container, policy
