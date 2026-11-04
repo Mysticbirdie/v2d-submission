@@ -12,12 +12,24 @@ uploads and are not a reliable final standing.
 |---|---|---|---|---|
 | cd_h | `track1_ext_v1.parquet` | 40.59809 | 57526835 | 11 reals + ep03/ep24 audit-clean + stub-v4 remainder |
 | cd_o | `pack_vSO_T.parquet` | 88.61777 | 57961510 | real30_v5 + ep10 object-translation smoothing |
-| acc_h | `staged_submission.parquet` (Oct-16) | 0.17963 | 57281958 | insurance candidate |
-| acc_o | `staged_submission.parquet` (Oct-16) | 0.08356 | 57281962 | insurance candidate |
+| acc_h | `staged_submission.parquet` (Oct-16) | 0.17963 ↑ | 57281958 | best **eligible** — see note |
+| acc_o | `staged_submission.parquet` (Oct-16) | 0.08356 ↑ | 57281962 | best **eligible** — see note |
 | pen | `staged_submission.parquet` (Oct-16) | 0.00000 | 57281967 | insurance candidate |
 
 `pack_vSO_T.parquet` carries sha256 prefix `a0d97d0a` and five-board
 refs 57961494/57961510/57961524/57961537/57961548.
+
+**acc/pen selection note.** Accuracy metrics are higher-is-better, and
+the staged file's 0.180/0.084 are *low* — real reconstructions scored
+far higher (track1_real20 acc_h 0.821; pack_vSO_T acc_h 1.118 / acc_o
+0.806). The staged file was selected on those boards as the best
+*eligible* candidate under the campaign lineage rules (probe scores
+recorded, not displacing); its pen 0.000 is genuine but vacuous —
+floor-separated poses do not interpenetrate, while real-content
+artifacts carry ~0.016 measured interp. So: real content won the
+Chamfer boards; eligibility rules and a trivial-physics artifact held
+the physics boards. Do not read the staged file's selection as proof
+its motion was best.
 
 **Measured campaign outcomes.** The human-directed, agent-assisted
 campaign improved selected Track-1 human Chamfer from 67.09885 to
