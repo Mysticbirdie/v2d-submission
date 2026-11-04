@@ -11,8 +11,11 @@ Private organizer-verification repository · not a public release</p>
 solar-powered cabin and ~$1,800 of campaign spend (mostly cloud
 credits) — inside a field of specialist academic robotics teams.**
 
-This repository is the producing-artifact side of that campaign. Three
-things make it unusual:
+This campaign produced a resource-constrained video-to-robot execution
+workflow on the challenge reference pipeline with documented
+engineering adaptations: resumable cloud execution, artifact
+provenance, and submission-format validation. Three things make the
+producing side unusual:
 
 - **The released pipeline needed six audited patch families** to
   produce a valid artifact at all — every deviation from stock is
@@ -20,10 +23,9 @@ things make it unusual:
 - **Receipts are first-class artifacts.** Every episode carries REAL
   vs STUB status, checkpoint hashes and stage markers — a floor score
   is never conflated with reconstruction quality.
-- **The audit caught what surface checks missed.** A directed
-  provenance pass found six episodes consuming released Tier-1 inputs
-  under Tier-2 manifests; a checkpoint inventory read 0/30
-  ancestry-verified.
+- **Consumer-contract validation.** The campaign checks input lineage,
+  frame coverage, representation conventions and artifact suitability —
+  not merely whether output files exist (historical findings below).
 
 Alongside the scored pipeline, the campaign trialed **Stella** — a
 persistent artifact-memory layer designed around exactly these failure
@@ -60,12 +62,30 @@ frames, receipted); the real30 repack is in flight on CPU workers. The
 enabling provisional was filed today (USPTO 64/191,372); release gates
 still apply. See `docs/STATUS_20261104.md`.
 
-**No new submission-ready package is claimed in this update.**
+| Dimension | State (2026-11-04) |
+|---|---|
+| Artifact generation | In progress — real30 repack on CPU workers |
+| Local format validation | Pending final pack audit |
+| Platform submission | Tier-2 pack live on boards; real30 not yet uploaded |
+| Input-lineage verification | Qualified — documented finding on six Tier-2 episodes |
+| Category eligibility | Awaiting organizer clarification on the exact configuration |
+| Award reproduction access | Evaluator delivered via award channel |
 
-The latest Tier-2 evidence pass found 30 saved outputs, but the unmodified
-official packer rejected episodes 6, 7, 12, 13, 28 and 29. Independent input
-hashes show those six consumed released Tier-1 inputs while carrying Tier-2
-manifests. See `docs/STATUS_20261031.md` and
+A scored artifact is not automatically category-approved; an
+unresolved category question is not a rejection. **No new
+submission-ready package is claimed in this update.**
+
+### Audit findings and resolution history
+
+The Tier-2 evidence pass found 30 saved outputs; the unmodified
+official packer rejected episodes 6, 7, 12, 13, 28 and 29. Independent
+input hashes show those six consumed released Tier-1 inputs while
+carrying Tier-2 manifests — a factual finding about specific
+artifacts. Acceptance for the intended tier or a disclosed hybrid
+configuration is not established; the applicable organizer ruling
+(Oct-22: Tier-2-conditioned results ruled out on the Tier-3 board)
+and any clarification must be recorded against the exact candidate.
+See `docs/STATUS_20261031.md` and
 `receipts/20261031/tier2_evidence_summary.json`.
 
 The retained ep18 3.072M-step variant completed and failed its prescribed
@@ -108,6 +128,15 @@ python3 tools/generate_release_manifest.py
 Do not replace an entry, upload a package, alter a tier label, or stamp a
 new code-commit URL onto an old artifact without an independently verified
 replacement.
+
+Producing code and reproduction instructions are available, subject to
+documented dependencies and access (challenge kit, released datasets,
+gated weights, configured environment). **Final clean-checkout
+reproduction has not yet been demonstrated** — the tests above are
+regression checks, not an end-to-end reconstruction result.
+Byte-identical reproduction covers rebuilding the submission artifact
+from frozen per-episode outputs; regenerating episodes from video is
+the separate chain documented in `docs/REPRODUCTION.md`.
 
 ## License
 
