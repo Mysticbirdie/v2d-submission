@@ -10,6 +10,8 @@ Private organizer-verification repository · not a public release</p>
 **One developer. No prior robotics experience. A 16 GB M1 in a
 solar-powered cabin and ~$1,800 of campaign spend (mostly cloud
 credits) — inside a field of specialist academic robotics teams.**
+Work began October 7, following discovery of the challenge through a
+LinkedIn launch video, after the September 21 opening.
 
 The challenge ran three tracks: **Track 1** — video→3D object/scene
 reconstruction; **Track 2** — robot-policy evaluation on reconstructed

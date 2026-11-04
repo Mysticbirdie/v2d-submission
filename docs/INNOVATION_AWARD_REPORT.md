@@ -7,7 +7,7 @@ Status: private draft, revised per independent structure/tone review
 (2026-10-31). **Enabling filing made 2026-11-04** (USPTO provisional
 64/191,372, conf 2546) — the filing precondition is met; leak gate,
 secrets scan, provenance lock and license decision remain separate
-gates before any submission/share. The full `TECHNICAL_REPORT.md`
+gates before any submission/share. The full `TECH_REPORT_DRAFT.md`
 is retained as the evidence archive; this document is the short
 front-facing argument. Every number below names its receipt or archive
 section so an adversarial reviewer can re-derive it.
@@ -30,19 +30,27 @@ exploration of the separate egocentric Track 3 — in a field that
 included specialist academic robotics teams. The developer worked
 solo, with agentic coding and model-review assistance — not unaided.
 
+I discovered the challenge through a launch video on LinkedIn and began
+work on October 7, after the competition opened on September 21. The
+campaign brought approximately two years of prior agentic-development
+infrastructure into a new robotics domain; it was not a claim that the
+underlying IDE was built during the competition.
+
 The engineering challenge extended beyond generating code or running
 models: it required adapting the released pipeline to constrained
 hardware, recovering interrupted work, tracing artifact lineage,
 diagnosing incompatible outputs, and converting reconstructions into
 submission-valid artifacts. §2 summarizes that operational record; the
-accompanying technical archive (`TECHNICAL_REPORT.md`) preserves the
+accompanying technical archive (`TECH_REPORT_DRAFT.md`) preserves the
 patches, failures, experiments, and receipts behind it.
 
 **Campaign status (dated 2026-11-04):** a full 30-episode Track-1
 candidate pack is in final packing and validation on CPU workers;
 final scores are reported only after the repack artifact and audit
-land. Track-2's Tier-2 pack is live on the boards. Current organizer-
-facing status: `v2d-submission/docs/STATUS_20261104.md`.
+land. Track-2 board presence was recorded October 25 (AUC 0.2005, a
+dated observation); the October-31 audited output set failed official
+packaging on input lineage, and category disposition remains pending.
+Current organizer-facing status: `v2d-submission/docs/STATUS_20261104.md`.
 
 Within that campaign, we investigate whether a persistent artifact
 memory can make video-to-robotics development more reusable and
@@ -223,7 +231,7 @@ campaign in §2 produced real artifacts: these are the points where
 recorded knowledge failed to reach the decision that needed it. The
 full five-case chronology, including the egocentric Track-3 lane's
 pilot findings and all negative results, is preserved verbatim in the
-archive (`TECHNICAL_REPORT.md` §Archive-MC).
+archive (`TECH_REPORT_DRAFT.md` §Archive-MC).
 
 **Case C — stored ruling, no decision gate.** On Oct 21-22 an
 organizer ruled that Tier-2-conditioned results are against the
