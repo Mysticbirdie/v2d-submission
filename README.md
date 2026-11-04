@@ -22,10 +22,13 @@ validation — leaderboard presence, input-lineage findings, and category
 eligibility are reported separately in the status section below.
 
 For Track 1, the campaign progressed through successive reconstruction
-submissions toward a full 30-real-episode candidate, currently in final
-packing and validation. Track 2 involved substantial retargeting,
-policy-rollout, evaluation, and provenance-audit work — not merely an
-exploratory pilot.
+submissions — selected human Chamfer improved 67.10→40.60 and object
+Chamfer 422.22→88.62 versus the October-16 scored baseline
+(−39.5%/−79.0%, within-campaign; receipts in
+`docs/FINAL_SELECTIONS_20261104.md`), with the full 30-real-episode
+candidate's audited rows missing the freeze window. Track 2 involved
+substantial retargeting, policy-rollout, evaluation, and
+provenance-audit work — not merely an exploratory pilot.
 
 Executing those tracks on rented, interruptible cloud resources
 required documented engineering adaptations to the challenge reference

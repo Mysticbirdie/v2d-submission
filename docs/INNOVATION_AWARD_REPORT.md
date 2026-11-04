@@ -30,6 +30,16 @@ exploration of the separate egocentric Track 3 — in a field that
 included specialist academic robotics teams. The developer worked
 solo, with agentic coding and model-review assistance — not unaided.
 
+The human-directed, agent-assisted campaign improved selected Track-1
+human Chamfer from 67.09885 to 40.59809 and object Chamfer from
+422.22380 to 88.61777 relative to the October-16 scored submission —
+approximately 39.5% and 79.0% reductions. Newer candidates regressed on
+the physics boards, so final selections retained the October-16
+artifact on acc_h/acc_o/pen. These are within-campaign submission
+improvements, not evidence of state-of-the-art performance or a causal
+Stella effect; the falsifier is a receipt review showing non-comparable
+evaluation conditions or ineligible better-scoring configurations.
+
 I discovered the challenge through a launch video on LinkedIn and began
 work on October 7, after the competition opened on September 21. The
 campaign brought approximately two years of prior agentic-development
@@ -47,7 +57,9 @@ patches, failures, experiments, and receipts behind it.
 **Campaign status (dated 2026-11-04, post-freeze):** final per-board
 selections are owner-confirmed on the UI — Track-1 selections across
 five boards and Track-2 `blitz30_official` (AUC 0.20048) on the
-tier-1/tier-2 boards, `learned30_v3` (weak-but-legal) on tier-3; the
+tier-1/tier-2 boards, `learned30_v3` on tier-3 — a scored provisional
+candidate whose eligibility is unresolved on the disclosed human-input
+lineage question; the
 recorded table with submission refs is in the repository's
 `FINAL_SELECTIONS_20261104.md`. ep04's clean reconstruction completed
 and receipted but its audited replacement row missed the freeze
@@ -336,7 +348,7 @@ conclude from the receipts):
 |---|---|---|---|
 | Relationship-aware artifact retrieval | Frozen-corpus comparisons with declared controls (R1) | Reduced robotics-development effort or cost | Pinned benchmark + evaluator command |
 | Lineage-preserving deduplication | Resident-item counts and tested lineage checks (R3) | Total storage-cost reduction | Receipts and stated test conditions |
-| Reusable artifact-suitability checks | Constructed-mismatch detections in the campaign record (ep04 five-class case, §2) | That it prevented campaign failures historically — detections were audit-driven | Fixture, checker, expected output |
+| Reusable artifact-suitability checks | Constructed Experiment-C mismatch corpus + standalone evaluator (§7); historical ep04 audits (§2) motivated the design, did not demonstrate it | That it prevented campaign failures historically — detections were audit-driven | Fixture, checker, expected output |
 
 | # | What was measured | Result | Baseline received same info + output budget? | Real or synthetic |
 |---|---|---|---|---|
