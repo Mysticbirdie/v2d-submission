@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://ajoru.com"><img src="assets/ajoru-hero.png" alt="Ajoru — Intelligence. Taking shape." width="840"></a>
+  <a href="https://ajoru.com"><img src="assets/ajoru-hero.jpg" alt="Ajoru — Intelligence. Taking shape." width="840"></a>
 </p>
 
 <p align="center"><b>NVIDIA Video-to-Robot Challenge — producing code and audit evidence</b><br>
@@ -62,6 +62,10 @@ documented in `docs/INNOVATION_AWARD_REPORT.md`.
   `reproduce.sh`), preserved for provenance.
 - Track 2 policy/evaluation tooling (`pipeline/track2_*`), including the
   independently hash-pinned `track2_donor_eval.py` adapter.
+- Track 3 (egocentric) scoping work — reconstruction-selection canary,
+  bounded end-to-end pilot, and roster cost/schedule evidence under
+  `receipts/20261028/`. Feasibility investigation only; no producing
+  Track-3 pipeline or submission ships in this repository.
 - `docs/` and `receipts/` — current audit state, technical-report evidence
   summaries, and explicit validity caveats.
 - `tests/` — regression guards for retired packaging paths and the curated
