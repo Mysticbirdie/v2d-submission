@@ -58,7 +58,7 @@ POSE_ABS_RTOL = 1e-4          # per-frame object scale drift tolerance
 EP_RE = "episode_"
 PACKER_VERSION = 2            # v2: provenance + npz bridge
 
-# provenance tiers — adjudication 2026-10-23, shared schema with
+# provenance tiers — Argon storm adjudication 2026-10-23, shared schema with
 # Lane-B (object-side fp coast = coasted_high_conf). Integer codes ride in
 # npz as frame_provenance[T]; names ride as provenance_tier_names.
 PROV_OBSERVED = 0
@@ -316,7 +316,11 @@ def convert_verts(mesh_to_mhr: Path, model: Path, verts_m: np.ndarray,
     cmd = [sys.executable, str(mesh_to_mhr), "--model", str(model),
            "--input", str(verts_npy), "--output", str(conv_npz),
            "--device", device, "--precision", precision]
-    p = subprocess.run(cmd)
+    p = subprocess.run(cmd, capture_output=True, text=True)
+    if p.returncode != 0 and device != "cpu" and "no kernel image" in (p.stderr or ""):
+        print(f"[convert_verts] sm_75 kernel-image gap on {device} — retrying on cpu")
+        cmd[-3] = "cpu"
+        p = subprocess.run(cmd)
     if p.returncode != 0:
         raise RuntimeError(f"mesh_to_mhr_params exit={p.returncode}")
     return dict(np.load(conv_npz))
@@ -383,7 +387,7 @@ def process_episode(ep_dir: Path, args) -> None:
         raise ValueError(f"decoded verts degenerate (y extent {extent})")
     verts_m = verts_flip / 100.0 if extent > 10.0 else verts_flip
 
-    # --- provenance + npz bridge (adjudication 2026-10-23) ----------------
+    # --- provenance + npz bridge (Argon adjudication 2026-10-23) -----------
     # Two repair sources merge into one per-frame tier array:
     #   1. mhr_init repair_history — init-level v3 patches (ep10/22 etc.)
     #   2. npz flags — adjudicated post-opt census; bridged HERE, at pack.

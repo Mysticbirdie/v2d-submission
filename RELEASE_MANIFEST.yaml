@@ -28,10 +28,13 @@ files:
     sha256: dd543043ab5be93c6644d8856bd4f700d81f1642737b8734b096ce98cff81b93
   - path: README.md
     license: proprietary — private evaluation
-    sha256: 1752eaea00f0057130d5085a40818fdfdef57b72492f1d97ea7b331ce584ebd7
+    sha256: d7ae6eb6215cef2f02f5ed6620c2084e6d1ddebfdb105781af61eecb5c210b84
   - path: THIRD_PARTY_NOTICES.md
     license: proprietary — private evaluation
     sha256: 2d01841fe0bfa8842b0ebf9ea08e838eb8d774a23596600a2eced7acc761eabb
+  - path: assets/repo-banner.svg
+    license: proprietary — private evaluation
+    sha256: 06c922cf03b517b86a1a4364ca96ffcff9c28c31424f291c0e0eb761533b1169
   - path: benchmarks/v2d_repair/v2d/pack_t2_bestof.py
     license: proprietary — private evaluation
     sha256: 61c8e8e1ca891585d901f060f3131cbd348ea661ab3336c486303c8f6fc770c3
@@ -47,6 +50,9 @@ files:
   - path: docs/STATUS_20261031.md
     license: proprietary — private evaluation
     sha256: 38ef6a15c4b67a5d85dd04ccff08ba1ed2a054296c3b381d0964b9f2aa237b6a
+  - path: docs/STATUS_20261104.md
+    license: proprietary — private evaluation
+    sha256: 5c3b70fb81f9fd61c47f8c9f806b372199c80a9de26cb57b39445d1b014983c3
   - path: pins.yaml
     license: proprietary — private evaluation
     sha256: b139ffe572874e12a37abdf2acb6acc206737e14b24bfdf4e5c39e97c9996957
@@ -109,7 +115,7 @@ files:
     sha256: bed63ae8e587554cb5fc72e367f0b81fbd368d39a6c3f440c346c3a01812521d
   - path: pipeline/track1_pack_episodes.py
     license: proprietary — private evaluation
-    sha256: eef6bdbedf834a7aec8ee2905d7f9fa13c712563456fd2494b1f49662d10dde6
+    sha256: 39b73f34678d5a7f6742d461ecd1f8f08b0fd07dd7f2d388500edde9525b1985
   - path: pipeline/track1_pull_done.sh
     license: proprietary — private evaluation
     sha256: 6c7c5f11fd9c9903b2fa70c7581675efb2f73cec8c007e1605e8df11c2bfd4e1
