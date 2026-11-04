@@ -1,8 +1,36 @@
-# V2D Challenge — producing code and audit evidence (Team: Ajoru)
+<p align="center">
+  <a href="https://ajoru.com"><img src="assets/repo-banner.svg" alt="Ajoru — Intelligence. Taking shape." width="840"></a>
+</p>
 
-This repository documents the code and audit trail for our NVIDIA
-Video-to-Data Challenge work. It is currently a private,
-organizer-verification repository, not a public release.
+<p align="center"><b>NVIDIA Video-to-Robot Challenge — producing code and audit evidence</b><br>
+Private organizer-verification repository · not a public release</p>
+
+---
+
+**One developer. No prior robotics experience. A 16 GB M1 in a
+solar-powered cabin and ~$1,800 of campaign spend — inside a field of
+specialist academic robotics teams.**
+
+This repository is the producing-artifact side of that campaign. Three
+things make it unusual:
+
+- **The released pipeline needed six audited patch families** to
+  produce a valid artifact at all — every deviation from stock is
+  hash-pinned and disclosed under `pipeline/patches/`.
+- **Receipts are first-class artifacts.** Every episode carries REAL
+  vs STUB status, checkpoint hashes and stage markers — a floor score
+  is never conflated with reconstruction quality.
+- **The audit caught what surface checks missed.** A directed
+  provenance pass found six episodes consuming released Tier-1 inputs
+  under Tier-2 manifests; a checkpoint inventory read 0/30
+  ancestry-verified.
+
+Alongside the scored pipeline, the campaign trialed **Stella** — a
+persistent artifact-memory layer designed around exactly these failure
+classes ("which inputs produced this artifact", "what did we already
+try on this failure"). It is named here for context only: no Stella
+code or mechanism detail ships in this repository; its standalone
+evaluator is provided to organizers through the award channel.
 
 ## Scope
 
