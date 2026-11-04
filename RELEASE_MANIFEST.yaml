@@ -28,7 +28,7 @@ files:
     sha256: dd543043ab5be93c6644d8856bd4f700d81f1642737b8734b096ce98cff81b93
   - path: README.md
     license: proprietary — private evaluation
-    sha256: 05d51d35536de779f91b4c29df198f0a3a62eb0980afd2fc90695ac4893dd3a0
+    sha256: 2c1cc8532d2a772b0f4815881fd86336a17ecdb41798cc413c20543d4f02daf9
   - path: THIRD_PARTY_NOTICES.md
     license: proprietary — private evaluation
     sha256: 2d01841fe0bfa8842b0ebf9ea08e838eb8d774a23596600a2eced7acc761eabb
@@ -185,6 +185,18 @@ files:
   - path: pipeline/vertex/sweep_stale_locks.sh
     license: proprietary — private evaluation
     sha256: 679c5287720bebd94eda3f154d18b3ba8c4a18eebb25ca91b816c1aed43f0f49
+  - path: receipts/20261028/T3_MESH_CANARY_20261024.md
+    license: proprietary — private evaluation
+    sha256: 0dc55e996b197733bd5e256b50583a6aa77728b73fcbb5dbb8e1e94d5468703b
+  - path: receipts/20261028/council_t3_sharpa_smoke_20261028.md
+    license: proprietary — private evaluation
+    sha256: 96d79daae083cb3e21ee01ce2a9d6b3bc0687c882e90f901148888073452c288
+  - path: receipts/20261028/t3_ep35_e2e_20261028.md
+    license: proprietary — private evaluation
+    sha256: 4ef298604a4fd2bce06025d719d9a5385de0654912c8100143a9fd03f3729b8b
+  - path: receipts/20261028/t3_ep6_cpu_frame_audit_20261027.json
+    license: proprietary — private evaluation
+    sha256: 5b6f15a79533b1e7c6acf44a2c23c43f07f3ccc06e309dddd8036157aa25b4b9
   - path: receipts/20261031/audit_scorecard.json
     license: proprietary — private evaluation
     sha256: 07acc26c0c3947f5df96655d1a41e50d34bf42eda1d193c2e386635f76af4d53
@@ -199,7 +211,7 @@ files:
     sha256: af6bfbc658a799c86c14d3f97b5fc118336b1379ee2ebf9cbb7f85370d354749
   - path: receipts/README.md
     license: proprietary — private evaluation
-    sha256: 8cfec174422ae845d98f78be22c5bdfbadc3a295c6a14dc060f684070e74fe61
+    sha256: 68eeefeceedb5513c4bdcc0e844badf5542b1a2ddfbb7f1d45dfe20f187f72a1
   - path: reproduce.sh
     license: proprietary — private evaluation
     sha256: 9c158f2628fb87c46a2fdcc35d9f9cbe5ec5ae6ddc3110c58c4e64a4d266b12e

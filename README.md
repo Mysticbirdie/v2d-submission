@@ -27,6 +27,17 @@ producing side unusual:
   frame coverage, representation conventions and artifact suitability —
   not merely whether output files exist (historical findings below).
 
+**Track 3 (egocentric) — scoped, priced, deliberately not entered.**
+The campaign ran the track's minimum path far enough to measure it: a
+mesh canary ruled the single-view reconstruction option out before
+paid runs, and a full loader→retarget→collider→train→eval pilot ran
+one episode end-to-end at a bounded ~$4.3 budget. Extrapolating the
+measured throughput priced the full roster near ~$1,500 and two
+serial weeks — with 8/20 episodes behind a single-rigid-object
+loader — so the track was deprioritized before major spend. The
+pilot's job was to price the track; it did (receipts under
+`receipts/20261028/`).
+
 Alongside the scored pipeline, the campaign trialed **Stella** — a
 persistent artifact-memory layer designed around exactly these failure
 classes ("which inputs produced this artifact", "what did we already
@@ -70,6 +81,7 @@ still apply. See `docs/STATUS_20261104.md`.
 | Input-lineage verification | Qualified — documented finding on six Tier-2 episodes |
 | Category eligibility | Awaiting organizer clarification on the exact configuration |
 | Award reproduction access | Evaluator prepared for separate delivery — `stella_eval_repo/` (`./reproduce.sh`, NumPy-only); not yet handed off |
+| Track-3 exploration | Scoped + priced; not entered — bounded pilot measured roster cost before major spend |
 
 A scored artifact is not automatically category-approved; an
 unresolved category question is not a rejection. **No new
@@ -110,7 +122,8 @@ not a valid Tier-3 entry or a clean test of that recipe. See
 - `docs/STATUS_20261104.md` — current validity state and blockers
   (`STATUS_20261031.md` retained for the Tier-2/Tier-3 findings).
 - `assets/` — Ajoru brand marks used by this README.
-- `receipts/README.md` and `receipts/20261031/` — curated evidence subset.
+- `receipts/README.md`, `receipts/20261031/` and `receipts/20261028/` —
+  curated evidence subset, including the Track-3 scoping receipts.
   Raw transcripts, datasets, weights and private audit internals are
   intentionally omitted.
 - `RELEASE_MANIFEST.yaml` — regenerated shipped-file inventory. The file is

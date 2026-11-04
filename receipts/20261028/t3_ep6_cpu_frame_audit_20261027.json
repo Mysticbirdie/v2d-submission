@@ -1,0 +1,42 @@
+{
+  "analysis": "ep6_cpu_raw_to_retarget_frame_audit",
+  "date_mst": "2026-10-27",
+  "scope": "CPU-only transform/frame audit of frozen retarget outputs. No collision stability, gravity calibration, physics, learned-policy, or eligibility claim. No corrected Parquet emitted.",
+  "provenance": {
+    "input_archive": "local-archive: t3_sharpa_smoke_20261028/ep6/ep6_retarget_out.tgz (retained off-repo)",
+    "input_archive_sha256": "4005c0d4aa5534f9f79a5d3e729754293597e5e6f2c0d0d71d89a3bdefc02d3c",
+    "raw_bundles": "restored_20261027_221153/t3_out/{ep6,ep6_objA_white_pot}/result/{result.npz,mesh.obj}",
+    "kit_head": "193382a184308f6800331f3db829f76dc4294cfe",
+    "loader_source_sha256": "6e5077b5490fab3dfc08a151ab364f0683567719af8da80cc92229a51cba5eca",
+    "producer": "ep6_retarget.sh --no_ground_align --ground_z_offset 1.0 --mano_to_robot_scale 1.0 (independent load+retarget call per object)"
+  },
+  "checks": {
+    "pot": {
+      "frames": 243,
+      "fps": 30.0,
+      "loader_translation_m": [0.10498418508501617, -0.15224441231082694, 0.5818466712394297],
+      "max_component_position_residual_vs_raw_m": 4.278034571036926e-08,
+      "max_orientation_residual_vs_raw_rad": 8.329946293658719e-08,
+      "max_unit_quaternion_error": 1.8547537306012885e-07
+    },
+    "spoon": {
+      "frames": 243,
+      "fps": 30.0,
+      "loader_translation_m": [-0.17101400041970885, -0.20085471795066676, 0.4792801012245056],
+      "max_component_position_residual_vs_raw_m": 4.665526120994912e-08,
+      "max_orientation_residual_vs_raw_rad": 8.632779376277599e-08,
+      "max_unit_quaternion_error": 1.8547537306012885e-07
+    }
+  },
+  "composition_finding": {
+    "pot_minus_spoon_loader_translation_m": [0.275998185504725, 0.04861030563983981, 0.10256657001492409],
+    "naive_composition_displacement_error_m": 0.2984256381427801,
+    "after_rebasing_max_relative_position_component_error_vs_raw_m": 8.943560692031838e-08,
+    "shared_mano_joint_alignment_after_rebasing_max_component_error_m": {
+      "right": 1.49040251695709e-07,
+      "left": 1.49040251695709e-07
+    }
+  },
+  "verdict": "Separate outputs pass per-object frame checks, but do not share a world origin. Do not directly merge. A common SE(3) is required before joint-scene validation. The earlier raw-scene joint gate (T3_CONTRACT_VERIFIED_20261027) certifies the raw bundles only, not these independently recentered Parquets.",
+  "measurement_attribution": "Computed by lead agent on frozen local bytes; not re-executed by the impact review."
+}

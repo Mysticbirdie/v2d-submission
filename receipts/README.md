@@ -25,6 +25,19 @@ hashes and release-relative descriptions.
   human-caught misses (5) and resource notes (1), with explicit
   limitations. Evidence that the review trail catches real defects —
   including its own earlier state — while recording where it did not.
+- `20261028/T3_MESH_CANARY_20261024.md` — egocentric Track-3
+  reconstruction canary: single-view mesh output ruled out as
+  not-sim-grade, redirecting to the multi-view path before paid runs.
+- `20261028/council_t3_sharpa_smoke_20261028.md` — retarget smoke and
+  scale A/B for the Track-3 embodiment path.
+- `20261028/t3_ep35_e2e_20261028.md` — bounded Track-3 end-to-end pilot:
+  loader→retarget→collider→train→eval on one episode at ~$4.3,
+  measured failure at 131k steps vs a ~10M+ recipe, roster cost
+  extrapolation, and seven in-window blockers recorded.
+- `20261028/t3_ep6_cpu_frame_audit_20261027.json` — joint-scene frame
+  audit: per-object outputs pass frame checks while sharing no common
+  scene origin (29.84 cm apart) — "outputs exist" vs "outputs are
+  jointly usable" evidence.
 
 ## Evidence boundary
 
