@@ -84,6 +84,14 @@ superseded by these final UI selections. GT-argmin-derived variants
   is the only own-reconstruction candidate — a scored provisional
   entry whose eligibility is unresolved on the disclosed human-input
   lineage question (flagged at-risk in the ledger).
+- **Displayed-vs-selected (observed Nov-4 board, ~21:3x UTC):** the
+  tier-3 leaderboard displays our *best-scoring* entry at ~11th of 19
+  teams (AUC 0.2120, last entry Nov-2) — that entry is a
+  Tier-2-conditioned artifact, ineligible on this board and **not**
+  our selected submission. The selected own-reconstruction entry
+  scored 0.00000. The ~0.21 AUC gap between them is the measured size
+  of the conditioning question itself — the board's displayed rank
+  is not a claimable result.
 - **Tier-2 finding**: the Oct-31 input-lineage audit (six episodes
   hash to released Tier-1 inputs under Tier-2 manifests) stands as a
   documented finding on specific artifacts; acceptance for the
