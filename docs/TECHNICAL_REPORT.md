@@ -5172,7 +5172,7 @@ countable from this table, so cost per verified result is NOT reported.
 
 ep18 campaign arm with measured comparators; receipts in
 `campaigns/t3c1/` + `council_corpus/t3_resarm_council_20261031/`; GCS
-`gs://airtrek-ai-de887-v2d-ops/campaigns/t3c1/` (5/5 eval-manifest
+`gs://<ops-bucket>/campaigns/t3c1/` (5/5 eval-manifest
 checksums verified this session).
 
 **Three instrumented arms, identical ep18 input/eval** (all runs
@@ -5461,8 +5461,8 @@ or insurance artifacts. Full table:
 pin had fixed at provisioning, resurfacing per-op downstream. Bounded
 fix in `track1_pack_episodes.py:convert_verts` (commit `31b53501`):
 retry `--device cpu` once **only** on the specific "no kernel image"
-stderr signature; all other failures hard-stop. Repack moved to CPU
-workers (`t1pack-cpu`, `t1pack-cpu2`, us-central1-a).
+stderr signature; all other failures hard-stop. Repack initially moved
+to CPU workers (`t1pack-cpu`, `t1pack-cpu2`, us-central1-a).
 
 **Spend teardown + lockdown (2026-11-04).** After a ~26h A100 canary
 day and a vetoed lane restarting itself, all worker VMs and their

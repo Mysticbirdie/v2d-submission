@@ -288,7 +288,7 @@ checkpoint inventory read **0/30 ancestry-verified — zero verified,
 not 30 proven defective**. Artifact existence had been promoted to
 contract suitability on both axes at once. What a production team
 needs: artifact suitability checked against the *consumer's*
-declared contract at selection time — the same ep22-class defect
+declared contract at selection time — the same ep22-class anomaly
 (crop-coverage vs full-source) the accompanying demo exercises —
 and provenance properties verified before reuse assumptions become
 plans.

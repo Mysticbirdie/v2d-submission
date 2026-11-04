@@ -7,7 +7,7 @@ us-central1-c, on-demand, id 2330847749195253202, 6h STOP fuse ending ~01:28 UTC
 
 Pilot = raw ep35 bundle (`t3_out/ep35/result/`, NO rescale — retraction stands).
 Sequence `t3ego_ep35_raw_20261027b`, one-container orchestration in
-`v2d_task_library_loader:latest` + grafted/PyPI deps (`/home/kellyhohman/v2d_env_sharpa_20261027_232827`).
+`v2d_task_library_loader:latest` + grafted/PyPI deps (`<local-env>: v2d_env_sharpa_20261027_232827`).
 
 | Stage | Result |
 |---|---|

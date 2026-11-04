@@ -43,7 +43,7 @@ files:
     sha256: bf24b7b459ada4568e8541547bba5fd9a27e1e104ffbf06cd34b6147fcdb82de
   - path: docs/INNOVATION_AWARD_REPORT.md
     license: proprietary — private evaluation
-    sha256: a7bafe719a8048ffa3f47e29b3a48326d68eea2b9a82df458ecf1bd3a9bfaf60
+    sha256: 602135df382e849b25eac7bb4be7e4731b0cd75fb582e165ac0adb90ee643f62
   - path: docs/METHODOLOGY.md
     license: proprietary — private evaluation
     sha256: 561b0c5105e5e8a09d3de3bf003a209e32a1252d4e45487f50dfaf1f49f4450c
@@ -58,7 +58,7 @@ files:
     sha256: 3a15129e90a23507e8e0f63ed46aaa0eaa371e60a410572527dd9ddc1f40bfa0
   - path: docs/TECHNICAL_REPORT.md
     license: proprietary — private evaluation
-    sha256: 6c09c48866b5eb80cb82ed7f0233b378953d33fa24d74237abef2cfe716d0fb2
+    sha256: 34ad29555db7f558419329919d4da99a2f3ef166da2abbeaafb6a2b39d348440
   - path: pins.yaml
     license: proprietary — private evaluation
     sha256: b139ffe572874e12a37abdf2acb6acc206737e14b24bfdf4e5c39e97c9996957
@@ -199,7 +199,7 @@ files:
     sha256: 0dc55e996b197733bd5e256b50583a6aa77728b73fcbb5dbb8e1e94d5468703b
   - path: receipts/20261028/council_t3_sharpa_smoke_20261028.md
     license: proprietary — private evaluation
-    sha256: 96d79daae083cb3e21ee01ce2a9d6b3bc0687c882e90f901148888073452c288
+    sha256: 4be41e6dfde3578ca8b70c2ac649eda28e70b39b412d22afab7c309ed8ca6d10
   - path: receipts/20261028/t3_ep35_e2e_20261028.md
     license: proprietary — private evaluation
     sha256: 4ef298604a4fd2bce06025d719d9a5385de0654912c8100143a9fd03f3729b8b
