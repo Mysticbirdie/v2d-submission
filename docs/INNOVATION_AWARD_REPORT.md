@@ -380,15 +380,20 @@ Every demonstrated reuse event in this campaign ran on conventional
 mechanisms — checkpoints, markers, hash receipts, runbooks, a fix
 committed to code. Two roles must be separated. In the producing
 pipeline Stella's participation is zero by design — it never entered
-the scoring path. In the development loop the memory machinery was
-active — DevTrail captured 826 sessions into a 236k-node mirror and a
-within-session reminder bank ran — but no Stella-assisted reuse was
-identified in the reviewed records: measured retrieval invocation was
-thin (3/18 optional runs, effect CI spanning zero), and the mirror has
-a documented ingestion gap covering Oct-25→Nov-1, a dense execution
-week (`results/STELLA_USAGE_AUDIT.md`, findings G3–G4). The bounded
-claim is therefore "no documented development-loop assistance found,"
-not "no assistance occurred" — and the conventional-comparator
+the scoring path. In the development loop, Stella infrastructure was
+active during the campaign — DevTrail captured 826 sessions into a
+236k-node mirror and a within-session reminder bank ran — but with a
+documented ingestion gap covering Oct-25→Nov-1, a dense execution
+week, in which captured sessions were not reaching the queryable
+mirror (`results/STELLA_USAGE_AUDIT.md`, G3). No Stella-assisted reuse
+was identified in the reviewed records. The only measured retrieval
+outcome is a prior frozen optional-agent A/B — 18 task runs on an
+isolated snapshot store (Nov-2), a separate experiment, not a
+live-campaign measurement: the memory tool was invoked in 3/18 runs,
+with an outcome delta of +0.019, 95% CI [−0.13, +0.17] spanning zero —
+no positive effect established, and not a proven zero effect (G4).
+The bounded claim is "no documented development-loop assistance
+found," not "no assistance occurred" — and the conventional-comparator
 strength is demonstrated, not assumed. Closing the gap needs the
 paired experiment: comparable repair tasks with memory access vs flat
 retrieval vs none, scored on repeated failures and time-to-validated-
