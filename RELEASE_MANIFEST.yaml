@@ -46,7 +46,7 @@ files:
     sha256: 4105d24a6b72ebb6b30591905edaf5f66ec0b94fefed23fda592374b114f488d
   - path: docs/INNOVATION_AWARD_REPORT.md
     license: proprietary — private evaluation
-    sha256: 11edad7949cb1b6f52310bd3b0636e097d4e76c5de3a54c4707b28a8aa9bc1f9
+    sha256: a70ed76ff89c74e71aa188bcfe40fab267f41da133efb6753964455aa3658c07
   - path: docs/METHODOLOGY.md
     license: proprietary — private evaluation
     sha256: 561b0c5105e5e8a09d3de3bf003a209e32a1252d4e45487f50dfaf1f49f4450c
