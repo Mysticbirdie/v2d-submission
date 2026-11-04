@@ -28,19 +28,25 @@ files:
     sha256: dd543043ab5be93c6644d8856bd4f700d81f1642737b8734b096ce98cff81b93
   - path: README.md
     license: proprietary — private evaluation
-    sha256: d7ae6eb6215cef2f02f5ed6620c2084e6d1ddebfdb105781af61eecb5c210b84
+    sha256: 047cec2b17bc6f27eec23cba9d736b6d6d85bd327d3982c32a7b4339cf60cafb
   - path: THIRD_PARTY_NOTICES.md
     license: proprietary — private evaluation
     sha256: 2d01841fe0bfa8842b0ebf9ea08e838eb8d774a23596600a2eced7acc761eabb
-  - path: assets/repo-banner.svg
+  - path: assets/ajoru-logo-mark.png
     license: proprietary — private evaluation
-    sha256: 06c922cf03b517b86a1a4364ca96ffcff9c28c31424f291c0e0eb761533b1169
+    sha256: c5ac30b93682bbc5f62156f25f4dbe48166a7e707c67da62a88bd93646152e83
+  - path: assets/ajoru-mark.svg
+    license: proprietary — private evaluation
+    sha256: fcc07321b622f69528546e2dbb714309f0dccd13a26828e0a6c49e0d771f3fee
   - path: benchmarks/v2d_repair/v2d/pack_t2_bestof.py
     license: proprietary — private evaluation
     sha256: 61c8e8e1ca891585d901f060f3131cbd348ea661ab3336c486303c8f6fc770c3
   - path: benchmarks/v2d_repair/v2d/pack_t2_srwin.py
     license: proprietary — private evaluation
     sha256: bf24b7b459ada4568e8541547bba5fd9a27e1e104ffbf06cd34b6147fcdb82de
+  - path: docs/INNOVATION_AWARD_REPORT.md
+    license: proprietary — private evaluation
+    sha256: d9ca656df4563942e9dad0702df788c310c9c8b8ddbfe434d060dedc28bafbf7
   - path: docs/METHODOLOGY.md
     license: proprietary — private evaluation
     sha256: 561b0c5105e5e8a09d3de3bf003a209e32a1252d4e45487f50dfaf1f49f4450c
@@ -53,6 +59,9 @@ files:
   - path: docs/STATUS_20261104.md
     license: proprietary — private evaluation
     sha256: 5c3b70fb81f9fd61c47f8c9f806b372199c80a9de26cb57b39445d1b014983c3
+  - path: docs/TECHNICAL_REPORT.md
+    license: proprietary — private evaluation
+    sha256: fc4cae8b85e901bd6ac31be23c5126a1fe4d8fd7fba30a770bff84e4efe4a2bd
   - path: pins.yaml
     license: proprietary — private evaluation
     sha256: b139ffe572874e12a37abdf2acb6acc206737e14b24bfdf4e5c39e97c9996957

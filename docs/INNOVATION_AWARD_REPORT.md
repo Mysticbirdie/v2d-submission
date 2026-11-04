@@ -1,0 +1,493 @@
+# V2D Industry Innovation Award Report — Submission-Facing Draft
+
+**Working title**: *Reusable Artifact Memory for Auditable
+Video-to-Robot Pipelines*
+
+Status: private draft, revised per independent structure/tone review
+(2026-10-31). **Enabling filing made 2026-11-04** (USPTO provisional
+64/191,372, conf 2546) — the filing precondition is met; leak gate,
+secrets scan, provenance lock and license decision remain separate
+gates before any submission/share. The full `TECHNICAL_REPORT.md`
+is retained as the evidence archive; this document is the short
+front-facing argument. Every number below names its receipt or archive
+section so an adversarial reviewer can re-derive it.
+
+## 1. Executive summary
+
+This campaign asks what one developer can accomplish in
+video-to-robotics development with reusable agentic infrastructure and
+a tightly constrained resource budget.
+
+The campaign was conducted by one developer, without prior robotics
+experience, working from a solar-powered cabin. An Apple M1 workstation
+with 16 GB RAM served as the local development and coordination
+machine; computationally intensive stages ran on rented cloud workers,
+including interruptible capacity. Campaign spending was approximately
+**$1,800** (developer-reported as of 2026-11-04; scope and
+reconciliation in §6), supported substantially by Google Cloud credits.
+The effort included Track-1 and Track-2 entries and substantial
+exploration of the separate egocentric Track 3 — in a field that
+included specialist academic robotics teams. The developer worked
+solo, with agentic coding and model-review assistance — not unaided.
+
+The engineering challenge extended beyond generating code or running
+models: it required adapting the released pipeline to constrained
+hardware, recovering interrupted work, tracing artifact lineage,
+diagnosing incompatible outputs, and converting reconstructions into
+submission-valid artifacts. §2 summarizes that operational record; the
+accompanying technical archive (`TECHNICAL_REPORT.md`) preserves the
+patches, failures, experiments, and receipts behind it.
+
+**Campaign status (dated 2026-11-04):** a full 30-episode Track-1
+candidate pack is in final packing and validation on CPU workers;
+final scores are reported only after the repack artifact and audit
+land. Track-2's Tier-2 pack is live on the boards. Current organizer-
+facing status: `v2d-submission/docs/STATUS_20261104.md`.
+
+Within that campaign, we investigate whether a persistent artifact
+memory can make video-to-robotics development more reusable and
+auditable. Video-to-robot pipelines produce more than trajectories:
+they produce model outputs, transforms, checkpoints, evaluations,
+repairs, and provenance records. Reusing those artifacts requires
+knowing not only which files are similar, but which inputs produced an
+output, which repairs apply, and which records have been superseded.
+The system combines similarity retrieval with declared artifact
+relationships, lineage, and per-query evidence records, and is deployed
+in our development environment.
+
+**Evaluate Stella first.** The accompanying standalone evaluator
+package (`stella_eval_repo/`) demonstrates four artifact-reuse
+questions against the Stella retrieval implementation — vendored
+verbatim under `engine/` at commit `6f127a64` (CODE_PROVENANCE.md) —
+with inspectable records, bindings-on/off controls, and two
+predeclared missing-evidence checks. Stella retrieves
+relationship-linked evidence; a separate deterministic checker
+computes each verdict. The fixture uses synthetic embeddings and
+retrospective campaign metadata — it demonstrates mechanism
+behavior, not historical prevention or improved robot-policy
+performance. The package is self-contained: NumPy only, no external
+repository, credentials, or network access.
+
+Three contributions, measured on frozen corpora or audited live
+surfaces:
+
+- **C1 — separate primary and relationship channels.** Under a
+  constrained primary-search budget, a separate relational return
+  channel recovered related-artifact sets that no equal-return primary
+  surface served at all (four of six relation-fed query suites;
+  internal corpus: 63,438 items, 2,526 queries). Equal-return
+  deeper-primary controls still win some primary-fed suites, and a
+  conventional adjacency map reproduces the static traversal recalls —
+  the contribution is channel separation with evidence records, not a
+  uniquely necessary topology.
+- **C2 — declared lineage preserved through tested operations.**
+  Write-time deduplication reduced resident item count ~1.9× on the
+  real corpus and ~6.2× on the synthetic scale sweep with zero lineage
+  violations, and absorbed members stay reachable; the measured cost is
+  reduced relational supply diversity — not a general byte or safety
+  guarantee.
+- **C3 — audited V2D integration failures, with retrieval, repair and
+  execution kept distinct.** The constructed structural-audit
+  experiment (C, §7) found all 10 mismatches with both a purpose-built
+  hash join and a declared-edge traversal arm — substrate equivalence
+  supported separately by the stated §4b parity experiment, not by
+  executing the shipped engine in that harness. The audit cases in §4
+  were manual detections, not memory-assisted finds, and no causal
+  improvement in official robot-policy performance is established.
+
+Supporting evidence: at one million items the indexed query path
+completed in 172µs — 18.6× faster than the same-run exhaustive
+baseline, strict recall within 0.22 points (the separately timed
+fallback gate probe: 49.9× — a different workload, not an end-to-end
+latency).
+
+Principal limitation, stated once and expanded in §8: the effect of
+this memory on *robot-pipeline effort and official robot-policy
+performance has not yet been established*. V2D audit cases in §4
+illustrate the practical importance of the problems it addresses; they
+are not measured Stella-assisted detections.
+
+## 2. Executing the campaign under constrained resources
+
+The competition pipeline is a research artifact, not a product:
+making it produce submissions under this campaign's constraints was
+itself engineering work — distinct from, and not dependent on, the
+memory-layer claims that follow. The archive records the operational
+layer the experiments sat on top of:
+
+- **Making the released pipeline run.** Documented repairs closed
+  environment/provisioning gaps (torch pin for the T4 `sm_75` gap),
+  worker-script defects (unbound variables under `set -u`;
+  crop-vs-meta frame-count mismatches), corrupted subject masks on
+  ep09/ep10, and a per-op CUDA kernel-image gap that killed the pack
+  lane mid-flight — the last closed with a bounded CPU fallback gated
+  on the specific stderr signature, not a general retry (commit
+  `31b53501`; archive §7, §10, Nov-4 closeout).
+- **Preserving expensive progress.** Per-stage checkpoints,
+  `done/<ep>` completion markers and sha-pinned receipts made
+  interrupted GPU hours resumable rather than re-purchased; a spot-A100
+  ep04 rerun completed end-to-end (574 frames, refined weights sha256
+  recorded) and the worker self-terminated on drain.
+- **Coordinating transient workers.** Episode-claim markers
+  (`todo/claimed/done/failed/todo_hold`) and periodic marker
+  synchronization kept parallel cloud lanes from re-running finished
+  episodes — and where claims went stale or quarantine flags were
+  ambiguous, the audit chain is what caught it (§4; archive
+  §Archive-MC).
+- **Satisfying the final consumer contract.** Packing receipts,
+  coverage checks and compatibility repairs converted reconstructions
+  into artifacts the official packer and endpoint would accept — the
+  boundary where most of this campaign's documented failures were
+  caught (§4).
+
+The falsifier of these resilience claims is the dated run receipts
+contradicting the stated recovery behavior — so counts above carry
+their observed dates and are not converted into final totals. The
+repack audit in flight is the last check of this section's status
+line.
+
+## 3. Architecture and the release boundary
+
+```
+video ─→ ingest/segment ─→ reconstruction ─→ retarget ─→ policy ─→ eval ─→ pack
+            │                    │              │           │         │
+            └───────────  artifact + receipt stream  ───────┴─────────┘
+                                    │
+                 artifact-memory layer (internal research arm)
+              items + declared relationships + supersession records
+                                    │
+            answers: "which inputs produced this artifact",
+            "what did we already try on this failure class"
+```
+
+**Development context: two years of agentic software engineering.**
+Stella grew out of approximately two years of developing and using a
+human-directed, agentic software-development environment — adopted
+at Windsurf's November 2024 debut and carried through its
+successors. This was not a workflow assembled solely for the
+challenge: it was the working environment used to build AirTrek and
+Stella from the ground up. AirTrek opened public beta on August 19,
+2026 and currently has approximately 174 registered users.
+
+That sustained development experience exposed a recurring limitation:
+generating code and executing tools did not, by themselves, ensure
+that the next session or agent recovered the relevant constraints,
+understood an artifact's provenance, or distinguished an existing
+output from one suitable for reuse. Stella was developed to address
+that continuity problem through persistent artifact records, declared
+relationships, and inspectable retrieval evidence.
+
+The V2D challenge therefore tested the workflow in a new domain
+rather than starting from an unused coding prototype. It also exposed
+its limits: capable implementation and extensive recorded context did
+not consistently produce evidence-grounded planning or correct
+artifact selection. The accompanying demonstration isolates one
+proposed remedy — retrieving relationship-linked evidence for
+explicit downstream checks.
+
+Building and maintaining these systems establishes practical
+development experience and deployment context. It does not, by
+itself, establish state-of-the-art agentic coding performance,
+autonomous reliability, or a measured productivity gain attributable
+to Stella.
+
+**What this system actually did in this campaign** — the honest
+inventory:
+
+- *Ingested*: DevTrail session/artifact records (the live store holds
+  141,680 nodes, observed 2026-10-31) and frozen copies of the
+  challenge corpora for offline experiments.
+- *Retrieved*: declared-edge relationships in internal experiments
+  (§5); a live IDE parity probe returned the same top-4 as flat KNN —
+  integration confirmed, differentiation not yet shown at that surface.
+- *Informed*: the requirements in §4 and the audit-experiment designs
+  in §7. Documented pipeline decisions did not route through it.
+- *Did not touch*: the producing submission pipeline — `v2d-submission`
+  is Stella-free by construction (`OSS_BOUNDARY.md`); no Stella output
+  entered any submitted artifact.
+
+So: **the scored submissions use the challenge pipeline with
+documented engineering adaptations — Stella is not part of that
+producing path; the artifact being evaluated for innovation is the
+memory layer.** Those are different things, and this report does not
+blur them. Whether the memory implementation itself falls inside the
+agreed "code release" scope is an open owner/organizer question —
+flagged, not assumed.
+
+## 4. Why evidence handling was the recurring bottleneck
+
+Two campaign records motivate this memory layer — one provenance
+case and one consumer-contract case — followed by a short paragraph
+on where bounded checks did work. They are reported *because* the
+campaign in §2 produced real artifacts: these are the points where
+recorded knowledge failed to reach the decision that needed it. The
+full five-case chronology, including the egocentric Track-3 lane's
+pilot findings and all negative results, is preserved verbatim in the
+archive (`TECHNICAL_REPORT.md` §Archive-MC).
+
+**Case C — stored ruling, no decision gate.** On Oct 21-22 an
+organizer ruled that Tier-2-conditioned results are against the
+rules on the Track-2 Tier-3 board. The ruling was captured in three
+dated corpus records (the Oct-22 reply, the Oct-28 board-state
+summary, and the Nov-1 rules-clearance note) and the producing
+driver was recovered Oct-28. Yet Tier-2-input artifacts still
+reached the Tier-3 endpoint on Oct-27, and again on Nov-2 — about
+five hours after the clearance note named those same files as
+invalid by ruling. The knowledge existed as text; nothing surfaced
+it at upload or selection time, and disclosure strings
+("[input-tier pending]", "valid but weak") were used as a substitute
+for eligibility. What finally caught it was a directed provenance
+audit — input manifests, the unmodified official packer, and the
+recovered producing script — again a manual pass. What a production
+team needs: stored rulings retrievable as records *and* a
+fail-closed check wired between input lineage and the tier endpoint.
+A description field is not a gate.
+
+**Case D — existence promoted to suitability (Track-2 Tier-3
+completion campaign).** On Nov-3 the completion effort assumed
+existing assets could finish the board: the session record reports
+"discovery of all 30 checkpoints … could eliminate new training,"
+and cropped Vast-lane reconstructions were counted as usable
+full-length references. The official packer's own coverage check
+said otherwise — "no rebase or patch can turn a 399-frame rollout
+into a 669-frame submission without fabricating trajectory" — and
+the measured completion table v3 (`campaigns/t3c1/
+EXISTING_ASSET_COMPLETION_TABLE_20261103.md`) landed at **8 episodes
+passing the coverage + schema + frame-conversion checks reached
+(other conditions open) against 22 genuine coverage gaps**; the
+checkpoint inventory read **0/30 ancestry-verified — zero verified,
+not 30 proven defective**. Artifact existence had been promoted to
+contract suitability on both axes at once. What a production team
+needs: artifact suitability checked against the *consumer's*
+declared contract at selection time — the same ep22-class defect
+(crop-coverage vs full-source) the accompanying demo exercises —
+and provenance properties verified before reuse assumptions become
+plans.
+
+The same campaign's records also show the check side working —
+bounded, not reliable. The Oct-27 mandated probe and all-30 sweep
+measured the proposed candidate at 0.170 mean add_auc versus its
+0.266 frozen-at-start comparator (loses on 28/30) — contradicting a
+~0.35 lead-level projection *the day it was scheduled for
+submission*. On Nov-3, preflight gates held the 22-episode fleet when
+neither runtime resolved (~$3–4 reported setup spend; the fleet was
+not launched — a boundary, not a measured saving). And the egocentric
+Track-3 pilot priced its own track out: a full
+loader→retarget→collider→train→eval run on one episode (~$4.3 that
+bounded attempt, ~$10.8 cumulative on ep35) tested 131k steps against
+a separately documented ~10M+ training recipe — extrapolation from
+measured throughput projected roughly $1,500 and two serial weeks for
+the full roster, with 8/20 episodes behind a single-object loader.
+The track was deprioritized before major spend; $4.3 was the bounded
+probe, not the full-track cost (full record in the archive,
+§Archive-MC). What a production team needs beyond the checks:
+recommendations that carry their dependency state — measured,
+extrapolated, or unverified — before they present as executable.
+
+Both detections ran as directed audits or instrumented checks, not
+memory queries. They **motivated** the memory requirements — they are
+not claimed as Stella-assisted detections. In Case C specifically,
+the campaign's own memory artifacts (goals, lessons, corpus) recorded
+the ruling yet nothing re-surfaced it at decision time; the
+engineered answer is a fail-closed lineage gate (the pattern already
+used as the pipeline's input-verification stage), not another
+document.
+
+## 5. Evidence (plain-language table)
+
+| # | What was measured | Result | Baseline received same info + output budget? | Real or synthetic |
+|---|---|---|---|---|
+| R1 | Related-artifact recovery under constrained search | Relational channel recovered suites no primary surface served (4/6 suites at full scan; strict-recall +0.28 at starved targets) | Equal-return deep-pull controls alongside every row; they still win primary-fed suites — disclosed | Real (63K items) |
+| R2 | Query latency at scale | 172µs/query at 1M items, 18.6× vs same-run exhaustive; separately timed fallback-gate probe 49.9× (different workload); strict recall Δ −0.0022 | Engine-parity control (exact flat IndexFlatIP, not the HNSW gate) produced identical picks on every query — correctness, not just speed; the HNSW gate's fallback top-1 pick agreement vs exhaustive was 0.281 at 1M (§6ae) | Synthetic sweep; real-corpus regression beside it |
+| R3 | Resident item count after dedup | ~1.9× fewer resident items on the real corpus; ~6.2× on synthetic at every N tested | Lineage violations: 0; absorbed members remain reachable | Both |
+| R4 | Deployed memory surface | 141,680-node store live in the working IDE (observed 2026-10-31 — dated deployment context, not capability evidence) | Parity probe: same top-4 as flat KNN on one audit query — benefit unproven here | Live |
+
+Notes a reviewer should not have to dig for:
+
+- R1 changes the return contract: results are k primaries *plus* a
+  bounded relational side-channel. Equal-return controls are reported
+  in the same table in the archive (§6ad); they are not hidden.
+- R2 timings cover the gate → scan → merge path over frozen precomputed
+  vectors. Embedding generation, persistence I/O, and certificate
+  construction are **outside** those timings.
+- R3 counts resident items, not total bytes; edges, certificates and
+  indexes add space the ratio does not include.
+- A plain adjacency map reproduces our static recalls exactly (archive
+  §4b): the traversal mechanism needs nothing substrate-specific. The
+  defensible claim is *integration + evidence records + lifecycle*, not
+  "no conventional implementation could do this."
+- A bounded IDE smoke suite (2026-11-03, archive Archive-MC) measured
+  same-path capture→retrieval within ~90s in one test and verified
+  worktree isolation in a disposable repo; it also found a
+  shell-indirection guard bypass (mitigated, tested forms only),
+  keyword-vs-embedding retrieval asymmetry, and that surgical store
+  edits require a server respawn to take effect. Cross-session
+  freshness and live-lane isolation adoption remain unproven.
+
+## 6. Deployment economics — measured boundaries only
+
+> **Campaign resource envelope:** approximately **$1,800**
+> developer-reported as of 2026-11-04 — a labeled estimate, not a
+> reconciled total. The archive's reconciled October Compute Engine
+> billing export is $1,304.22 (all other services $0.00); differently
+> scoped snapshots overlap it and the archive warns against adding
+> them. Included: gross cloud consumption, adjudicator/tooling
+> charges and cash purchases, substantially offset by Google Cloud
+> credits. Excluded: prior hardware, the pre-existing IDE development
+> history, and developer labor. What the money bought was multi-track
+> execution — entries, experiments, tooling and unsuccessful work —
+> not a per-episode unit cost.
+
+The award's economic criterion asks about the cost of simulation or
+data generation at scale. Our measured numbers are **retrieval and
+storage efficiencies**, not demonstrated GPU-hour or engineering-effort
+savings:
+
+- Retrieval latency and resident-item counts are measured resource
+  indicators, not measured serving costs or dollar savings. Mapping
+  them to deployment economics requires a workload and cost model
+  including indexes and metadata.
+- Campaign-process costs (what the evidence itself cost: cloud spend,
+  token usage) are recorded separately in archive §9 and are *not*
+  upgraded to a production-saving claim.
+- The missing link — does the memory reduce time-to-valid-artifact,
+  submission attempts, or manual audit hours — is Experiment A/B/C in
+  §7, not a banked result.
+
+Data-flywheel claim, scoped honestly: audit outputs *can be* stored
+as declared lineage and supersession records for later retrieval —
+structure the next pass can reuse without re-ingest. This report does
+not establish that every historical audit automatically produced or
+ingested that structure. Whether reuse compounds into measurable
+effort savings is the named open experiment, not an assumed one.
+
+## 7. Experiments — C landed on constructed cases; A/B/D remain open targets
+
+- **A — IDE agent value**: paired V2D repair/debug tasks, memory store
+  vs transcript-only vs flat-vector; metrics = repeated failed
+  commands, constraint violations, time-to-diagnosis, post-compaction
+  recovery. Ground truth from tool transcripts; no LLM judge.
+- **B — Memory-guided repair selection**: does a memory query reach the
+  ACC-H-class improvement in fewer attempts than the chronological
+  search we actually used? Replay on recorded candidate history;
+  attempts and GPU-hours are the metric.
+- **C — Audit-as-a-query task — LANDED (constructed cases,
+  `award_audit_query.py`, receipt `results/award_audit_query_20261031.*`)**.
+  Independently constructed mismatch corpus — not the six real episodes
+  (contaminated development examples). 40 episodes: 10 declared/input
+  pool mismatches, 3 unknown-provenance decoys, 27 clean; identical
+  serialized evidence to every arm:
+
+  | arm | wrong-tier found | false pos | unknown-prov flagged |
+  |---|---|---|---|
+  | manifest-trust (the actual failure mode) | 0/10 | 0 | — |
+  | keyword grep | 3/10 | 0 | — |
+  | purpose-built hash join | 10/10 | 0 | 3 (separate class) |
+  | declared-edge traversal (≡ substrate by §4b parity) | 10/10 | 0 | 3 (separate class) |
+
+  Honest reading: for an *anticipated* structural audit a purpose-built
+  script is equally correct — memory does not beat it, and we do not
+  claim it does. The experiment demonstrates equal detection on this
+  anticipated audit. Stella's proposed workflow advantage is reuse of
+  declared relationships through a common retrieval interface; the
+  present demo still uses question-specific deterministic checkers —
+  reduced implementation effort has not been measured. The §7 arm is a
+  declared-edge traversal (equivalent to substrate by the §4b parity
+  experiment), not a direct execution of the shipped engine; the
+  evaluator package imports the vendored Stella class and is the
+  artifact demonstrating engine behavior. Bounded: constructed cases,
+  mechanical arms, small N.
+- **D — Against the real incumbent**: the toolkit's Video Ingestion
+  Agent (`graph.db` + `vector.db` + entity-relation scene graph) as the
+  comparator arm on a held-out query battery. Until this runs, "beats
+  the incumbent" is a hypothesis.
+
+## 8. Limitations
+
+1. The central causal claim is open: memory → reduced pipeline effort
+   is unmeasured. This report argues the properties exist and the
+   problem is real, not that the effect is proven.
+2. Adjacency parity (§4b): conventional components reproduce traversal;
+   our differential is integration/evidence/lifecycle.
+3. R1's serving contract differs from a pure top-k return; disclosed
+   beside every row, and controls win some primary-fed suites.
+4. R4 live surface shows integration, not benefit.
+5. No claim that Stella improves robot-policy metrics — no paired
+   official-eval experiment exists.
+6. Leaderboard standings are dated snapshots; the T2-Tier-3 floor
+   standing was a non-learned-policy artifact and is labeled so
+   wherever it appears.
+7. This draft cites archive numbers; it adds no new measurements and
+   is not independent re-verification of them.
+
+## 9. Reproduction & eligibility
+
+- Evaluator package `stella_eval_repo/` (this report's §1 demo):
+  `./reproduce.sh` — self-contained: the shipped
+  `StellaOctangulaTopology` implementation slice is vendored verbatim
+  under `engine/` at pinned commit `6f127a64` (owner-approved
+  evaluator-access scope; `CODE_PROVENANCE.md`), with a 20-record
+  fixture, four questions × two arms, two predeclared
+  missing-evidence checks, a frozen reference output, an acceptance
+  test, and a per-file sha256 inventory (`SNAPSHOT_SHA256SUMS.txt`).
+  Requires NumPy only — no external repository, credentials, or
+  network access. The vendored slice is the deliberate
+  evaluator-access artifact; any broader implementation access or
+  release requirement remains unverified pending the applicable
+  award terms.
+- Producing repo `v2d-submission` (Stella-free): `reproduce.sh`
+  one-command Track-1 path, per-episode checkpoint sha256, uniform
+  provenance columns, curated receipts under `receipts/`.
+- Internal-arm receipts: `MANIFEST.sha256` + per-lane receipt JSONs;
+  frozen captures sha-pinned (`capture_dense_20261010.npz`
+  `8cbba99c…`; `oxe_inputs_20261010.npz` `6c126ff9…`).
+- Release scope: implementation access and any subsequent release
+  will follow the applicable accepted award terms; release scope and
+  licensing remain under verification. The enabling filing was made
+  2026-11-04 (USPTO provisional 64/191,372); the remaining gates —
+  leak gate, secrets scan, provenance lock, license decision — stand
+  before any invite or release.
+- Organizers' own verification model mirrors this artifact-evidence
+  pattern (Oct-19 Discord): no held-out eval — leaderboard ranking is
+  the award basis; top submissions must supply a container, policy
+  weights and an eval script replicating the result; a score alone does
+  not establish tier eligibility — the consumed input provenance must
+  also satisfy the applicable tier rules. And COMPLETE/selected status on the
+  platform is not an eligibility signal — a fact our own audit
+  demonstrates.
+
+## Appendix A — internal mechanism study (oracle-adjacent, labeled)
+
+*The same-episode donor study is preserved verbatim in
+`PRIVATE_RESEARCH_APPENDIX.md` (A4) as a historical interpretation.
+Read it with this correction: the evidence confounds clean-donor
+access — the equal-eligibility explicit-provenance-table control was
+not run, so the result is not competitive and not unique to Stella.
+The measured donor table itself remains in archive §6an.*
+
+## Appendix B — archive pointers
+
+- Two-channel serving contract, controls, dedup×rail price: §6ad
+- Shard-representative gate index + honesty disclosures: §6ae
+- Adjacency/HNSW attribution controls: §4b
+- Track-1 pipeline, boards, yaw-drift and convention-defect case: §7
+- Donor-selection experiment + disclosures: §6an
+- Campaign economics (cost of evidence, not production savings): §9
+- Track-2 Tier-3 completion campaign (Case D sources): completion
+  table `campaigns/t3c1/EXISTING_ASSET_COMPLETION_TABLE_20261103.md`;
+  pause record `campaigns/t3c1/PAUSED_20261103.md`; bounded pilot spec
+  `campaigns/t3c1/EP16_PILOT_SPEC_20261103.md`; completion proposal
+  `campaigns/t3c1/T3_COMPLETION_PROPOSAL_20261103.md`; spend ledger
+  `INFRA_LEDGER.md`; probe/sweep receipts
+  `results/probe_t3_state0_ep02_20261027.md`,
+  `results/sweep_t3_all30_20261027.md`
+- Egocentric Track-3 lane (Case E sources): minimum-path plan
+  `TRACK3_MINIMUM_PATH.md`; ep35 bounded e2e
+  `results/t3_ep35_e2e_20261028.md`; retarget smoke + scale A/B
+  `results/council_t3_sharpa_smoke_20261028.md`; joint-scene frame
+  audit `results/t3_ep6_cpu_frame_audit_20261027.json`; mesh canary
+  `results/T3_MESH_CANARY_20261024.md`; overnight forensics
+  `results/T3_OVERNIGHT_FAILURE_FORENSICS_20261026.md`
+- Historical claims/negative-results table: `CLAIMS_TABLE.md` (not audited
+  in this pass; the corrected archive definitions and conclusions take
+  precedence over its older assurance labels).
