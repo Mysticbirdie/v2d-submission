@@ -5417,6 +5417,35 @@ exists" and "output is a verified artifact" are different states —
 three separate defects each produced plausible-looking failure or
 success surfaces before the receipts caught them.
 
+**ep04's fifth problem — the done state lives on the wrong lane
+(observed 2026-11-04 ~14:40 MST, `gcloud storage ls` /
+`gcloud compute instances list`).** The clean rerun landed its
+`done/ep04` marker and full seven-stage checkpoint under
+`t1_ep04_clean/` — a separate bucket prefix the refit lane used —
+while the canonical `t1_finish/` tree still presents ep04 as
+unfinished:
+
+- `t1_finish/todo_hold/ep04` persists (stale hold marker);
+  `t1_finish/done/` carries 15 episodes and **not** ep04.
+- `t1_finish/checkpoints/ep04/` top level stalls at stage
+  03_human_initialization; stages 04–07 exist only under
+  `archive_v1orig/` (the pre-clean tree), alongside `.tmp.npy`,
+  `.tmp.mp4`, `.materialized_inputs.h5.lock`, and a scatter of
+  `.storage-repack.lock` files across both checkpoint trees.
+- The real30 CPU repack is serial: `t1_pack_run/inputs/` held staged
+  episode_000009 + episode_000010 only — ep04 not yet reached.
+  `t1pack-cpu` is no longer present; only `t1pack-cpu2` (e2-standard-8)
+  remains RUNNING.
+
+So ep04 is simultaneously done and not-done depending which bucket
+prefix a consumer reads — a lane-boundary lineage hazard, not a
+quality problem with the artifact itself. Required reconciliation
+before the repack consumes it: graft the `t1_ep04_clean` checkpoint
+into `t1_finish/checkpoints/ep04` (or point the packer at the side
+lane explicitly), clear the stale `todo_hold` marker, and record the
+graft in the repack audit — otherwise the packer may skip ep04 or,
+worse, reach into the stalled `t1_finish` tree.
+
 **Probe-pack measurements (fixed-v5 diagnostic pack, server-scored).**
 V-SO-T ep10 object-translation smoothing produced a measured pack-level
 acc_o improvement (1.218→0.806, −34%) with collateral metrics unchanged
