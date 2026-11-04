@@ -63,8 +63,10 @@ replacement.
 
 ## License
 
-Apache-2.0 — see `LICENSE`. Third-party components are consumed at run
-time only (fetched by the operator/evaluator, never redistributed here);
-their terms are listed in `THIRD_PARTY_NOTICES.md` and remain with their
-owners. Organizer-distributed challenge data and the evaluation kit are
-not covered by this license.
+Private — all rights reserved. Shared with the V2D organizers for
+evaluation and verification only; no license to use, copy, or
+redistribute is granted by this repository. Third-party components are
+consumed at run time only (fetched by the operator/evaluator, never
+redistributed here); their terms are listed in `THIRD_PARTY_NOTICES.md`
+and remain with their owners. Organizer-distributed challenge data and
+the evaluation kit are governed by the competition rules.
