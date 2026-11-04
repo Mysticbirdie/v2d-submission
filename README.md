@@ -29,8 +29,9 @@ producing side unusual:
 
 **Track 3 (egocentric) — scoped, priced, deliberately not entered.**
 The campaign ran the track's minimum path far enough to measure it: a
-mesh canary ruled the single-view reconstruction option out before
-paid runs, and a full loader→retarget→collider→train→eval pilot ran
+mesh canary rejected the tested single-view mesh output as unsuitable
+for the intended simulation path, and a full
+loader→retarget→collider→train→eval pilot ran
 one episode end-to-end at a bounded ~$4.3 budget. Extrapolating the
 measured throughput priced the full roster near ~$1,500 and two
 serial weeks — with 8/20 episodes behind a single-rigid-object
@@ -81,7 +82,7 @@ still apply. See `docs/STATUS_20261104.md`.
 | Input-lineage verification | Qualified — documented finding on six Tier-2 episodes |
 | Category eligibility | Awaiting organizer clarification on the exact configuration |
 | Award reproduction access | Evaluator prepared for separate delivery — `stella_eval_repo/` (`./reproduce.sh`, NumPy-only); not yet handed off |
-| Track-3 exploration | Scoped + priced; not entered — bounded pilot measured roster cost before major spend |
+| Track-3 exploration | Scoped and costed; not entered — measured pilot throughput informed a roster-scale cost and schedule estimate |
 
 A scored artifact is not automatically category-approved; an
 unresolved category question is not a rejection. **No new
