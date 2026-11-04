@@ -30,6 +30,21 @@ candidate's audited rows missing the freeze window. Track 2 involved
 substantial retargeting, policy-rollout, evaluation, and
 provenance-audit work — not merely an exploratory pilot.
 
+**What the campaign delivered (final selections, Nov-4 freeze):**
+
+| Board | Selected artifact | Score | Note |
+|---|---|---|---|
+| T1 cd_h | `track1_ext_v1.parquet` | 40.598 | ref 57526835 |
+| T1 cd_o | `pack_vSO_T.parquet` | 88.618 | ref 57961510 |
+| T1 acc_h / acc_o / pen | `staged_submission.parquet` (Oct-16) | 0.180 / 0.084 / 0.000 | refs 57281958/62/67 |
+| T2 tier-1 + tier-2 | `track2_blitz30_official.csv` | AUC 0.20048 | audit-clean fleet |
+| T2 tier-3 | `track2_tier3_learned30_v3.csv` | 0.00000 | provisional — eligibility unresolved |
+| T3 board (displayed) | ineligible T2-conditioned entry | ~11th/19 (AUC 0.2120) | not the selected submission |
+
+Confirmed on the competition UI; aggregate displays lag ~24h. **Selected
+and scored ≠ category-approved** — caveats and delivery status:
+`docs/FINAL_SELECTIONS_20261104.md`.
+
 Executing those tracks on rented, interruptible cloud resources
 required documented engineering adaptations to the challenge reference
 pipeline:

@@ -28,7 +28,7 @@ files:
     sha256: dd543043ab5be93c6644d8856bd4f700d81f1642737b8734b096ce98cff81b93
   - path: README.md
     license: proprietary — private evaluation
-    sha256: 1e7505c920874acfb568184fdd61c8462361732205a961b8d7e021ea580f4a6f
+    sha256: 0f449e3846bfcfee68f1e20d3fcda71fb2b4e8cdc29a1717083dcdd9abbce851
   - path: THIRD_PARTY_NOTICES.md
     license: proprietary — private evaluation
     sha256: 2d01841fe0bfa8842b0ebf9ea08e838eb8d774a23596600a2eced7acc761eabb
