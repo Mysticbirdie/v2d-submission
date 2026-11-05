@@ -45,6 +45,12 @@ benefit is unmeasured. The selected cd_o artifact's staging-to-upload
 binding is unestablished (`ARTIFACT_COMPOSITION_AUDIT_20261104.md`
 §5a). §8 lists the falsifiers.
 
+The challenge provides one application setting for a reusable
+artifact-memory system; prospective extensions include dataset
+curation, failure-repair reuse, and configuration-aware artifact
+selection, with benefits in those settings remaining to be measured
+(§5).
+
 The campaign context — and why it matters for constrained-resource
 teams — follows.
 
@@ -477,6 +483,39 @@ Notes a reviewer should not have to dig for:
   keyword-vs-embedding retrieval asymmetry, and that surgical store
   edits require a server respawn to take effect. Cross-session
   freshness and live-lane isolation adoption remain unproven.
+
+### Broader robotics applicability — proposed extensions
+
+Stella's potential application is not limited to the producing
+pipeline or tasks examined in this challenge. Its evaluated
+mechanisms — relationship-linked retrieval, inspectable evidence
+records, and lineage preservation under tested operations — could
+support other robotics workflows in which an artifact's relevance is
+insufficient to establish its suitability for reuse.
+
+Three prospective applications are:
+
+- **Artifact and dataset selection:** retrieve trajectories,
+  reconstructions, or policies together with their source inputs,
+  transformations, known defects, and superseding versions.
+- **Failure diagnosis and repair reuse:** connect a new failure to
+  earlier instances, attempted repairs, and recorded outcomes, while
+  retaining the conditions under which a repair was applicable.
+- **Configuration-aware reuse:** associate artifacts with robot
+  embodiment, calibration, coordinate conventions, and software
+  versions so downstream checks can assess compatibility.
+
+These are proposed integrations, not demonstrated Stella deployment
+results. The intended role is to supply relevant evidence to a
+separate validator, planner, or human — not to treat retrieval as
+proof of compatibility or safety.
+
+The next validation question is whether this integrated evidence
+handling reduces incorrect reuse or manual verification effort
+relative to competent conventional metadata, search, and
+adjacency-map implementations. If those alternatives provide
+equivalent outcomes with less integration and maintenance effort, the
+claimed practical advantage would narrow accordingly.
 
 ## 6. Deployment economics — measured boundaries only
 
