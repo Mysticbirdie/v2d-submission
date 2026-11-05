@@ -123,3 +123,19 @@ carries the placeholder claim here.
 - `SUBMISSION_LEDGER_20261102.md` table header → dated direction
   annotation appended (arrows mislabeled; verdicts + official names
   govern).
+
+## 5. Audit closed — 2026-11-04 (reviewer-accepted)
+
+Frozen. Standing conclusion: the inspected artifacts contain the
+reported mixtures of motion-carrying and frozen content; the ext_v1
+and probe3 placeholder episodes exactly match the known stubv4
+baseline (identical row-ID sets, no duplicate keys, all coordinates).
+
+**Retained distinction:** the cd_o staging-to-upload check was closed
+by *documenting an unavailable binding, not recovering it* — the
+submitted `pack_vSO_T.parquet` composition remains unverified.
+Reopen only if new evidence (the uploaded bytes, or a verified
+staging-to-upload hash chain) materializes.
+
+The comparison script `artifact_scan_20261104.py` is preserved
+alongside this doc for independent reruns against the same inputs.
