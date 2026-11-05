@@ -46,7 +46,7 @@ files:
     sha256: 84f1af54ad0d21e87988032620d1a5160b937b4f1256e0e78ba50c0df2875a01
   - path: docs/FINAL_SELECTIONS_20261104.md
     license: proprietary — private evaluation
-    sha256: a00974c742b0b019b821822ae6925b5606cef17a368f8d6a94684fafd8233587
+    sha256: c1f724b6577076a57efb2a4d0f6a247bb442aefaafc986c8b09de81c6f27cfa3
   - path: docs/INNOVATION_AWARD_REPORT.md
     license: proprietary — private evaluation
     sha256: 7287b7e5f50776d9d986b530448e9936cf2078c87876c75cccacce5f3bbfa908

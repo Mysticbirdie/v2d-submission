@@ -91,9 +91,12 @@ superseded by these final UI selections. GT-argmin-derived variants
 - The surviving downstream fit (ep04-bridged f64) was still running on
   `t1pack-cpu2` at ~211 min / ~260% CPU at 2:55 PM — non-preemptible,
   left running for post-cutoff value only.
-- The unbridged fit died when `t1pack-cpu` was deleted (~1:4x PM; the
-  campaign audit log records the cause as compute-SA automation); boot
-  disk auto-deleted. Retained campaign files were locally preserved
+- The unbridged fit died when `t1pack-cpu` was deleted (~1:4x PM;
+  audit log shows `compute.instances.deferredDelete` by system@google
+  ~4h post-creation — consistent with a `scheduling.maxRunDuration`
+  fuse set at creation; the earlier "SA automation" attribution was
+  corrected in the ledger); boot disk auto-deleted. Retained campaign
+  files were locally preserved
   (sha256 parity); the unfinished unbridged computation was lost with
   the VM.
 - ep04 remains simultaneously done and not-done across bucket prefixes;
