@@ -79,7 +79,7 @@
 
 %%======== Packages Required ========
 % Fonts and language
-\AtEndOfClass{\RequirePackage[tracking=smallcaps]{microtype}}
+\AtEndOfClass{\RequirePackage{microtype}}
 \RequirePackage[utf8]{inputenc}
 \RequirePackage[english]{babel}
 \RequirePackage{amsthm, amsmath, amsfonts, amssymb}
