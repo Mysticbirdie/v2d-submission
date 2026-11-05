@@ -9,16 +9,18 @@ outputs support its stated demonstration claims?**
 
 ## What you're getting
 
-- `stella_eval_repo/` — a frozen, self-contained demo package (Python +
-  NumPy only). It demonstrates a memory system's artifact-suitability
+- A frozen evaluator package in a private repo I'll invite you to:
+  `github.com/Mysticbirdie/v2dvalidation`, pinned at commit
+  `85af6edb43dec712a4fb4e5d381871317c50ccfd`. It's a self-contained
+  demo (Python + NumPy only) of a memory system's artifact-suitability
   retrieval: four reuse questions, controls on/off, two
   missing-evidence checks. A deterministic checker — not the memory
   system — emits accept / reject / unknown verdicts.
 - Package stable-content identity: SHA-256 of
   `SNAPSHOT_SHA256SUMS.txt` =
   `1757fd7ed99a9263cc04a3127198ecb47ae500f5668e4933d6ff9c261a39f1d0`
-  — verify that hash, then `shasum -a 256 -c SNAPSHOT_SHA256SUMS.txt`
-  to verify all 21 listed files.
+  — after cloning, `shasum -a 256 -c SNAPSHOT_SHA256SUMS.txt` verifies
+  all 21 listed files.
 - (If I also send repo access for campaign context: repo
   `v2d-submission`, branch `v2d-challenge`, pinned commit
   `2469316accd29bcfafccb4497c24ee02e37f2c7e` — the selected review
@@ -27,10 +29,11 @@ outputs support its stated demonstration claims?**
 
 ## What to do
 
-1. Use your own clean environment (fresh dir, your own Python/venv —
+1. Use your own clean environment (fresh clone, your own Python/venv —
    NumPy is the only dependency; `reproduce.sh` installs it if
    missing).
-2. Run `./reproduce.sh` from the package root.
+2. `git clone <repo>`, check out the pinned commit, then run
+   `./reproduce.sh` from the package root.
 3. Then inspect **one evidence→verdict example** in the output — not
    just the PASS lines. Pick a query and check whether the retrieved
    evidence supports the checker's verdict as described in the README.

@@ -86,18 +86,18 @@ no merge, default branch unchanged):**
   follow the branch head. Later commits (e.g. checklist updates) land
   above the pin and are identified separately at share time.
 - **Evaluator package** (a *separate artifact*, not part of the repo):
-  frozen archive `stella_eval_repo_20261104.tar.gz` —
-  **archive SHA-256**
-  `e639a97b19226f6a7473d0eaf48ac721e66e7ae7e3bb5c7491847e9275f31a27`
-  (identifies the exact file sent). Inside it, **stable-content
-  identity** `1757fd7ed99a9263cc04a3127198ecb47ae500f5668e4933d6ff9c261a39f1d0`
-  = SHA-256 of `SNAPSHOT_SHA256SUMS.txt`, covering the 21 listed
-  stable files. Verify the manifest hash, then verify all listed file
-  hashes. Generated outputs are checked separately by the semantic
-  comparator; unlisted files and archive bytes are not covered.
-  Extraction-verified 2026-11-04 (fresh dir, clean venv: manifest
-  all-OK, FROZEN-COMPARE PASS, ACCEPTANCE PASS) — see
-  `~/Desktop/stella_eval_repo_ARCHIVE_VERIFICATION_20261104.txt`.
+  delivered via dedicated private repo
+  `github.com/Mysticbirdie/v2dvalidation` — **pinned commit**
+  `85af6edb43dec712a4fb4e5d381871317c50ccfd` on `main` (21 stable
+  files + manifest + verification note; extraction-verified
+  2026-11-04). **Stable-content identity**
+  `1757fd7ed99a9263cc04a3127198ecb47ae500f5668e4933d6ff9c261a39f1d0`
+  = SHA-256 of `SNAPSHOT_SHA256SUMS.txt`. Reviewer verifies:
+  clone at the pinned SHA → `shasum -c SNAPSHOT_SHA256SUMS.txt` →
+  `./reproduce.sh`. Generated outputs are checked separately by
+  `compare_frozen.py`.
+  *Fallback path:* tarball `stella_eval_repo_20261104.tar.gz`
+  (sha `e639a97b…`) on Desktop if a Drive-link delivery is preferred.
 - The two are **distinct deliverables**: the repo pin covers the
   campaign record/docs; the package hash covers the standalone
   evaluator. Do not describe one as containing the other.
