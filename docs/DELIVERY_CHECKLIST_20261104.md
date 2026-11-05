@@ -81,10 +81,10 @@ the frozen evaluator package, not the whole campaign:
 no merge, default branch unchanged):**
 
 - **Submission repository**: branch `v2d-challenge`, **fixed pin** at
-  `2469316accd29bcfafccb4497c24ee02e37f2c7e` — the externally-reviewed
-  revision. Chosen once; does not follow the branch head. Later
-  commits (e.g. checklist updates) land above the pin and are
-  identified separately at share time.
+  `2469316accd29bcfafccb4497c24ee02e37f2c7e` — the selected review
+  revision incorporating the requested fixes. Chosen once; does not
+  follow the branch head. Later commits (e.g. checklist updates) land
+  above the pin and are identified separately at share time.
 - **Evaluator package** (a *separate artifact*, not part of the repo):
   `stella_eval_repo/` — stable-content identity
   `ec3322b9f63cfedf574cec2b43f5c9d333ef134a26f456b2082e2d4e4013d00e`
