@@ -24,11 +24,12 @@ explicitly accepted by each decision.
   sha256 `8ed31db48dd99f2303a2a60284bc7d299e87cccd1f1a371ead654ebc34ef4849`
 - `~/track1_submit/v6_probe3.parquet` — sha256
   `6e5b35dc541223641fae1bbb98b14d94e89e6f7a92236431a5dbda81ff34a12b`
-- `pack_vSO_T.parquet` (selected cd_o) — not recovered from the local
-  and bucket locations checked. Staging exists
-  (`episodes_vSO_T`, `episodes_vSO_T_srcidx`); platform-side retention
-  and retrieval remain unverified. Documented binding gap, not
-  established permanent loss.
+- `~/track1_submit/pack_vSO_T.parquet` (selected cd_o) — **recovered
+  from the submission platform 2026-11-05**, sha256
+  `a0d97d0a8929f362e5dce1cc0c221126b344e372707bb6ccc2ed9b5febf1d4aa`
+  matching the recorded target. Platform retrieval verified;
+  `episodes_vSO_T_srcidx` repacks to identical content except the
+  artifact's recorded zero `code_commit_url` (see audit §5b).
 
 ## Unresolved disk-write window
 

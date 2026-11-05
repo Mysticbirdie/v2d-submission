@@ -177,3 +177,26 @@ A rebuild attempt was run against the recorded chain
   remains unestablished, now with documented unsuccessful
   reconstruction attempts. Roster observations stand for the
   *staging* artifact only.
+
+### 5b. Resolution — 2026-11-05 (binding established at content level)
+
+The selected uploaded binary **was retrieved from the submission
+platform** and now sits at `~/track1_submit/pack_vSO_T.parquet`,
+sha256 `a0d97d0a8929f362e5dce1cc0c221126b344e372707bb6ccc2ed9b5febf1d4aa`
+— matching the recorded target hash. Platform-side retention and
+retrieval are therefore verified for this artifact, superseding the
+"not recovered / unverified" language above.
+
+Running the current kit's `verify_container.py` repack check
+(`kit/eval_reconstruction.py` over `episodes_vSO_T_srcidx`) produces
+content **identical** to the recovered submitted file — same row set
+and all value columns — **except the `code_commit_url` column**: the
+submitted artifact records
+`…/commit/0000000000000000000000000000000000000000`. The §5a byte
+mismatch is explained by that column alone: the file was packed
+without a real commit stamp, so any rebuild stamped with an actual
+commit differs by exactly that column. The staging-to-upload binding
+(`episodes_vSO_T_srcidx` → `a0d97d0a`) is established at the content
+level; the residual defect is the artifact's zeroed commit-URL
+provenance field, which is recorded and disclosed rather than
+rewritten.
