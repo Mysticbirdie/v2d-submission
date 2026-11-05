@@ -100,6 +100,11 @@ reconstruction could never occur elsewhere.
 | `track2_blitz30_official.csv` | T2 t1/t2 (selected) | n/a — rollouts, not reconstructions | n/a | uniform 30-episode fleet on released Tier-2 conditioning; own audit clean |
 | `track2_tier3_learned30_v3.csv` | T2 t3 (selected) | 29/30 reconstructed conditioning (ep21 only `t3_canary` form) | ep21 non-recon | eligibility unresolved on human-input lineage |
 
+Submitted-byte sha256 (local copies, observed 2026-11-04):
+`track1_ext_v1.parquet` `6a85d2f105bb43cc36b1a9d94c1f928896452ad92137295a4d9c404408506e29` ·
+`staged_submission.parquet` `8ed31db48dd99f2303a2a60284bc7d299e87cccd1f1a371ead654ebc34ef4849` ·
+`v6_probe3.parquet` `6e5b35dc541223641fae1bbb98b14d94e89e6f7a92236431a5dbda81ff34a12b`.
+
 **ep22 note:** frozen in ext_v1 (stub placeholder slot — consistent
 with it not being among the 13 real slots) but motion-carrying in
 real30_v5/vSO_T. Motion is observed; which recon lane produced the
@@ -133,7 +138,9 @@ baseline (identical row-ID sets, no duplicate keys, all coordinates).
 
 **Retained distinction:** the cd_o staging-to-upload check was closed
 by *documenting an unavailable binding, not recovering it* — the
-submitted `pack_vSO_T.parquet` composition remains unverified.
+submitted `pack_vSO_T.parquet` composition remains unverified;
+the uploaded bytes exist on the submission platform only —
+platform-side retrieval is unverified.
 Reopen only if new evidence (the uploaded bytes, or a verified
 staging-to-upload hash chain) materializes.
 
