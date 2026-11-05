@@ -34,14 +34,19 @@ higher" are inverted. Corrected this audit: the staged file's
 0.180/0.084 are the *lowest recorded acc errors* — it is the
 best-**scoring** artifact on those boards, not merely best-eligible.
 
-## 2. Mechanical explanation (mechanism: inferred from evidence)
+## 2. Mechanical explanation (labeled interpretation)
 
-- **acc boards:** the metric measures |a_pred − a_mv|. Near-static
-  stub/floor trajectories sit close to the smooth MV acceleration
-  profile; real reconstructions inject per-episode acceleration noise
-  (jitter, residual yaw winding per §7c). Reconstruction quality and
-  acc score therefore moved in *opposite* directions on this roster —
-  the same degenerate-metric family as the stub "statue" floor in §7c.
+*Interpretation — consistent with the observed scores and trend, but
+not isolated by controlled comparison:*
+
+- **acc boards:** the metric measures |a_pred − a_mv|. *We interpret*
+  the staged win as near-static trajectories sitting close to the
+  smooth MV acceleration profile while real reconstructions inject
+  per-episode acceleration noise (jitter, residual yaw winding per
+  §7c). Reconstruction quality and acc score moved in *opposite*
+  directions on this roster — the same degenerate-metric family as
+  the stub "statue" floor in §7c — but the scores alone do not
+  isolate this mechanism.
   V-SO-T's −34% acc_o was a *denoising* win (object-translation
   smoothing), the only measured physics-metric improvement — smoothing
   a noisy real trajectory, not better reconstruction.
@@ -57,20 +62,33 @@ best-**scoring** artifact on those boards, not merely best-eligible.
 ## 3. Per-episode composition of selected artifacts
 
 **Scan method (2026-11-04, observed):** submitted parquet bytes
-(`~/v2d_stubv2/`, `~/track1_submit/`) and pack staging npz files were
-classified by per-vertex coordinate variance across real frames
-(sentinel frame 999999 excluded; row_id `t1_{ep}_{frame}_{mesh}_{vtx}`).
-mean std < 0.001 ⇒ frozen/placeholder; > 0.001 ⇒ motion-carrying.
-Motion observed ⇒ slot carries reconstructed content, but does **not**
-by itself establish which lane produced it or its quality.
+(`~/v2d_stubv2/`, `~/track1_submit/`) and pack staging npz classified
+by per-vertex coordinate variance across real frames (sentinel
+999999 excluded; row_id `t1_{ep}_{frame}_{mesh}_{vtx}`). mean std
+< 0.001 ⇒ frozen; > 0.001 ⇒ motion-carrying. Frozen episodes were
+then compared coordinate-for-coordinate against `track1_stubv4.parquet`
+(the known all-stub baseline) for **exact placeholder match**.
 
-| Artifact | Board | Motion-carrying | Frozen/placeholder | Status |
+**Three-tier classification:**
+- **exact-placeholder-match**: 100% of common row_ids coordinate-
+  identical to stubv4 — byte-level evidence of the stub generator output
+- **frozen, different generator**: frozen signature but not
+  stubv4-identical — a distinct frozen-pose family
+- **motion-carrying**: reconstructed content present; does *not*
+  establish which lane produced it or its quality
+- **unknown**: insufficient evidence (none remaining in this roster)
+
+No known-real episode met the frozen signature (lowest real motion
+0.057 vs frozen 0.000 — the threshold cleanly separates, and the
+falsifier class is empty in this corpus).
+
+| Artifact | Board | Motion-carrying | Frozen | Tier |
 |---|---|---|---|---|
-| `staged_submission.parquet` (Oct-16) | acc_h, acc_o, pen | ep00 (0.175) | ep01–29 (29 frozen) | **observed** — matches "ep0 real + staged floor" claim |
-| `track1_ext_v1.parquet` (Oct-22) | **cd_h** (selected) | 13: {00,01,03,05,06,11,12,16,17,24,26,27,29} | 17 frozen: {02,04,07,08,09,10,13,14,15,18,19,20,21,22,23,25,28} | **observed** — exact match to vast.ai-11 + ep03 + ep24 claim; vast.ai-11 still carry unresolved-*source* status |
-| `v6_probe3.parquet` (Nov-4, probe) | probe fallback | 29 | ep04 only | **observed** — "29/30 artifact-valid (ep04 stub)" confirmed |
-| `episodes_real30_v5/` staging (pack_v5 base) | — | 29 npz | ep04 only | **observed** at source level |
-| `episodes_vSO_T/` staging (pack_vSO_T) | **cd_o** (selected) | 29 npz | ep04 only | **observed** roster; ep10 smoothing is a within-real-episode modification — receipt-level, not detectable by this scan |
+| `staged_submission.parquet` (Oct-16) | acc_h, acc_o, pen | ep00 (0.175) | ep01–29 | **frozen, different generator** — 0–48% coord-match vs stubv4 (staged-floor family, distinct from stub rows; matches "ep0 real + staged floor" claim) |
+| `track1_ext_v1.parquet` (Oct-22) | **cd_h** (selected) | 13: {00,01,03,05,06,11,12,16,17,24,26,27,29} | 17: {02,04,07,08,09,10,13,14,15,18,19,20,21,22,23,25,28} | **exact-placeholder-match** — 100.0% identical to stubv4 on every frozen episode; moving set = vast.ai-11 + ep03 + ep24 exactly; vast.ai-11 still carry unresolved-*source* provenance |
+| `v6_probe3.parquet` (Nov-4, probe) | probe fallback | 29 | ep04 | **exact-placeholder-match** — ep04 100% identical to stubv4; "29/30 artifact-valid" confirmed |
+| `episodes_real30_v5/` staging (pack_v5 base) | — | 29 npz | ep04 npz | frozen-observed at npz level; exact-match confirmed on submitted sibling v6_probe3 |
+| `episodes_vSO_T/` staging (pack_vSO_T) | **cd_o** (selected) | 29 npz | ep04 npz | roster observed; ep10 smoothing is a within-real-episode modification — receipt-level, not detectable by this scan |
 | `track2_blitz30_official.csv` | T2 t1/t2 (selected) | n/a — rollouts, not reconstructions | n/a | uniform 30-episode fleet on released Tier-2 conditioning; own audit clean |
 | `track2_tier3_learned30_v3.csv` | T2 t3 (selected) | 29/30 reconstructed conditioning (ep21 only `t3_canary` form) | ep21 non-recon | eligibility unresolved on human-input lineage |
 
@@ -79,8 +97,12 @@ with it not being among the 13 real slots) but motion-carrying in
 real30_v5/vSO_T. Motion is observed; which recon lane produced the
 ep22 slot remains unresolved per the ledger.
 
-Stub-v4 = frozen static placeholder rows (human stream
-`root_span=(0,0,0)`, poseAcc ~0.0002 vs real ~0.046 per §7c).
+**Provenance bound:** exact-match establishes *what* the frozen slots
+contain (stubv4 generator output); the moving slots' *which-lane*
+bindings stay at receipt level (vast.ai-11 unresolved-source; ep22
+lane unresolved). Motion thresholds alone cannot distinguish a still
+real subject from a placeholder — the exact-match tier is what
+carries the placeholder claim here.
 
 ## 4. Claims now corrected in-repo
 
