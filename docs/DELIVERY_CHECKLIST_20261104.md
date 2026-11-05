@@ -80,15 +80,18 @@ the frozen evaluator package, not the whole campaign:
 **Pinned review revisions (owner-approved pin strategy 2026-11-04 —
 no merge, default branch unchanged):**
 
-- **Submission repository**: branch `v2d-challenge`, pinned at
-  `2469316accd29bcfafccb4497c24ee02e37f2c7e` (the state this checklist
-  was written against). At actual share time, re-pin to the then-head:
-  `git rev-parse v2d-challenge` — record that SHA in the invitation.
+- **Submission repository**: branch `v2d-challenge`, **fixed pin** at
+  `2469316accd29bcfafccb4497c24ee02e37f2c7e` — the externally-reviewed
+  revision. Chosen once; does not follow the branch head. Later
+  commits (e.g. checklist updates) land above the pin and are
+  identified separately at share time.
 - **Evaluator package** (a *separate artifact*, not part of the repo):
-  `stella_eval_repo/` — package content hash
+  `stella_eval_repo/` — stable-content identity
   `ec3322b9f63cfedf574cec2b43f5c9d333ef134a26f456b2082e2d4e4013d00e`
-  (sha256 of `SNAPSHOT_SHA256SUMS.txt`, covering all 20 stable files;
-  `results.json` excluded as regenerated output).
+  = SHA-256 of `SNAPSHOT_SHA256SUMS.txt`, covering the 20 listed
+  stable files. Verify the manifest hash, then verify all listed file
+  hashes. Generated outputs are checked separately by the semantic
+  comparator; unlisted files and archive bytes are not covered.
 - The two are **distinct deliverables**: the repo pin covers the
   campaign record/docs; the package hash covers the standalone
   evaluator. Do not describe one as containing the other.
