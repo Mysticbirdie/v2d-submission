@@ -19,11 +19,11 @@ standalone evaluator — `./reproduce.sh`, NumPy-only, no credentials or
 network — to see artifact-suitability checking in action: given a
 produced artifact and a consumer contract, declared-relationship
 retrieval surfaces the linked evidence (source metadata, applicable
-rulings, supersession records) that embedding similarity alone misses;
-a separate deterministic checker then emits accept / reject /
-**unknown** verdicts — never a confident verdict on missing evidence.
-The pattern is adoptable directly: records + declared edges + a
-checker, runnable and inspectable end to end.
+rulings, supersession records) that the evaluator's similarity-only
+control misses. A separate deterministic checker emits accept /
+reject / **unknown** verdicts; the two predeclared missing-evidence
+checks return unknown. The pattern is adoptable directly: records +
+declared edges + a checker, runnable and inspectable end to end.
 
 **What demonstrates it.** The evaluator package itself — the vendored
 `StellaOctangulaTopology` slice at pinned commit `6f127a64`, a

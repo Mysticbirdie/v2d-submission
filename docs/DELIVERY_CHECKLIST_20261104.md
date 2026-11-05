@@ -102,6 +102,18 @@ novelty, or production readiness).
 
 ## 5. Prepared actions awaiting owner approval
 
+**⚠ Reviewer-revision gap (found 2026-11-04, external review):**
+the reviewer-facing material is on branch `v2d-challenge`
+(head `930de9e+`), while `main` sits at `b379fd4` — the repo's
+default landing page shows the **older** state. Before sharing:
+either (a) merge approved changes into `main`, or (b) hand the
+reviewer the pinned revision `v2d-challenge@<current head>`.
+**Decision required — no merge executed** (standing rule: v2d files
+commit on `v2d-challenge`; main-branch policy for this repo is an
+owner call).
+
+- [ ] **Choose review-revision strategy**: merge to `main` OR pin
+  `v2d-challenge` head for the reviewer (both valid per reviewer)
 - [ ] Repository invitation to `Nvidia-V2D-Challenge` (target
   identified — **not sent**)
 - [ ] Evaluator package handoff (validated, ready — **not sent**)
