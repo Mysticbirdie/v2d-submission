@@ -235,8 +235,10 @@ capability.
 The falsifier of these resilience claims is the dated run receipts
 contradicting the stated recovery behavior — so counts above carry
 their observed dates and are not converted into final totals. The
-repack audit in flight is the last check of this section's status
-line.
+composition audit is closed (`ARTIFACT_COMPOSITION_AUDIT_20261104.md`)
+— inspected-artifact contents established; the selected cd_o upload's
+staging-to-upload binding remains unestablished after documented
+reconstruction attempts.
 
 ## 3. Architecture and the release boundary
 

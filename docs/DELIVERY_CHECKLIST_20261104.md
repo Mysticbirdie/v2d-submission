@@ -72,6 +72,34 @@ clarified terms require more.
 | Provenance lock | receipts/manifests preserved; audit docs current |
 | License decision | blocked on §3 clarification |
 
+## 4b. Independent-verifier protocol (bounded external review)
+
+Scope offered to a non-contributing reviewer once the §4 gates pass —
+the frozen evaluator package, not the whole campaign:
+
+- [ ] Hand over the exact frozen package + its hash + written
+  instructions (README `./reproduce.sh`).
+- [ ] Reviewer runs it in **their own** clean environment — no
+  coaching through undocumented steps.
+- [ ] Reviewer preserves: terminal log, output files, environment
+  details, elapsed setup time, every question/intervention.
+- [ ] Reviewer inspects at least one evidence→verdict example, not
+  just the PASS line.
+- [ ] If they get stuck: record the failure *before* helping; any
+  corrected rerun identifies the changed version.
+- [ ] Disclosure: relationship to author, contribution status, any
+  financial interest — reported as "external reproduction by a
+  non-contributing reviewer," not independent certification.
+
+**Strongest falsifier of the usability claim:** they cannot reproduce
+the advertised behavior without undocumented assistance.
+
+Suggested short-report shape: package/version tested; contribution
+disclosure; what was obtained vs. stated; assistance/modifications
+required; what was inspected and confirmed; scope disclaimer (covers
+evaluator execution + stated demo outputs — not robotics performance,
+novelty, or production readiness).
+
 ## 5. Prepared actions awaiting owner approval
 
 - [ ] Repository invitation to `Nvidia-V2D-Challenge` (target

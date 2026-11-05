@@ -123,8 +123,8 @@ post-cutoff. The enabling provisional was filed today (USPTO
 
 | Dimension | State (2026-11-04) |
 |---|---|
-| Artifact generation | Freeze selections recorded (`docs/FINAL_SELECTIONS_20261104.md`); real30 repack continues post-cutoff; ep04 lane-graft reconciliation queued for the pack audit |
-| Local format validation | Selected artifacts packer-accepted and scored on boards; final real30 pack audit pending |
+| Artifact generation | Freeze selections recorded (`docs/FINAL_SELECTIONS_20261104.md`); per-episode composition audited on submitted bytes (`docs/ARTIFACT_COMPOSITION_AUDIT_20261104.md`); ep04 lane-graft reconciliation remains queued as engineering work |
+| Local format validation | Selected artifacts packer-accepted and scored on boards; composition audit **closed** — inspected-artifact contents established; selected cd_o upload's staging-to-upload binding **unestablished** despite documented reconstruction attempts (audit §5a) |
 | Platform submission | **Final per-board selections confirmed Nov-4 ~3PM MST** — Track-2 `blitz30_official` (AUC 0.20048) on tier-1+tier-2, `learned30_v3` on tier-3; Track-1 five-board table in the selections doc. Aggregate display lags ≤24h |
 | Input-lineage verification | Qualified — documented finding on six Tier-2 episodes |
 | Category eligibility | Awaiting organizer clarification on the exact configuration |
@@ -195,9 +195,13 @@ documented dependencies and access (challenge kit, released datasets,
 gated weights, configured environment). **Final clean-checkout
 reproduction has not yet been demonstrated** — the tests above are
 regression checks, not an end-to-end reconstruction result.
-Byte-identical reproduction covers rebuilding the submission artifact
-from frozen per-episode outputs; regenerating episodes from video is
-the separate chain documented in `docs/REPRODUCTION.md`.
+Byte-identical reproduction is demonstrated for `v6_probe3.parquet`
+— rebuilt from its frozen per-episode staging with matching sha256
+(`6e5b35dc…12b`). The selected cd_o `pack_vSO_T.parquet` is the
+exception: reconstruction attempts did not reproduce its recorded
+hash (`ARTIFACT_COMPOSITION_AUDIT_20261104.md` §5a). Regenerating
+episodes from video is the separate chain documented in
+`docs/REPRODUCTION.md`.
 
 ## License
 
