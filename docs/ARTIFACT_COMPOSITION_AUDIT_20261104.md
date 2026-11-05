@@ -139,8 +139,9 @@ baseline (identical row-ID sets, no duplicate keys, all coordinates).
 **Retained distinction:** the cd_o staging-to-upload check was closed
 by *documenting an unavailable binding, not recovering it* — the
 submitted `pack_vSO_T.parquet` composition remains unverified;
-the uploaded bytes exist on the submission platform only —
-platform-side retrieval is unverified.
+the selected uploaded binary has not been recovered from the
+local and bucket locations checked. Platform-side retention
+and retrieval remain unverified.
 Reopen only if new evidence (the uploaded bytes, or a verified
 staging-to-upload hash chain) materializes.
 
