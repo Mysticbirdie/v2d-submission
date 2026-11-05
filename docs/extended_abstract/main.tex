@@ -1,0 +1,143 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Ajoru — V2D Challenge extended abstract (Tracks 1 and 2)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\pdfoutput=1
+\documentclass[10pt]{nvidiaextabstract}
+
+\usepackage{microtype}
+\usepackage{multirow}
+\usepackage{subcaption}
+\usepackage{xspace}
+
+\venue{From Human Videos to Dexterous Robot Capability (CoRL 2026)}
+\submissionID{Ajoru}
+
+\title{Hash-Bound Provenance for a Video-to-Robot Pipeline}
+\subtitle{Extended Abstract}
+
+\author[1]{Kelly Hohman}
+\affil[1]{Ajoru}
+\affil[ ]{\texttt{kelly@airtrek.ai}}
+
+\begin{abstract}
+\textbf{Abstract:}
+We describe the pipelines behind our Track-1 and Track-2 submissions to the
+V2D Challenge and the audit layer that binds every counted artifact to its
+producing code, checkpoints, and scripts. Reconstructions and policy
+rollouts were packed only through the kit's own tools, and the shipped
+container re-derives each counted file from stored outputs, checkpoints, and
+a clean code checkout. Provenance defects that survive are disclosed rather
+than silently repaired.
+\end{abstract}
+
+\begin{document}
+\maketitle
+
+\section{Introduction}
+\label{sec:intro}
+
+The V2D Challenge asks two distinct things of a system: recover faithful
+scene and actor geometry from video (Track 1), and drive a robot policy
+whose object trajectories stand up to replay under the kit evaluator
+(Tracks 2--3). Our engineering thesis was that competition artifacts are
+only as trustworthy as their provenance: a submission file that cannot be
+re-derived is a claim, not a result. We therefore treated the audit trail
+--- recorded commits, per-episode checkpoint hashes, packer/evaluator/uploader
+script hashes, and stored intermediate outputs --- as a first-class
+deliverable alongside the scores themselves.
+
+Our contributions:
+\begin{itemize}
+  \item a Track-1 reconstruction pipeline (SAM-3D-Body / MHR fitting +
+        corrected-episode repair under hash receipts) and a Track-2
+        per-episode fine-tuning fleet rolled with the kit evaluator;
+  \item a containerized verification package in which every counted
+        artifact re-packs or hash-checks against recorded values;
+  \item an honest defect ledger: mismatches and unrecovered inputs are
+        disclosed to the organizers rather than masked.
+\end{itemize}
+
+\section{Approach}
+\label{sec:approach}
+
+\textbf{Track 1.} Each episode was reconstructed by fitting MHR body
+parameters per frame and a static object mesh; the episode NPZ plus mesh
+GLB were then packed to the vertex-row Parquet contract by the kit packer.
+Repaired episodes were rebuilt by swapping validated replacement NPZ sets
+--- verified by hash before selection --- never by editing a submitted file.
+
+\textbf{Track 2.} Thirty per-episode checkpoints were fine-tuned from a
+shared rebased initialization and rolled with the kit's
+\texttt{evaluate\_policy.py}; trajectories were packed by
+\texttt{pack\_submission.py}. Every submitted row records
+\texttt{eval\_script\_sha256}, \texttt{eval\_code\_sha256},
+\texttt{checkpoint\_sha256}, \texttt{packer\_script\_sha256},
+\texttt{uploader\_script\_sha256}, and \texttt{code\_commit\_url}, so the
+verifier can bind the file to this exact repository state.
+
+\textbf{Container.} The image ships the submitted files, the producing
+reconstructions and checkpoints, both kits, model weights, and a clean
+checkout of the producing commit. \texttt{run.sh verify} runs
+\texttt{verify\_container.py}; \texttt{run.sh pack} regenerates each
+Track-1 Parquet from stored outputs.
+
+\section{Experiments and Results}
+\label{sec:experiments}
+
+Counted public-leaderboard results:
+
+\begin{table}[h]
+  \centering
+  \small
+  \begin{tabular}{lll}
+    \toprule
+    \textit{Board} & \textit{File} & \textit{Score} \\
+    \midrule
+    T1 cd\_h & \texttt{track1\_ext\_v1} & \textbf{40.598} \\
+    T1 cd\_o & \texttt{pack\_vSO\_T} & \textbf{88.618} \\
+    T1 acc\_h / acc\_o / pen & \texttt{staged} & 0.180 / 0.084 / \textbf{0.000} \\
+    T2 tier-1 & \texttt{blitz30} & AUC 0.20048 \\
+    T2 tier-2 & \texttt{blitz30} & AUC 0.20048 \\
+    T2 tier-3 & \texttt{learned30\_v3} & 0.00000 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Counted submissions (public scores).}
+  \label{tab:results}
+\end{table}
+
+Container verification: \textbf{26 checks pass, 4 disclosed fails,
+2 dataset-dependent skips}. \texttt{ext\_v1} and both Track-2 files re-pack
+bitwise-identical from stored outputs; all 60 shipped checkpoint hashes
+match their recorded values.
+
+\textbf{Disclosures.} (a) Three different Track-1 files were selected
+across the five boards (the best-scoring file per board); the container
+covers all three, whose recorded commit stamps differ across the campaign
+--- the verifier flags the two non-HEAD stamps. (b) The October-16 file's
+producing NPZ set is unrecovered; the file and its scoring receipts are
+retained but its re-pack check cannot run. (c) Tier-1 rollouts were
+evaluated against the tier-2 synthetic-noise input; scores are real on the
+shared ground truth and tier suitability is deferred to the organizers.
+(d) The tier-3 entry is the only own-reconstruction attempt; its recipe
+injects our poses over the released human-motion scaffold and is flagged
+for organizer ruling.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+A competition pipeline can emit artifacts that re-derive under independent
+verification, and it can say so honestly when it cannot. The audit layer
+--- not any single score --- is the contribution we most expect to
+generalize to production video-to-robot work.
+
+\textbf{Innovation (award areas).} Economic viability: the audit layer is
+file- and hash-based, no service infrastructure. Data flywheel:
+supersession and repair records become reusable provenance. Complexity
+reduction: one manifest plus one \texttt{verify} command replaces manual
+artifact archaeology. Innovation: declared-relationship evidence edges over
+the artifact corpus with an accept/reject/unknown checker runnable offline.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}
