@@ -77,6 +77,22 @@ clarified terms require more.
 Scope offered to a non-contributing reviewer once the §4 gates pass —
 the frozen evaluator package, not the whole campaign:
 
+**Pinned review revisions (owner-approved pin strategy 2026-11-04 —
+no merge, default branch unchanged):**
+
+- **Submission repository**: branch `v2d-challenge`, pinned at
+  `2469316accd29bcfafccb4497c24ee02e37f2c7e` (the state this checklist
+  was written against). At actual share time, re-pin to the then-head:
+  `git rev-parse v2d-challenge` — record that SHA in the invitation.
+- **Evaluator package** (a *separate artifact*, not part of the repo):
+  `stella_eval_repo/` — package content hash
+  `ec3322b9f63cfedf574cec2b43f5c9d333ef134a26f456b2082e2d4e4013d00e`
+  (sha256 of `SNAPSHOT_SHA256SUMS.txt`, covering all 20 stable files;
+  `results.json` excluded as regenerated output).
+- The two are **distinct deliverables**: the repo pin covers the
+  campaign record/docs; the package hash covers the standalone
+  evaluator. Do not describe one as containing the other.
+
 - [ ] Hand over the exact frozen package + its hash + written
   instructions (README `./reproduce.sh`).
 - [ ] Reviewer runs it in **their own** clean environment — no
