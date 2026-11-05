@@ -14,6 +14,40 @@ section so an adversarial reviewer can re-derive it.
 
 ## 1. Executive summary
 
+**What a robotics team can do with this today.** Run the shipped
+standalone evaluator — `./reproduce.sh`, NumPy-only, no credentials or
+network — to see artifact-suitability checking in action: given a
+produced artifact and a consumer contract, declared-relationship
+retrieval surfaces the linked evidence (source metadata, applicable
+rulings, supersession records) that embedding similarity alone misses;
+a separate deterministic checker then emits accept / reject /
+**unknown** verdicts — never a confident verdict on missing evidence.
+The pattern is adoptable directly: records + declared edges + a
+checker, runnable and inspectable end to end.
+
+**What demonstrates it.** The evaluator package itself — the vendored
+`StellaOctangulaTopology` slice at pinned commit `6f127a64`, a
+20-record fixture, four reuse questions × bindings-on/off arms, two
+predeclared missing-evidence checks, frozen reference output with a
+semantic comparator, an acceptance test, and a per-file sha256
+inventory — verified runnable in a clean environment (2026-11-04).
+Behind it: frozen-corpus comparisons (R1), a constructed
+suitability-mismatch corpus (Experiment C), and the audited
+production record in `TECH_REPORT_DRAFT.md`.
+
+**What remains unproven.** A post-closeout retrospective ablation
+tied relationship-expanded retrieval against flat retrieval on
+decision accuracy (12/12 vs 12/12; no-retrieval 8/12) — retrieval
+mattered on fact-dependent tasks, but no incremental accuracy benefit
+is claimed. No historical-prevention claim: the campaign's failures
+were caught by manual audit, not by memory. Production effort/cost
+benefit is unmeasured. The selected cd_o artifact's staging-to-upload
+binding is unestablished (`ARTIFACT_COMPOSITION_AUDIT_20261104.md`
+§5a). §8 lists the falsifiers.
+
+The campaign context — and why it matters for constrained-resource
+teams — follows.
+
 This campaign asks what one developer can accomplish in
 video-to-robotics development with reusable agentic infrastructure and
 a tightly constrained resource budget.
@@ -546,8 +580,12 @@ effort savings is the named open experiment, not an assumed one.
   under `engine/` at pinned commit `6f127a64` (owner-approved
   evaluator-access scope; `CODE_PROVENANCE.md`), with a 20-record
   fixture, four questions × two arms, two predeclared
-  missing-evidence checks, a frozen reference output, an acceptance
-  test, and a per-file sha256 inventory (`SNAPSHOT_SHA256SUMS.txt`).
+  missing-evidence checks, a frozen reference output checked by a
+  semantic comparator (`compare_frozen.py` — wall-clock `ms` fields
+  excluded), an acceptance test, and a per-file sha256 inventory
+  (`SNAPSHOT_SHA256SUMS.txt`). Validated in a clean environment
+  2026-11-04: one command, frozen-compare + acceptance + manifest all
+  pass.
   Requires NumPy only — no external repository, credentials, or
   network access. The vendored slice is the deliberate
   evaluator-access artifact; any broader implementation access or
