@@ -69,26 +69,34 @@ by per-vertex coordinate variance across real frames (sentinel
 then compared coordinate-for-coordinate against `track1_stubv4.parquet`
 (the known all-stub baseline) for **exact placeholder match**.
 
-**Three-tier classification:**
-- **exact-placeholder-match**: 100% of common row_ids coordinate-
-  identical to stubv4 — byte-level evidence of the stub generator output
-- **frozen, different generator**: frozen signature but not
-  stubv4-identical — a distinct frozen-pose family
+**Three-tier classification** (comparison script preserved at
+`artifact_scan_20261104.py` alongside this doc):
+- **exact-placeholder-match**: frozen AND identical row-ID set AND
+  all x/y/z coordinate values equal to stubv4 (verified: zero
+  duplicate keys, empty symmetric difference on all 17 ext_v1
+  episodes — coordinate-identical on complete episodes, not merely
+  the common-row intersection)
+- **frozen-nonmatching**: frozen signature, not stubv4-identical —
+  establishes frozen content differing from the stub baseline;
+  generator origin must come from receipts, not the comparison
 - **motion-carrying**: reconstructed content present; does *not*
   establish which lane produced it or its quality
 - **unknown**: insufficient evidence (none remaining in this roster)
 
-No known-real episode met the frozen signature (lowest real motion
-0.057 vs frozen 0.000 — the threshold cleanly separates, and the
-falsifier class is empty in this corpus).
+**Classifier bound:** no episode among those inspected was real yet
+frozen — minimum observed motion on known-real episodes was 0.057
+(mean per-vertex std across frames, submission coordinate units)
+against the 0.001 threshold. That bounds the falsifier class to the
+inspected corpus only; it does not prove a stationary real
+reconstruction could never occur elsewhere.
 
 | Artifact | Board | Motion-carrying | Frozen | Tier |
 |---|---|---|---|---|
-| `staged_submission.parquet` (Oct-16) | acc_h, acc_o, pen | ep00 (0.175) | ep01–29 | **frozen, different generator** — 0–48% coord-match vs stubv4 (staged-floor family, distinct from stub rows; matches "ep0 real + staged floor" claim) |
-| `track1_ext_v1.parquet` (Oct-22) | **cd_h** (selected) | 13: {00,01,03,05,06,11,12,16,17,24,26,27,29} | 17: {02,04,07,08,09,10,13,14,15,18,19,20,21,22,23,25,28} | **exact-placeholder-match** — 100.0% identical to stubv4 on every frozen episode; moving set = vast.ai-11 + ep03 + ep24 exactly; vast.ai-11 still carry unresolved-*source* provenance |
-| `v6_probe3.parquet` (Nov-4, probe) | probe fallback | 29 | ep04 | **exact-placeholder-match** — ep04 100% identical to stubv4; "29/30 artifact-valid" confirmed |
-| `episodes_real30_v5/` staging (pack_v5 base) | — | 29 npz | ep04 npz | frozen-observed at npz level; exact-match confirmed on submitted sibling v6_probe3 |
-| `episodes_vSO_T/` staging (pack_vSO_T) | **cd_o** (selected) | 29 npz | ep04 npz | roster observed; ep10 smoothing is a within-real-episode modification — receipt-level, not detectable by this scan |
+| `staged_submission.parquet` (Oct-16) | acc_h, acc_o, pen | ep00 (0.175) | ep01–29 | **frozen, nonmatching to stubv4** (0–48% coord-match) — staged-floor origin documented by the historical receipt, not by this comparison |
+| `track1_ext_v1.parquet` (Oct-22) | **cd_h** (selected) | 13: {00,01,03,05,06,11,12,16,17,24,26,27,29} | 17: {02,04,07,08,09,10,13,14,15,18,19,20,21,22,23,25,28} | **exact-placeholder-match** — all 17 coordinate-identical to stubv4 over identical row-ID sets; moving set = vast.ai-11 + ep03 + ep24 exactly; vast.ai-11 still carry unresolved-*source* provenance |
+| `v6_probe3.parquet` (Nov-4, probe) | probe fallback | 29 | ep04 | **exact-placeholder-match** — ep04 coordinate-identical to stubv4; "29/30 artifact-valid" confirmed on submitted bytes |
+| `episodes_real30_v5/` staging (pack_v5 base) | — | 29 npz | ep04 npz | **staging roster observed** — npz-level frozen/motion scan only; v6_probe3 (submitted sibling on same base) corroborates but does not bind |
+| `episodes_vSO_T/` staging (pack_vSO_T) | **cd_o** (selected) | 29 npz | ep04 npz | **staging roster observed** — the submitted `pack_vSO_T.parquet` is not present locally and no upload-receipt hash binding was found; cannot claim "selected-parquet roster observed." ep10 smoothing is receipt-level, not scan-detectable |
 | `track2_blitz30_official.csv` | T2 t1/t2 (selected) | n/a — rollouts, not reconstructions | n/a | uniform 30-episode fleet on released Tier-2 conditioning; own audit clean |
 | `track2_tier3_learned30_v3.csv` | T2 t3 (selected) | 29/30 reconstructed conditioning (ep21 only `t3_canary` form) | ep21 non-recon | eligibility unresolved on human-input lineage |
 
