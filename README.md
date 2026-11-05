@@ -90,8 +90,12 @@ receipts are under `receipts/20261028/`.
   remains unsettled.
 - **`docs/INNOVATION_AWARD_REPORT.md`** — the short award-facing
   argument: contributions, measured boundaries, evaluator context.
-- **`docs/TECHNICAL_REPORT.md`** — the chronological evidence archive
-  (~312 KB) every claim in this repository resolves back to.
+- **`docs/TECHNICAL_REPORT.pdf`** — the two-page extended abstract
+  submitted via the organizer form (built from
+  `docs/extended_abstract/main.tex` in the official template).
+- **`docs/EXTENDED_TECH_REPORT.md`** — the chronological evidence archive
+  (~312 KB) every claim in this repository resolves back to
+  (companion PDF: `docs/EXTENDED_TECH_REPORT.pdf`).
 - **`docs/STATUS_20261104.md`** — current audit state (supersedes the
   Oct-31 status where they conflict).
 
@@ -163,7 +167,8 @@ not a valid Tier-3 entry or a clean test of that recipe. See
   for the preserved Track-1 run.
 - `docs/INNOVATION_AWARD_REPORT.md` — award-facing report (evaluator
   context, measured contributions, boundaries).
-- `docs/TECHNICAL_REPORT.md` — full chronological evidence archive.
+- `docs/EXTENDED_TECH_REPORT.md` — full chronological evidence archive
+  (`docs/TECHNICAL_REPORT.pdf` is the separate two-page form abstract).
 - `docs/REPRODUCTION.md` — reproduction notes for each lane, with current
   Track-2 provenance corrected against evidence.
 - `docs/METHODOLOGY.md` — the audit method and its limits.
