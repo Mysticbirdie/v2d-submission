@@ -28,7 +28,7 @@ files:
     sha256: dd543043ab5be93c6644d8856bd4f700d81f1642737b8734b096ce98cff81b93
   - path: README.md
     license: proprietary — private evaluation
-    sha256: 8afe7fad36197ece3cf5cf3464c99130fd3d22955597237d46ad308ac788e49b
+    sha256: 81416b5aa17beee559dd1b54e48caaab9667839c597f2d9f04dca5a962453860
   - path: THIRD_PARTY_NOTICES.md
     license: proprietary — private evaluation
     sha256: 2d01841fe0bfa8842b0ebf9ea08e838eb8d774a23596600a2eced7acc761eabb
@@ -41,9 +41,12 @@ files:
   - path: benchmarks/v2d_repair/v2d/pack_t2_srwin.py
     license: proprietary — private evaluation
     sha256: bf24b7b459ada4568e8541547bba5fd9a27e1e104ffbf06cd34b6147fcdb82de
+  - path: docs/ARTIFACT_COMPOSITION_AUDIT_20261104.md
+    license: proprietary — private evaluation
+    sha256: 84f1af54ad0d21e87988032620d1a5160b937b4f1256e0e78ba50c0df2875a01
   - path: docs/FINAL_SELECTIONS_20261104.md
     license: proprietary — private evaluation
-    sha256: 4105d24a6b72ebb6b30591905edaf5f66ec0b94fefed23fda592374b114f488d
+    sha256: a00974c742b0b019b821822ae6925b5606cef17a368f8d6a94684fafd8233587
   - path: docs/INNOVATION_AWARD_REPORT.md
     license: proprietary — private evaluation
     sha256: 7287b7e5f50776d9d986b530448e9936cf2078c87876c75cccacce5f3bbfa908
