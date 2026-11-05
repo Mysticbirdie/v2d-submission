@@ -55,6 +55,11 @@ all V2D buckets and their objects remain untouched.
   live deliverable + complete deterministic rebuild chain.
 - Non-V2D production resources (Airtrek app): untouched, out of scope.
 
-## Post-teardown verification
+## Execution status
 
-Filled after execution — see final section appended post-delete.
+**Pending owner confirmation (2026-11-05 ~21:45 UTC).** Argon Gates 1–2 satisfied (receipt committed
+`f4edbc8`, tombstone inventory + object metadata committed beside this file and uploaded to
+`gs://airtrek-ai-de887-v2d-receipts/teardown/`). Deletions listed above are staged but **not yet
+executed** — the project cleanup guard requires explicit human confirmation of the exact resource IDs.
+Post-teardown URL verification (Gate 4: HTTP 200 + `content-length: 15086903352`) will be appended
+here after execution.
