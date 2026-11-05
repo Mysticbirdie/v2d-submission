@@ -96,7 +96,7 @@ reconstruction could never occur elsewhere.
 | `track1_ext_v1.parquet` (Oct-22) | **cd_h** (selected) | 13: {00,01,03,05,06,11,12,16,17,24,26,27,29} | 17: {02,04,07,08,09,10,13,14,15,18,19,20,21,22,23,25,28} | **exact-placeholder-match** — all 17 coordinate-identical to stubv4 over identical row-ID sets; moving set = vast.ai-11 + ep03 + ep24 exactly; vast.ai-11 still carry unresolved-*source* provenance |
 | `v6_probe3.parquet` (Nov-4, probe) | probe fallback | 29 | ep04 | **exact-placeholder-match** — ep04 coordinate-identical to stubv4; "29/30 artifact-valid" confirmed on submitted bytes |
 | `episodes_real30_v5/` staging (pack_v5 base) | — | 29 npz | ep04 npz | **staging roster observed** — npz-level frozen/motion scan only; v6_probe3 (submitted sibling on same base) corroborates but does not bind |
-| `episodes_vSO_T/` staging (pack_vSO_T) | **cd_o** (selected) | 29 npz | ep04 npz | **staging roster observed** — the submitted `pack_vSO_T.parquet` is not present locally and no upload-receipt hash binding was found; cannot claim "selected-parquet roster observed." ep10 smoothing is receipt-level, not scan-detectable |
+| `episodes_vSO_T/` staging (pack_vSO_T) | **cd_o** (selected) | 29 npz | ep04 npz | **staging roster observed — binding tested, not recovered** — see §5 rebuild record |
 | `track2_blitz30_official.csv` | T2 t1/t2 (selected) | n/a — rollouts, not reconstructions | n/a | uniform 30-episode fleet on released Tier-2 conditioning; own audit clean |
 | `track2_tier3_learned30_v3.csv` | T2 t3 (selected) | 29/30 reconstructed conditioning (ep21 only `t3_canary` form) | ep21 non-recon | eligibility unresolved on human-input lineage |
 
@@ -139,3 +139,27 @@ staging-to-upload hash chain) materializes.
 
 The comparison script `artifact_scan_20261104.py` is preserved
 alongside this doc for independent reruns against the same inputs.
+
+### 5a. Binding attempt record — 2026-11-04 (post-close addendum)
+
+A rebuild attempt was run against the recorded chain
+`episodes_vSO_T → episodes_vSO_T_srcidx → pack a0d97d0a8929f362`
+(SPRINT_BOARD:217/354) using the kit packer
+(`v2d_submission_kit/tools/pack_reconstruction.py`, pyarrow 26.0.1):
+
+- **Process validation:** rebuilding `episodes_real30_v6` reproduces
+  the submitted `v6_probe3.parquet` **byte-for-byte** —
+  sha256 `6e5b35dc…12b` (matches the recorded prefix). The pack
+  pipeline is byte-deterministic across this environment.
+- **Input necessity:** packing `episodes_vSO_T` directly fails
+  (ep13 arrays 344 < scored 370) — the srcidx remap step is
+  structurally required, consistent with the recorded chain.
+- **Result:** `episodes_vSO_T_srcidx` rebuild produces
+  `666745ad…`, and **no commit stamp among all 281 commits in either
+  repo (Oct-30→Nov-6)** yields the recorded `a0d97d0a8929f362`.
+- **Conclusion:** local vSO_T staging does not verifiably reproduce
+  the uploaded cd_o artifact. Residual possibilities: a commit stamp
+  outside the tested window (e.g. unpushed working-tree state) or
+  staging content changed after packing. The roster observations
+  above stand for the *staging* artifact only; the selected upload's
+  composition remains unverified — stronger now: tested, not assumed.
