@@ -151,15 +151,21 @@ A rebuild attempt was run against the recorded chain
   the submitted `v6_probe3.parquet` **byte-for-byte** —
   sha256 `6e5b35dc…12b` (matches the recorded prefix). The pack
   pipeline is byte-deterministic across this environment.
-- **Input necessity:** packing `episodes_vSO_T` directly fails
-  (ep13 arrays 344 < scored 370) — the srcidx remap step is
-  structurally required, consistent with the recorded chain.
+- **Direct-route check:** packing `episodes_vSO_T` directly fails
+  under the tested packer (ep13 arrays 344 < scored 370). The
+  remapped staging is a viable candidate input, but its identity
+  with the historical pack input is unverified.
 - **Result:** `episodes_vSO_T_srcidx` rebuild produces
   `666745ad…`, and **no commit stamp among all 281 commits in either
   repo (Oct-30→Nov-6)** yields the recorded `a0d97d0a8929f362`.
-- **Conclusion:** local vSO_T staging does not verifiably reproduce
-  the uploaded cd_o artifact. Residual possibilities: a commit stamp
-  outside the tested window (e.g. unpushed working-tree state) or
-  staging content changed after packing. The roster observations
-  above stand for the *staging* artifact only; the selected upload's
-  composition remains unverified — stronger now: tested, not assumed.
+- **Conclusion:** rebuilds from the available vSO_T remapped staging
+  did not match the recorded target hash under the attempted
+  configurations. Without the original selected file, the location
+  and cause of the mismatch — coordinates, row order, metadata,
+  other serialized fields, historical packing code/options/
+  dependencies, an uncommitted working-tree difference (not a
+  different commit stamp), or an incorrectly associated target-hash
+  record — cannot be determined. The staging-to-upload binding
+  remains unestablished, now with documented unsuccessful
+  reconstruction attempts. Roster observations stand for the
+  *staging* artifact only.
