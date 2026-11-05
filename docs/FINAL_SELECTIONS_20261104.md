@@ -123,6 +123,16 @@ superseded by these final UI selections. GT-argmin-derived variants
   hash to released Tier-1 inputs under Tier-2 manifests) stands as a
   documented finding on specific artifacts; acceptance for the
   intended tier or a disclosed hybrid category is not established.
+- **Reading the standings**: scored ≠ verified-eligible, and
+  ineligible ≠ disqualified — a packaging failure, an eligibility
+  failure, and a disqualification are three different outcomes, the
+  last being an organizer decision rather than an automatic
+  consequence of an invalid artifact. Our own audit showed how
+  difficult lineage is to establish even with full access to our
+  files and receipts; that supports caution about displayed
+  standings without establishing that other teams made similar
+  mistakes. Final position may change in either direction after
+  organizer review.
 - **ep22**: passed original kinematic checks; historical
   source-checkpoint binding unresolved (no NPZ→checkpoint hash-binding
   receipt located; explicit risk decision preserved).
