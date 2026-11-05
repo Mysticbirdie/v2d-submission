@@ -56,18 +56,31 @@ best-**scoring** artifact on those boards, not merely best-eligible.
 
 ## 3. Per-episode composition of selected artifacts
 
-| Artifact | Board | Real reconstructed | Stub/placeholder | Notes |
+**Scan method (2026-11-04, observed):** submitted parquet bytes
+(`~/v2d_stubv2/`, `~/track1_submit/`) and pack staging npz files were
+classified by per-vertex coordinate variance across real frames
+(sentinel frame 999999 excluded; row_id `t1_{ep}_{frame}_{mesh}_{vtx}`).
+mean std < 0.001 ⇒ frozen/placeholder; > 0.001 ⇒ motion-carrying.
+Motion observed ⇒ slot carries reconstructed content, but does **not**
+by itself establish which lane produced it or its quality.
+
+| Artifact | Board | Motion-carrying | Frozen/placeholder | Status |
 |---|---|---|---|---|
-| `staged_submission.parquet` (Oct-16) | acc_h, acc_o, pen | ep00 only | 29 staged-floor rows | composition predates manifest audit; ledger-level claim |
-| `track1_ext_v1.parquet` (Oct-22) | **cd_h** (selected) | 13: vast.ai-11 {00,01,05,06,11,12,16,17,26,27,29} + ep03 + ep24 | 17 stub-v4: derived complement {02,04,07,08,09,10,13,14,15,18,19,20,21,22,23,25,28} | only t1_000003_*/t1_000024_* rows differ from real11 — receipt-verified; vast.ai-11 carry unresolved-source status |
-| `pack_vSO_T.parquet` (Nov-4) | **cd_o** (selected) | 29 real (all except ep04) | ep04 placeholder (upstream-done, missed pack window) | real30_v5 base + ep10 objT smoothing; 9 episodes fresh-recon {07,08,13,14,19,20,23,25,28}; ep22 in-pack w/ unresolved provenance; roster inferred from shared real30_v5 base + v6 sibling's "29/30 artifact-valid" |
+| `staged_submission.parquet` (Oct-16) | acc_h, acc_o, pen | ep00 (0.175) | ep01–29 (29 frozen) | **observed** — matches "ep0 real + staged floor" claim |
+| `track1_ext_v1.parquet` (Oct-22) | **cd_h** (selected) | 13: {00,01,03,05,06,11,12,16,17,24,26,27,29} | 17 frozen: {02,04,07,08,09,10,13,14,15,18,19,20,21,22,23,25,28} | **observed** — exact match to vast.ai-11 + ep03 + ep24 claim; vast.ai-11 still carry unresolved-*source* status |
+| `v6_probe3.parquet` (Nov-4, probe) | probe fallback | 29 | ep04 only | **observed** — "29/30 artifact-valid (ep04 stub)" confirmed |
+| `episodes_real30_v5/` staging (pack_v5 base) | — | 29 npz | ep04 only | **observed** at source level |
+| `episodes_vSO_T/` staging (pack_vSO_T) | **cd_o** (selected) | 29 npz | ep04 only | **observed** roster; ep10 smoothing is a within-real-episode modification — receipt-level, not detectable by this scan |
 | `track2_blitz30_official.csv` | T2 t1/t2 (selected) | n/a — rollouts, not reconstructions | n/a | uniform 30-episode fleet on released Tier-2 conditioning; own audit clean |
 | `track2_tier3_learned30_v3.csv` | T2 t3 (selected) | 29/30 reconstructed conditioning (ep21 only `t3_canary` form) | ep21 non-recon | eligibility unresolved on human-input lineage |
 
+**ep22 note:** frozen in ext_v1 (stub placeholder slot — consistent
+with it not being among the 13 real slots) but motion-carrying in
+real30_v5/vSO_T. Motion is observed; which recon lane produced the
+ep22 slot remains unresolved per the ledger.
+
 Stub-v4 = frozen static placeholder rows (human stream
 `root_span=(0,0,0)`, poseAcc ~0.0002 vs real ~0.046 per §7c).
-Derived stub lists marked *derived*; receipt-verified facts marked
-*verified*; roster inferences marked *inferred*.
 
 ## 4. Claims now corrected in-repo
 
