@@ -16,9 +16,9 @@ outputs support its stated demonstration claims?**
   system — emits accept / reject / unknown verdicts.
 - Package stable-content identity: SHA-256 of
   `SNAPSHOT_SHA256SUMS.txt` =
-  `ec3322b9f63cfedf574cec2b43f5c9d333ef134a26f456b2082e2d4e4013d00e`
+  `1757fd7ed99a9263cc04a3127198ecb47ae500f5668e4933d6ff9c261a39f1d0`
   — verify that hash, then `shasum -a 256 -c SNAPSHOT_SHA256SUMS.txt`
-  to verify all 20 listed files.
+  to verify all 21 listed files.
 - (If I also send repo access for campaign context: repo
   `v2d-submission`, branch `v2d-challenge`, pinned commit
   `2469316accd29bcfafccb4497c24ee02e37f2c7e` — the selected review

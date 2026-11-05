@@ -86,12 +86,18 @@ no merge, default branch unchanged):**
   follow the branch head. Later commits (e.g. checklist updates) land
   above the pin and are identified separately at share time.
 - **Evaluator package** (a *separate artifact*, not part of the repo):
-  `stella_eval_repo/` — stable-content identity
-  `ec3322b9f63cfedf574cec2b43f5c9d333ef134a26f456b2082e2d4e4013d00e`
-  = SHA-256 of `SNAPSHOT_SHA256SUMS.txt`, covering the 20 listed
+  frozen archive `stella_eval_repo_20261104.tar.gz` —
+  **archive SHA-256**
+  `e639a97b19226f6a7473d0eaf48ac721e66e7ae7e3bb5c7491847e9275f31a27`
+  (identifies the exact file sent). Inside it, **stable-content
+  identity** `1757fd7ed99a9263cc04a3127198ecb47ae500f5668e4933d6ff9c261a39f1d0`
+  = SHA-256 of `SNAPSHOT_SHA256SUMS.txt`, covering the 21 listed
   stable files. Verify the manifest hash, then verify all listed file
   hashes. Generated outputs are checked separately by the semantic
   comparator; unlisted files and archive bytes are not covered.
+  Extraction-verified 2026-11-04 (fresh dir, clean venv: manifest
+  all-OK, FROZEN-COMPARE PASS, ACCEPTANCE PASS) — see
+  `~/Desktop/stella_eval_repo_ARCHIVE_VERIFICATION_20261104.txt`.
 - The two are **distinct deliverables**: the repo pin covers the
   campaign record/docs; the package hash covers the standalone
   evaluator. Do not describe one as containing the other.
