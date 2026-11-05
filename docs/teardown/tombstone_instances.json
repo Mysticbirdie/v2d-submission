@@ -1,0 +1,193 @@
+[
+  {
+    "canIpForward": false,
+    "cpuPlatform": "AMD Rome",
+    "creationTimestamp": "2026-11-05T11:41:47.841-08:00",
+    "deletionProtection": false,
+    "disks": [
+      {
+        "architecture": "X86_64",
+        "autoDelete": true,
+        "boot": true,
+        "deviceName": "persistent-disk-0",
+        "diskSizeGb": "100",
+        "guestOsFeatures": [
+          {
+            "type": "UEFI_COMPATIBLE"
+          },
+          {
+            "type": "VIRTIO_SCSI_MULTIQUEUE"
+          },
+          {
+            "type": "GVNIC"
+          },
+          {
+            "type": "SEV_CAPABLE"
+          },
+          {
+            "type": "SEV_LIVE_MIGRATABLE_V2"
+          },
+          {
+            "type": "SUSPEND_SAFE_FPR"
+          }
+        ],
+        "index": 0,
+        "interface": "SCSI",
+        "kind": "compute#attachedDisk",
+        "licenses": [
+          "https://www.googleapis.com/compute/v1/projects/debian-cloud/global/licenses/debian-12-bookworm"
+        ],
+        "mode": "READ_WRITE",
+        "source": "https://www.googleapis.com/compute/v1/projects/airtrek-ai-de887/zones/us-central1-a/disks/v2d-img-build",
+        "type": "PERSISTENT"
+      }
+    ],
+    "fingerprint": "FNb9Cd1xj4Q=",
+    "id": "1634884655775835412",
+    "kind": "compute#instance",
+    "labelFingerprint": "42WmSpB8rSM=",
+    "lastStartTimestamp": "2026-11-05T13:47:20.987-08:00",
+    "lastStopTimestamp": "2026-11-05T13:11:45.040-08:00",
+    "machineType": "https://www.googleapis.com/compute/v1/projects/airtrek-ai-de887/zones/us-central1-a/machineTypes/e2-standard-8",
+    "metadata": {
+      "fingerprint": "LzwkPpE9fH8=",
+      "kind": "compute#metadata"
+    },
+    "name": "v2d-img-build",
+    "networkInterfaces": [
+      {
+        "accessConfigs": [
+          {
+            "kind": "compute#accessConfig",
+            "name": "external-nat",
+            "natIP": "34.56.67.124",
+            "networkTier": "PREMIUM",
+            "type": "ONE_TO_ONE_NAT"
+          }
+        ],
+        "fingerprint": "e287n0w3lPE=",
+        "kind": "compute#networkInterface",
+        "name": "nic0",
+        "network": "https://www.googleapis.com/compute/v1/projects/airtrek-ai-de887/global/networks/default",
+        "networkIP": "10.128.0.62",
+        "stackType": "IPV4_ONLY",
+        "subnetwork": "https://www.googleapis.com/compute/v1/projects/airtrek-ai-de887/regions/us-central1/subnetworks/default"
+      }
+    ],
+    "resourceStatus": {
+      "effectiveInstanceMetadata": {
+        "vmDnsSettingMetadataValue": "ZonalOnly"
+      }
+    },
+    "satisfiesPzi": true,
+    "scheduling": {
+      "automaticRestart": true,
+      "onHostMaintenance": "MIGRATE",
+      "preemptible": false,
+      "provisioningModel": "STANDARD"
+    },
+    "selfLink": "https://www.googleapis.com/compute/v1/projects/airtrek-ai-de887/zones/us-central1-a/instances/v2d-img-build",
+    "serviceAccounts": [
+      {
+        "email": "503562887316-compute@developer.gserviceaccount.com",
+        "scopes": [
+          "https://www.googleapis.com/auth/cloud-platform"
+        ]
+      }
+    ],
+    "shieldedInstanceConfig": {
+      "enableIntegrityMonitoring": true,
+      "enableSecureBoot": false,
+      "enableVtpm": true
+    },
+    "shieldedInstanceIntegrityPolicy": {
+      "updateAutoLearnPolicy": true
+    },
+    "startRestricted": false,
+    "status": "RUNNING",
+    "tags": {
+      "fingerprint": "42WmSpB8rSM="
+    },
+    "zone": "https://www.googleapis.com/compute/v1/projects/airtrek-ai-de887/zones/us-central1-a"
+  },
+  {
+    "canIpForward": false,
+    "cpuPlatform": "Unknown CPU Platform",
+    "creationTimestamp": "2026-10-31T14:08:08.925-07:00",
+    "deletionProtection": false,
+    "fingerprint": "hyiIQ6NugAA=",
+    "guestAccelerators": [
+      {
+        "acceleratorCount": 1,
+        "acceleratorType": "https://www.googleapis.com/compute/v1/projects/airtrek-ai-de887/zones/us-central1-c/acceleratorTypes/nvidia-l4"
+      }
+    ],
+    "id": "4906447973414331991",
+    "kind": "compute#instance",
+    "labelFingerprint": "42WmSpB8rSM=",
+    "lastStartTimestamp": "2026-11-02T06:30:18.846-08:00",
+    "lastStopTimestamp": "2026-11-02T06:42:13.180-08:00",
+    "machineType": "https://www.googleapis.com/compute/v1/projects/airtrek-ai-de887/zones/us-central1-c/machineTypes/g2-standard-4",
+    "metadata": {
+      "fingerprint": "LzwkPpE9fH8=",
+      "kind": "compute#metadata"
+    },
+    "name": "v2d-t2-repair",
+    "networkInterfaces": [
+      {
+        "accessConfigs": [
+          {
+            "kind": "compute#accessConfig",
+            "name": "external-nat",
+            "networkTier": "PREMIUM",
+            "type": "ONE_TO_ONE_NAT"
+          }
+        ],
+        "fingerprint": "MDPvcLB_rQE=",
+        "kind": "compute#networkInterface",
+        "name": "nic0",
+        "network": "https://www.googleapis.com/compute/v1/projects/airtrek-ai-de887/global/networks/default",
+        "networkIP": "10.128.15.219",
+        "stackType": "IPV4_ONLY",
+        "subnetwork": "https://www.googleapis.com/compute/v1/projects/airtrek-ai-de887/regions/us-central1/subnetworks/default"
+      }
+    ],
+    "resourceStatus": {
+      "effectiveInstanceMetadata": {
+        "vmDnsSettingMetadataValue": "ZonalOnly"
+      }
+    },
+    "satisfiesPzi": true,
+    "scheduling": {
+      "automaticRestart": false,
+      "instanceTerminationAction": "STOP",
+      "maxRunDuration": {
+        "nanos": 0,
+        "seconds": "10800"
+      },
+      "onHostMaintenance": "TERMINATE",
+      "preemptible": true,
+      "provisioningModel": "SPOT"
+    },
+    "selfLink": "https://www.googleapis.com/compute/v1/projects/airtrek-ai-de887/zones/us-central1-c/instances/v2d-t2-repair",
+    "serviceAccounts": [
+      {
+        "email": "503562887316-compute@developer.gserviceaccount.com",
+        "scopes": [
+          "https://www.googleapis.com/auth/cloud-platform"
+        ]
+      }
+    ],
+    "shieldedInstanceConfig": {
+      "enableIntegrityMonitoring": true,
+      "enableSecureBoot": false,
+      "enableVtpm": true
+    },
+    "startRestricted": false,
+    "status": "TERMINATED",
+    "tags": {
+      "fingerprint": "42WmSpB8rSM="
+    },
+    "zone": "https://www.googleapis.com/compute/v1/projects/airtrek-ai-de887/zones/us-central1-c"
+  }
+]

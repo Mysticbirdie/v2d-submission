@@ -1,0 +1,67 @@
+[
+  {
+    "creationTimestamp": "2026-11-02T08:04:39.750-08:00",
+    "enableConfidentialCompute": false,
+    "id": "7393092531510381176",
+    "kind": "compute#disk",
+    "labelFingerprint": "42WmSpB8rSM=",
+    "lastAttachTimestamp": "2026-11-04T10:18:15.924-08:00",
+    "lastDetachTimestamp": "2026-11-04T13:07:27.575-08:00",
+    "name": "v2d-archive",
+    "physicalBlockSizeBytes": "4096",
+    "satisfiesPzi": true,
+    "selfLink": "https://www.googleapis.com/compute/v1/projects/airtrek-ai-de887/zones/us-central1-a/disks/v2d-archive",
+    "sizeGb": "200",
+    "status": "READY",
+    "type": "https://www.googleapis.com/compute/v1/projects/airtrek-ai-de887/zones/us-central1-a/diskTypes/pd-standard",
+    "zone": "https://www.googleapis.com/compute/v1/projects/airtrek-ai-de887/zones/us-central1-a"
+  },
+  {
+    "architecture": "X86_64",
+    "creationTimestamp": "2026-11-05T11:41:47.854-08:00",
+    "enableConfidentialCompute": false,
+    "guestOsFeatures": [
+      {
+        "type": "UEFI_COMPATIBLE"
+      },
+      {
+        "type": "VIRTIO_SCSI_MULTIQUEUE"
+      },
+      {
+        "type": "GVNIC"
+      },
+      {
+        "type": "SEV_CAPABLE"
+      },
+      {
+        "type": "SEV_LIVE_MIGRATABLE_V2"
+      },
+      {
+        "type": "SUSPEND_SAFE_FPR"
+      }
+    ],
+    "id": "531549751192151316",
+    "kind": "compute#disk",
+    "labelFingerprint": "42WmSpB8rSM=",
+    "lastAttachTimestamp": "2026-11-05T11:41:48.626-08:00",
+    "licenseCodes": [
+      "2147286739765738111"
+    ],
+    "licenses": [
+      "https://www.googleapis.com/compute/v1/projects/debian-cloud/global/licenses/debian-12-bookworm"
+    ],
+    "name": "v2d-img-build",
+    "physicalBlockSizeBytes": "4096",
+    "satisfiesPzi": true,
+    "selfLink": "https://www.googleapis.com/compute/v1/projects/airtrek-ai-de887/zones/us-central1-a/disks/v2d-img-build",
+    "sizeGb": "100",
+    "sourceImage": "https://www.googleapis.com/compute/v1/projects/debian-cloud/global/images/debian-12-bookworm-v20261027",
+    "sourceImageId": "1253207937433879378",
+    "status": "READY",
+    "type": "https://www.googleapis.com/compute/v1/projects/airtrek-ai-de887/zones/us-central1-a/diskTypes/pd-standard",
+    "users": [
+      "https://www.googleapis.com/compute/v1/projects/airtrek-ai-de887/zones/us-central1-a/instances/v2d-img-build"
+    ],
+    "zone": "https://www.googleapis.com/compute/v1/projects/airtrek-ai-de887/zones/us-central1-a"
+  }
+]

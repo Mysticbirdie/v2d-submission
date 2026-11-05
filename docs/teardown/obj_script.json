@@ -1,0 +1,47 @@
+{
+  "acl": [
+    {
+      "entity": "project-owners-503562887316",
+      "projectTeam": {
+        "projectNumber": "503562887316",
+        "team": "owners"
+      },
+      "role": "OWNER"
+    },
+    {
+      "entity": "project-editors-503562887316",
+      "projectTeam": {
+        "projectNumber": "503562887316",
+        "team": "editors"
+      },
+      "role": "OWNER"
+    },
+    {
+      "entity": "project-viewers-503562887316",
+      "projectTeam": {
+        "projectNumber": "503562887316",
+        "team": "viewers"
+      },
+      "role": "READER"
+    },
+    {
+      "email": "kelly@airtrek.ai",
+      "entity": "user-kelly@airtrek.ai",
+      "role": "OWNER"
+    }
+  ],
+  "bucket": "airtrek-ai-de887-v2d-ops",
+  "content_type": "text/x-python",
+  "crc32c_hash": "0bqQoA==",
+  "creation_time": "2026-11-05T10:16:12+0000",
+  "etag": "CP/m1MfM8JcDEAE=",
+  "generation": "1793873772098431",
+  "md5_hash": "8rUdXVf1UF9Tne8vpXWLrQ==",
+  "metageneration": 1,
+  "name": "build/stream_build.py",
+  "size": 6162,
+  "storage_class": "STANDARD",
+  "storage_class_update_time": "2026-11-05T10:16:12+0000",
+  "storage_url": "gs://airtrek-ai-de887-v2d-ops/build/stream_build.py#1793873772098431",
+  "update_time": "2026-11-05T10:16:12+0000"
+}

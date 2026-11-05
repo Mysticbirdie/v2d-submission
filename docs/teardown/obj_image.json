@@ -1,0 +1,51 @@
+{
+  "acl": [
+    {
+      "entity": "project-owners-503562887316",
+      "projectTeam": {
+        "projectNumber": "503562887316",
+        "team": "owners"
+      },
+      "role": "OWNER"
+    },
+    {
+      "entity": "project-editors-503562887316",
+      "projectTeam": {
+        "projectNumber": "503562887316",
+        "team": "editors"
+      },
+      "role": "OWNER"
+    },
+    {
+      "entity": "project-viewers-503562887316",
+      "projectTeam": {
+        "projectNumber": "503562887316",
+        "team": "viewers"
+      },
+      "role": "READER"
+    },
+    {
+      "email": "503562887316-compute@developer.gserviceaccount.com",
+      "entity": "user-503562887316-compute@developer.gserviceaccount.com",
+      "role": "OWNER"
+    },
+    {
+      "entity": "allUsers",
+      "role": "READER"
+    }
+  ],
+  "bucket": "airtrek-ai-de887-v2d-ops",
+  "component_count": 32,
+  "content_type": "application/zstd",
+  "crc32c_hash": "NmApYg==",
+  "creation_time": "2026-11-05T21:07:45+0000",
+  "etag": "CJ28zJje8ZcDEAI=",
+  "generation": "1793912864972317",
+  "metageneration": 2,
+  "name": "Ajoru-v2d-submission.tar.zst",
+  "size": 15086903352,
+  "storage_class": "STANDARD",
+  "storage_class_update_time": "2026-11-05T21:07:45+0000",
+  "storage_url": "gs://airtrek-ai-de887-v2d-ops/Ajoru-v2d-submission.tar.zst#1793912864972317",
+  "update_time": "2026-11-05T21:11:12+0000"
+}

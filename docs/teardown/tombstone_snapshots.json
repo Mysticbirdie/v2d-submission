@@ -1,0 +1,137 @@
+[
+  {
+    "creationSizeBytes": "267874951232",
+    "creationTimestamp": "2026-11-01T23:49:23.564-08:00",
+    "diskSizeGb": "1000",
+    "downloadBytes": "267911178462",
+    "enableConfidentialCompute": false,
+    "guestOsFeatures": [
+      {
+        "type": "VIRTIO_SCSI_MULTIQUEUE"
+      },
+      {
+        "type": "UEFI_COMPATIBLE"
+      },
+      {
+        "type": "GVNIC"
+      }
+    ],
+    "id": "1051251771944861293",
+    "kind": "compute#snapshot",
+    "labelFingerprint": "42WmSpB8rSM=",
+    "licenseCodes": [
+      "5592494605997326117",
+      "1045467480970708420",
+      "5696107195841859039",
+      "1995568437320998868",
+      "8562147097333863664"
+    ],
+    "licenses": [
+      "https://www.googleapis.com/compute/v1/projects/click-to-deploy-images/global/licenses/c2d-dl-platform-dlvm",
+      "https://www.googleapis.com/compute/v1/projects/click-to-deploy-images/global/licenses/c2d-dl-platform-gvnic",
+      "https://www.googleapis.com/compute/v1/projects/click-to-deploy-images/global/licenses/c2d-dl-platform-py310",
+      "https://www.googleapis.com/compute/v1/projects/click-to-deploy-images/global/licenses/c2d-dl-platform-gpu-pytorch-2-9",
+      "https://www.googleapis.com/compute/v1/projects/click-to-deploy-images/global/licenses/c2d-dl-platform-ubuntu-2204"
+    ],
+    "name": "v2d-t1-sprint-disk-snap-20261102",
+    "selfLink": "https://www.googleapis.com/compute/v1/projects/airtrek-ai-de887/global/snapshots/v2d-t1-sprint-disk-snap-20261102",
+    "sourceDisk": "https://www.googleapis.com/compute/v1/projects/airtrek-ai-de887/zones/us-central1-a/disks/v2d-t1-sprint-disk",
+    "sourceDiskId": "4877274047278875734",
+    "status": "READY",
+    "storageBytes": "267874951232",
+    "storageBytesStatus": "UP_TO_DATE",
+    "storageLocations": [
+      "us"
+    ]
+  },
+  {
+    "creationSizeBytes": "233535088896",
+    "creationTimestamp": "2026-11-02T08:09:02.338-08:00",
+    "diskSizeGb": "1000",
+    "downloadBytes": "233565895827",
+    "enableConfidentialCompute": false,
+    "guestOsFeatures": [
+      {
+        "type": "VIRTIO_SCSI_MULTIQUEUE"
+      },
+      {
+        "type": "UEFI_COMPATIBLE"
+      },
+      {
+        "type": "GVNIC"
+      }
+    ],
+    "id": "7521216912098134898",
+    "kind": "compute#snapshot",
+    "labelFingerprint": "42WmSpB8rSM=",
+    "licenseCodes": [
+      "5592494605997326117",
+      "1045467480970708420",
+      "5696107195841859039",
+      "1995568437320998868",
+      "8562147097333863664"
+    ],
+    "licenses": [
+      "https://www.googleapis.com/compute/v1/projects/click-to-deploy-images/global/licenses/c2d-dl-platform-dlvm",
+      "https://www.googleapis.com/compute/v1/projects/click-to-deploy-images/global/licenses/c2d-dl-platform-gvnic",
+      "https://www.googleapis.com/compute/v1/projects/click-to-deploy-images/global/licenses/c2d-dl-platform-py310",
+      "https://www.googleapis.com/compute/v1/projects/click-to-deploy-images/global/licenses/c2d-dl-platform-gpu-pytorch-2-9",
+      "https://www.googleapis.com/compute/v1/projects/click-to-deploy-images/global/licenses/c2d-dl-platform-ubuntu-2204"
+    ],
+    "name": "v2d-t2-durable-b-snap-20261102",
+    "selfLink": "https://www.googleapis.com/compute/v1/projects/airtrek-ai-de887/global/snapshots/v2d-t2-durable-b-snap-20261102",
+    "sourceDisk": "https://www.googleapis.com/compute/v1/projects/airtrek-ai-de887/zones/us-central1-b/disks/v2d-t2-durable-b",
+    "sourceDiskId": "6684340988284310888",
+    "status": "READY",
+    "storageBytes": "233535088896",
+    "storageBytesStatus": "UP_TO_DATE",
+    "storageLocations": [
+      "us"
+    ]
+  },
+  {
+    "creationSizeBytes": "227052539008",
+    "creationTimestamp": "2026-10-27T19:33:43.576-07:00",
+    "diskSizeGb": "1000",
+    "downloadBytes": "227082682121",
+    "enableConfidentialCompute": false,
+    "guestOsFeatures": [
+      {
+        "type": "VIRTIO_SCSI_MULTIQUEUE"
+      },
+      {
+        "type": "UEFI_COMPATIBLE"
+      },
+      {
+        "type": "GVNIC"
+      }
+    ],
+    "id": "2183236011063828968",
+    "kind": "compute#snapshot",
+    "labelFingerprint": "42WmSpB8rSM=",
+    "licenseCodes": [
+      "5592494605997326117",
+      "1045467480970708420",
+      "5696107195841859039",
+      "1995568437320998868",
+      "8562147097333863664"
+    ],
+    "licenses": [
+      "https://www.googleapis.com/compute/v1/projects/click-to-deploy-images/global/licenses/c2d-dl-platform-dlvm",
+      "https://www.googleapis.com/compute/v1/projects/click-to-deploy-images/global/licenses/c2d-dl-platform-gvnic",
+      "https://www.googleapis.com/compute/v1/projects/click-to-deploy-images/global/licenses/c2d-dl-platform-py310",
+      "https://www.googleapis.com/compute/v1/projects/click-to-deploy-images/global/licenses/c2d-dl-platform-gpu-pytorch-2-9",
+      "https://www.googleapis.com/compute/v1/projects/click-to-deploy-images/global/licenses/c2d-dl-platform-ubuntu-2204"
+    ],
+    "name": "v2d-t3-gate1-snap-20261028",
+    "selfLink": "https://www.googleapis.com/compute/v1/projects/airtrek-ai-de887/global/snapshots/v2d-t3-gate1-snap-20261028",
+    "sourceDisk": "https://www.googleapis.com/compute/v1/projects/airtrek-ai-de887/zones/us-central1-b/disks/v2d-t3-gate1",
+    "sourceDiskId": "5304207364303184203",
+    "status": "READY",
+    "storageBytes": "227052539008",
+    "storageBytesStatus": "UP_TO_DATE",
+    "storageLocations": [
+      "us"
+    ]
+  }
+]

@@ -1,0 +1,47 @@
+{
+  "acl": [
+    {
+      "entity": "project-owners-503562887316",
+      "projectTeam": {
+        "projectNumber": "503562887316",
+        "team": "owners"
+      },
+      "role": "OWNER"
+    },
+    {
+      "entity": "project-editors-503562887316",
+      "projectTeam": {
+        "projectNumber": "503562887316",
+        "team": "editors"
+      },
+      "role": "OWNER"
+    },
+    {
+      "entity": "project-viewers-503562887316",
+      "projectTeam": {
+        "projectNumber": "503562887316",
+        "team": "viewers"
+      },
+      "role": "READER"
+    },
+    {
+      "email": "kelly@airtrek.ai",
+      "entity": "user-kelly@airtrek.ai",
+      "role": "OWNER"
+    }
+  ],
+  "bucket": "airtrek-ai-de887-v2d-ops",
+  "content_type": "application/octet-stream",
+  "crc32c_hash": "zrvmgA==",
+  "creation_time": "2026-11-05T19:59:52+0000",
+  "etag": "CJ3/u4LP8ZcDEAE=",
+  "generation": "1793908792033181",
+  "md5_hash": "GH/lFX+MqCLUY3Uh6SjzPQ==",
+  "metageneration": 1,
+  "name": "build/v2d_build_tree.tar.zst",
+  "size": 682225375,
+  "storage_class": "STANDARD",
+  "storage_class_update_time": "2026-11-05T19:59:52+0000",
+  "storage_url": "gs://airtrek-ai-de887-v2d-ops/build/v2d_build_tree.tar.zst#1793908792033181",
+  "update_time": "2026-11-05T19:59:52+0000"
+}
