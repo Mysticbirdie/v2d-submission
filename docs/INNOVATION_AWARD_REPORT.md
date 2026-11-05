@@ -294,9 +294,9 @@ to Stella.
 **What this system actually did in this campaign** — the honest
 inventory:
 
-- *Ingested*: DevTrail session/artifact records (the live store holds
-  141,680 nodes, observed 2026-10-31) and frozen copies of the
-  challenge corpora for offline experiments.
+- *Ingested*: session/artifact records from the development-memory
+  store (the live store holds 141,680 nodes, observed 2026-10-31) and
+  frozen copies of the challenge corpora for offline experiments.
 - *Retrieved*: declared-edge relationships in internal experiments
   (§5); a live IDE parity probe returned the same top-4 as flat KNN —
   integration confirmed, differentiation not yet shown at that surface.
@@ -423,8 +423,9 @@ mechanisms — checkpoints, markers, hash receipts, runbooks, a fix
 committed to code. Two roles must be separated. In the producing
 pipeline Stella's participation is zero by design — it never entered
 the scoring path. In the development loop, Stella infrastructure was
-active during the campaign — DevTrail captured 826 sessions into a
-236k-node mirror and a within-session reminder bank ran — but with a
+active during the campaign — the development-memory layer captured
+826 sessions into a 236k-node mirror and a within-session reminder
+bank ran — but with a
 documented ingestion gap covering Oct-25→Nov-1, a dense execution
 week, in which captured sessions were not reaching the queryable
 mirror (`results/STELLA_USAGE_AUDIT.md`, G3). No Stella-assisted reuse
@@ -689,7 +690,7 @@ The measured donor table itself remains in archive §6an.*
 - Egocentric Track-3 lane (Case E sources): minimum-path plan
   `TRACK3_MINIMUM_PATH.md`; ep35 bounded e2e
   `results/t3_ep35_e2e_20261028.md`; retarget smoke + scale A/B
-  `results/council_t3_sharpa_smoke_20261028.md`; joint-scene frame
+  (`results/` record dated 20261028); joint-scene frame
   audit `results/t3_ep6_cpu_frame_audit_20261027.json`; mesh canary
   `results/T3_MESH_CANARY_20261024.md`; overnight forensics
   `results/T3_OVERNIGHT_FAILURE_FORENSICS_20261026.md`
