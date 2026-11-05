@@ -1,3 +1,5 @@
+> **📄 Final PDF:** [INNOVATION_AWARD_REPORT.pdf](INNOVATION_AWARD_REPORT.pdf)
+
 # V2D Industry Innovation Award Report — Submission-Facing Draft
 
 **Working title**: *Reusable Artifact Memory for Auditable
