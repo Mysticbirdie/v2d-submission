@@ -84,12 +84,21 @@ that satisfies tier-1's input condition is an organizer decision.
 
 ## Track 2 tier-3
 
-`track2_tier3_learned30_v3.csv` (refs `57715449/…/57715525`) is
-**excluded from this container pending an exclusion request** — its
-producing pipeline is documented as eligibility-flagged
+**Addendum (later 2026-11-05, owner decision):** `track2_tier3_learned30_v3.csv`
+(refs `57715449/…/57715525`) **was added to the container** — owner ruled that
+a declared counted submission must be covered regardless of the pending
+eligibility question. Local verify of the entry: all PASS except the
+disclosed `code_commit_url` stamp mismatch (`797685f8` ≠ container HEAD
+`aea8442`); all 30 per-episode checkpoint hashes match the recorded values.
+Its producing pipeline remains disclosed as eligibility-flagged
 (`t3_all30_driver.sh`: released Tier-2 `soma_params` + roster-pose
-injection). IDs are disclosed in the form text; organizer ruling not
-assumed.
+injection); organizer ruling not assumed. The 30 checkpoints +
+rollouts were recovered from the GCS mirror
+`…/blitz30_v2_pull_20261027/v2d_t2_all30_fresh/` (the tier-3 fleet's pull —
+confirmed by checkpoint-hash match, not by directory naming).
+
+Earlier note (superseded): the entry was initially excluded pending an
+exclusion request; container v2 includes it.
 
 ## Package contents
 
