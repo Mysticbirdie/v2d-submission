@@ -197,6 +197,12 @@ guard test imports the retired emitter, whose module-level imports are
 first, or the test fails at import time rather than at the RETIRED guard
 it is asserting.
 
+The verification container referenced by `docs/V3_CONTAINER_RECEIPT.md`
+(~15 GiB docker image archive) is retained privately in cloud storage;
+the receipt's sha256/generation/CRC32C pins are the integrity proof, and
+bit-exact re-verification access is granted to diligence teams on
+request.
+
 Do not replace an entry, upload a package, alter a tier label, or stamp a
 new code-commit URL onto an old artifact without an independently verified
 replacement.

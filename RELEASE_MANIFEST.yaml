@@ -34,7 +34,7 @@ files:
     sha256: c9895982410d91d3f9c41472d1ccfa0a3d3260f4a521275ac668bee22af8e00d
   - path: README.md
     license: MIT — see LICENSE; patent rights reserved — see NOTICE
-    sha256: 06bef4c19c6e2a50f9e7e1412c06fc639ddcbbdfa27f51f07e6be835bf625517
+    sha256: eaa8e4cc58126ba1f0240e674c3cb13541a01f5c5761217bcff066435c8f9aa9
   - path: THIRD_PARTY_NOTICES.md
     license: MIT — see LICENSE; patent rights reserved — see NOTICE
     sha256: 2d01841fe0bfa8842b0ebf9ea08e838eb8d774a23596600a2eced7acc761eabb
@@ -112,7 +112,7 @@ files:
     sha256: 01082afaf29f1e34933fc9ad24e1cab60ccaae6449afb0279cadd9bc009fb907
   - path: docs/V3_CONTAINER_RECEIPT.md
     license: MIT — see LICENSE; patent rights reserved — see NOTICE
-    sha256: 15cad7dd32f47deaa65b015018c8b032b7f3592e806b414d2d6ab67e3227d8d1
+    sha256: f875a4df47e993c57a1e723c1560efd46571be4a71b65b31e7b6b8f2a3513eef
   - path: docs/artifact_scan_20261104.py
     license: MIT — see LICENSE; patent rights reserved — see NOTICE
     sha256: 5737014107425c91cf9abc2269578d014186d39e6556d3247b083a38d1d30cb2
