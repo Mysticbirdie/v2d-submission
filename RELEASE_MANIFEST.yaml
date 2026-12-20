@@ -5,7 +5,7 @@
 release:
   repo: v2d-submission
   team: Ajoru
-  status: private — organizer verification access only
+  status: public audit-evidence release — MIT + patent-reservation NOTICE
 
 # Documented leak-gate allowances (each must be justified here):
 allowances:
@@ -21,227 +21,314 @@ allowances:
 
 files:
   - path: .gitignore
-    license: proprietary — private evaluation
+    license: MIT — see LICENSE; patent rights reserved — see NOTICE
     sha256: 4bcc999f1ed4ca77420dde81f54714c259dc92a688632a8fd2376b6f0c6fe705
+  - path: LICENSE
+    license: MIT — see LICENSE; patent rights reserved — see NOTICE
+    sha256: 85eb3089a045367653f8427449d8527482a507f3594427fa9e2ea1ab62f8abd4
+  - path: NOTICE
+    license: MIT — see LICENSE; patent rights reserved — see NOTICE
+    sha256: bc8f26be073037e2069a48c93c231e90700a1749c5330436a7f2cd26bbbb6841
   - path: PROVENANCE.md
-    license: proprietary — private evaluation
-    sha256: dd543043ab5be93c6644d8856bd4f700d81f1642737b8734b096ce98cff81b93
+    license: MIT — see LICENSE; patent rights reserved — see NOTICE
+    sha256: c9895982410d91d3f9c41472d1ccfa0a3d3260f4a521275ac668bee22af8e00d
   - path: README.md
-    license: proprietary — private evaluation
-    sha256: 81416b5aa17beee559dd1b54e48caaab9667839c597f2d9f04dca5a962453860
+    license: MIT — see LICENSE; patent rights reserved — see NOTICE
+    sha256: 06bef4c19c6e2a50f9e7e1412c06fc639ddcbbdfa27f51f07e6be835bf625517
   - path: THIRD_PARTY_NOTICES.md
-    license: proprietary — private evaluation
+    license: MIT — see LICENSE; patent rights reserved — see NOTICE
     sha256: 2d01841fe0bfa8842b0ebf9ea08e838eb8d774a23596600a2eced7acc761eabb
   - path: assets/ajoru-hero.jpg
-    license: proprietary — private evaluation
+    license: MIT — see LICENSE; patent rights reserved — see NOTICE
     sha256: 0f0d0d46e502a3180c7c601e06a1d34b3a26bcd25f2aa8066c6c9465cff7b689
   - path: benchmarks/v2d_repair/v2d/pack_t2_bestof.py
-    license: proprietary — private evaluation
+    license: MIT — see LICENSE; patent rights reserved — see NOTICE
     sha256: 61c8e8e1ca891585d901f060f3131cbd348ea661ab3336c486303c8f6fc770c3
   - path: benchmarks/v2d_repair/v2d/pack_t2_srwin.py
-    license: proprietary — private evaluation
+    license: MIT — see LICENSE; patent rights reserved — see NOTICE
     sha256: bf24b7b459ada4568e8541547bba5fd9a27e1e104ffbf06cd34b6147fcdb82de
   - path: docs/ARTIFACT_COMPOSITION_AUDIT_20261104.md
-    license: proprietary — private evaluation
-    sha256: 84f1af54ad0d21e87988032620d1a5160b937b4f1256e0e78ba50c0df2875a01
+    license: MIT — see LICENSE; patent rights reserved — see NOTICE
+    sha256: c5cc7f178711b3d6b8e829a89fd95a07f9388acbe41912102f929e895aee2a91
+  - path: docs/AWARD_CRITERION_MAP_20261104.md
+    license: MIT — see LICENSE; patent rights reserved — see NOTICE
+    sha256: 2e26aca3f80c270e9cd0f167187b9e2e84c45abdf76471f4693d19240d81cb1f
+  - path: docs/CONTAINER_VERIFICATION_20261105.md
+    license: MIT — see LICENSE; patent rights reserved — see NOTICE
+    sha256: a9e90f84afb94b95f9dd49bd8890db7a85ea33a9f068bfee534b8b52999753a0
+  - path: docs/DELIVERY_CHECKLIST_20261104.md
+    license: MIT — see LICENSE; patent rights reserved — see NOTICE
+    sha256: 4f4d1a7dbb91f8dced19d011c7bc86aed60722ca587a743b6655422a829452d9
+  - path: docs/DEMO_PROPOSAL_20261104.md
+    license: MIT — see LICENSE; patent rights reserved — see NOTICE
+    sha256: 28b5626f112a39372ee792923c1c9dfa2b6f2ac5a440f3793dd44315dcda5b7f
+  - path: docs/EXTENDED_TECH_REPORT.md
+    license: MIT — see LICENSE; patent rights reserved — see NOTICE
+    sha256: cef3f2c9bb9817ddba8c7af0bd46af933042d02d46936cced72dbda7213cd1c0
+  - path: docs/EXTENDED_TECH_REPORT.pdf
+    license: MIT — see LICENSE; patent rights reserved — see NOTICE
+    sha256: b41a2de844d8d9e3fe10bc56f75f74cc1155748e8b9e44314bdedc263dd3a372
+  - path: docs/EXTERNAL_REVIEW_INVITE_20261104.md
+    license: MIT — see LICENSE; patent rights reserved — see NOTICE
+    sha256: 932243bfbb57478ad812e21b667749e6d2f88f50d7b9f690d86049c3f0f8f2ec
   - path: docs/FINAL_SELECTIONS_20261104.md
-    license: proprietary — private evaluation
-    sha256: c1f724b6577076a57efb2a4d0f6a247bb442aefaafc986c8b09de81c6f27cfa3
+    license: MIT — see LICENSE; patent rights reserved — see NOTICE
+    sha256: 1740b05e8aea4fac4097aa14cc0fa3895c466aff54ff5315b56dc68ed090b069
   - path: docs/INNOVATION_AWARD_REPORT.md
-    license: proprietary — private evaluation
-    sha256: 7287b7e5f50776d9d986b530448e9936cf2078c87876c75cccacce5f3bbfa908
+    license: MIT — see LICENSE; patent rights reserved — see NOTICE
+    sha256: fbb7f40514374592df47719ef91b8420344b3cb2ea9ffa37f875e91c6b85bb4a
+  - path: docs/INNOVATION_AWARD_REPORT.pdf
+    license: MIT — see LICENSE; patent rights reserved — see NOTICE
+    sha256: 66e16cded4768008d837f75e00786de6b8a931e9263dceaba173efa680bb284a
   - path: docs/METHODOLOGY.md
-    license: proprietary — private evaluation
+    license: MIT — see LICENSE; patent rights reserved — see NOTICE
     sha256: 561b0c5105e5e8a09d3de3bf003a209e32a1252d4e45487f50dfaf1f49f4450c
+  - path: docs/PRESERVATION_20261105.md
+    license: MIT — see LICENSE; patent rights reserved — see NOTICE
+    sha256: 4cc7b51cd78d9c263b8a3818f33784f8d9e2686a233e9aaca67428b68e6345cf
+  - path: docs/PRESERVATION_MANIFEST_20261106.md
+    license: MIT — see LICENSE; patent rights reserved — see NOTICE
+    sha256: b8e91030a9786d706356e49231093d6369619a677b60c7a12d5e1571b4fd90a1
   - path: docs/REPRODUCTION.md
-    license: proprietary — private evaluation
+    license: MIT — see LICENSE; patent rights reserved — see NOTICE
     sha256: 100cee8442fd81acf5b35d7b696ddb79e3cba30ca9b855ec5641b5101d9da455
   - path: docs/STATUS_20261031.md
-    license: proprietary — private evaluation
+    license: MIT — see LICENSE; patent rights reserved — see NOTICE
     sha256: 38ef6a15c4b67a5d85dd04ccff08ba1ed2a054296c3b381d0964b9f2aa237b6a
   - path: docs/STATUS_20261104.md
-    license: proprietary — private evaluation
+    license: MIT — see LICENSE; patent rights reserved — see NOTICE
     sha256: 7d435353403d2f3b43dc06d5507d443c82677ad9a6fa6c01f4e54c7c2b2a8565
-  - path: docs/TECHNICAL_REPORT.md
-    license: proprietary — private evaluation
-    sha256: 34ad29555db7f558419329919d4da99a2f3ef166da2abbeaafb6a2b39d348440
+  - path: docs/TEARDOWN_RECEIPT_20261105.md
+    license: MIT — see LICENSE; patent rights reserved — see NOTICE
+    sha256: 4e49f69d94742347ef3055617647972ddaf799309e65d734c9f215331619b566
+  - path: docs/TECHNICAL_REPORT.pdf
+    license: MIT — see LICENSE; patent rights reserved — see NOTICE
+    sha256: 206016009132ecd899854051c79de426285eab573ace618a380aa2263c31f87a
+  - path: docs/TECHNICAL_REPORT_2PAGE.md
+    license: MIT — see LICENSE; patent rights reserved — see NOTICE
+    sha256: 3055d08567e149265aebb0e958206ed75c1e8b8a84d0a84e03e015c460c1902a
+  - path: docs/TECHNICAL_REPORT_2PAGE.pdf
+    license: MIT — see LICENSE; patent rights reserved — see NOTICE
+    sha256: 01082afaf29f1e34933fc9ad24e1cab60ccaae6449afb0279cadd9bc009fb907
+  - path: docs/artifact_scan_20261104.py
+    license: MIT — see LICENSE; patent rights reserved — see NOTICE
+    sha256: 5737014107425c91cf9abc2269578d014186d39e6556d3247b083a38d1d30cb2
+  - path: docs/extended_abstract/assets/nvlogo2.png
+    license: MIT — see LICENSE; patent rights reserved — see NOTICE
+    sha256: baf008d01823394a5f7c08dc00a5228e5f2a1edc866952c07189cc18022556d2
+  - path: docs/extended_abstract/main.pdf
+    license: MIT — see LICENSE; patent rights reserved — see NOTICE
+    sha256: a51f25075699c7d899915126d4c6b86e8bd570cee6958efb9dcfdb147f37391e
+  - path: docs/extended_abstract/main.tex
+    license: MIT — see LICENSE; patent rights reserved — see NOTICE
+    sha256: 5c1366331ab3b73e78fd9c44ccde899536c388e73624acbadfdbdd6b2c0fd8df
+  - path: docs/extended_abstract/natbib.sty
+    license: MIT — see LICENSE; patent rights reserved — see NOTICE
+    sha256: 88bc70c0e48461934cab5b2accef06b74a8b3ac45ad03ccd3f2a6b7e0d6d530d
+  - path: docs/extended_abstract/nvidiaextabstract.cls
+    license: MIT — see LICENSE; patent rights reserved — see NOTICE
+    sha256: 1efefa1a7426e6b6b258a4d8a0caabd3f0b2d9b1400b4e35700a88b5620e11ca
+  - path: docs/extended_abstract/nvidiatechreport.cls
+    license: MIT — see LICENSE; patent rights reserved — see NOTICE
+    sha256: 61eb6c6fd31d64cf2a947130f6637242c2c6f2df95b8657a7a6237d42fcaddb2
+  - path: docs/extended_abstract/references.bib
+    license: MIT — see LICENSE; patent rights reserved — see NOTICE
+    sha256: 070bc6c5c05f193cefa19d4f104abe1e5b86a36bce3b3d4cf935e316f454b7c3
+  - path: docs/teardown/obj_image.json
+    license: MIT — see LICENSE; patent rights reserved — see NOTICE
+    sha256: 4b48d9d07da911ce2d23641d3b1dd9125f32f25d5ac91ac426ae36259f8ca506
+  - path: docs/teardown/obj_script.json
+    license: MIT — see LICENSE; patent rights reserved — see NOTICE
+    sha256: a38be4c7de3a8f51fc9b6de38deb2660b90908648c295493ba70eb4b89ee81b4
+  - path: docs/teardown/obj_tree.json
+    license: MIT — see LICENSE; patent rights reserved — see NOTICE
+    sha256: 749398121cd12e93cfb835ca4efee13f822a91aa081e006a6538c96bad6cf4e5
+  - path: docs/teardown/tombstone_disks.json
+    license: MIT — see LICENSE; patent rights reserved — see NOTICE
+    sha256: e6d23c549e1fe357d60f9cafed1ef1ddedfd1a40869d5465dc809257a8e22202
+  - path: docs/teardown/tombstone_instances.json
+    license: MIT — see LICENSE; patent rights reserved — see NOTICE
+    sha256: 8abc011f856876bfb0fe45f953e46146f5a36a853c78c5b83e1758fcc7544699
+  - path: docs/teardown/tombstone_snapshots.json
+    license: MIT — see LICENSE; patent rights reserved — see NOTICE
+    sha256: a46c09ab7ae65e00e8355ec738d6b4c6e564a1fa6db145b3dc388a4bf8ea0079
   - path: pins.yaml
-    license: proprietary — private evaluation
+    license: MIT — see LICENSE; patent rights reserved — see NOTICE
     sha256: b139ffe572874e12a37abdf2acb6acc206737e14b24bfdf4e5c39e97c9996957
   - path: pipeline/npz_reindex_to_source.py
-    license: proprietary — private evaluation
+    license: MIT — see LICENSE; patent rights reserved — see NOTICE
     sha256: 66a1dd8f48c3197391b5d3fe0ee47b9ec46bb4f4f93b7f6a0f08e13058e54b30
   - path: pipeline/patches/track1_hotfixes_20261015/MANIFEST.md
-    license: proprietary — private evaluation
+    license: MIT — see LICENSE; patent rights reserved — see NOTICE
     sha256: 5bb071f6d33a883e9575f48411d6cf23d7ff28c0f2232167db2f721bdeb08305
   - path: pipeline/patches/track1_hotfixes_20261015/P1a_utils_matmul.patch
-    license: proprietary — private evaluation
+    license: MIT — see LICENSE; patent rights reserved — see NOTICE
     sha256: 8125dbdd606a0b85ccd0e68d17cf2e8e8982d8fbf448c000bf008a06d227b0f3
   - path: pipeline/patches/track1_hotfixes_20261015/P2_fp_inf_sanitize.patch
-    license: proprietary — private evaluation
+    license: MIT — see LICENSE; patent rights reserved — see NOTICE
     sha256: b628c3cb11f17327f151d2e82cdad08c3e94fe1cad6e5005cfb081c281eef188
   - path: pipeline/patches/track1_hotfixes_20261015/apply_patches.sh
-    license: proprietary — private evaluation
+    license: MIT — see LICENSE; patent rights reserved — see NOTICE
     sha256: e6c77acbde49c74bd1ac9bca5df93db70b8014fb711602be5b3a527c3177e891
   - path: pipeline/patches/track1_hotfixes_20261015/patch_fp_render_bs_P6.py
-    license: proprietary — private evaluation
+    license: MIT — see LICENSE; patent rights reserved — see NOTICE
     sha256: ab508c90d58c4c5b4c1210ebf11be281855ad9ddc3e3c69bb256f6f6f24fe1a7
   - path: pipeline/patches/track1_hotfixes_20261015/patch_geometry_crop_P5_diag.py
-    license: proprietary — private evaluation
+    license: MIT — see LICENSE; patent rights reserved — see NOTICE
     sha256: 3fac3ff96fbff7197ba53bc9f5d60d9d842bb481eff7e6db2a6186328ba3b124
   - path: pipeline/patches/track1_hotfixes_20261015/patch_geometry_crop_P5_fallback.py
-    license: proprietary — private evaluation
+    license: MIT — see LICENSE; patent rights reserved — see NOTICE
     sha256: 79fa92f9f50f8f83df86376ae708856511f82891bfc5fdb55adfef355fc9c152
   - path: pipeline/patches/track1_hotfixes_20261015/patch_h5_xyzmap_P3.py
-    license: proprietary — private evaluation
+    license: MIT — see LICENSE; patent rights reserved — see NOTICE
     sha256: 19d5d095849b392aa3dc2a0943043bed037bba29ef6923596941eb7733ea24f8
   - path: pipeline/patches/track1_hotfixes_20261015/patch_refineout_P1b.py
-    license: proprietary — private evaluation
+    license: MIT — see LICENSE; patent rights reserved — see NOTICE
     sha256: 3e413ccd82153e4b6501e10edcac6567baed079e152c92db46cfa13ca3a4cc47
   - path: pipeline/patches/track1_hotfixes_20261015/patch_refineout_P4_save_every.py
-    license: proprietary — private evaluation
+    license: MIT — see LICENSE; patent rights reserved — see NOTICE
     sha256: fae42e0d1b0e3e233195d5bbac9fe67804de938c3b6930ed4b28a5f35ca3059d
   - path: pipeline/patches/track1_hotfixes_20261015/patch_wild_inference_frame_ctx.py
-    license: proprietary — private evaluation
+    license: MIT — see LICENSE; patent rights reserved — see NOTICE
     sha256: 54f684d4a253ca01b01187342d7291cda833775cc13dfccca40090cb095f16aa
   - path: pipeline/patches/track1_hotfixes_20261015/reprovision_layout.sh
-    license: proprietary — private evaluation
+    license: MIT — see LICENSE; patent rights reserved — see NOTICE
     sha256: 95ae2cfd6910e08a2a4c3434dc5f601a7639d2c6f876fbf5e3a431d15a1e5299
   - path: pipeline/t1_fleet_worker.sh
-    license: proprietary — private evaluation
+    license: MIT — see LICENSE; patent rights reserved — see NOTICE
     sha256: 4a354ee7bec9532618ae8b3c42a69c61995b7d8dc48b61cd4c2e9d3f0dcd47c9
   - path: pipeline/t1_yaw_repair.py
-    license: proprietary — private evaluation
+    license: MIT — see LICENSE; patent rights reserved — see NOTICE
     sha256: 0a519beea7611cb579008c5bb16d7911991be922f45e3fe3acb4f37e304b7029
   - path: pipeline/t2_blitz_driver.sh
-    license: proprietary — private evaluation
+    license: MIT — see LICENSE; patent rights reserved — see NOTICE
     sha256: 0a14218d9b4746c687e35df906f4eee36de1b89e7d7a194a2b359af1677ddd92
   - path: pipeline/t2_blitz_worker.sh
-    license: proprietary — private evaluation
+    license: MIT — see LICENSE; patent rights reserved — see NOTICE
     sha256: c07295ad61f57c801990e33359493b8eb0381bc6d81baea645f7f5f477bda732
   - path: pipeline/t2_donor_eval.sh
-    license: proprietary — private evaluation
+    license: MIT — see LICENSE; patent rights reserved — see NOTICE
     sha256: f92375177091e79e4541dae67bc21854306fa675ed819e422a4e8ee4592f5029
   - path: pipeline/track1_autoprompt.py
-    license: proprietary — private evaluation
+    license: MIT — see LICENSE; patent rights reserved — see NOTICE
     sha256: 9fec3d903bf4ca3a7b2dcd7c6825a82ad5d6957d8071091ddfee1d290bf6328b
   - path: pipeline/track1_final_queue.sh
-    license: proprietary — private evaluation
+    license: MIT — see LICENSE; patent rights reserved — see NOTICE
     sha256: e8599a801797c7f7c58e3fd68ff52d588bc0bc62218d49516481b1f45926e111
   - path: pipeline/track1_gcp_env.sh
-    license: proprietary — private evaluation
+    license: MIT — see LICENSE; patent rights reserved — see NOTICE
     sha256: f7e8bc6cc1f86cb1788afc193bb43b29a3256072843a7eb555d23362ca65f1fd
   - path: pipeline/track1_gdino_setup.sh
-    license: proprietary — private evaluation
+    license: MIT — see LICENSE; patent rights reserved — see NOTICE
     sha256: bed63ae8e587554cb5fc72e367f0b81fbd368d39a6c3f440c346c3a01812521d
   - path: pipeline/track1_pack_episodes.py
-    license: proprietary — private evaluation
+    license: MIT — see LICENSE; patent rights reserved — see NOTICE
     sha256: 39b73f34678d5a7f6742d461ecd1f8f08b0fd07dd7f2d388500edde9525b1985
   - path: pipeline/track1_pull_done.sh
-    license: proprietary — private evaluation
+    license: MIT — see LICENSE; patent rights reserved — see NOTICE
     sha256: 6c7c5f11fd9c9903b2fa70c7581675efb2f73cec8c007e1605e8df11c2bfd4e1
   - path: pipeline/track1_run_episodes.py
-    license: proprietary — private evaluation
+    license: MIT — see LICENSE; patent rights reserved — see NOTICE
     sha256: 950e2c9f341ade9d19041971c8a3257103c54a5be88ced6502fdf818b29336d1
   - path: pipeline/track1_spend_guard.sh
-    license: proprietary — private evaluation
+    license: MIT — see LICENSE; patent rights reserved — see NOTICE
     sha256: 7a33785f6baf78c2a34c984bed4bd0232979d4a71c17a369ec45f57d59b5125b
   - path: pipeline/track1_stub_episodes.py
-    license: proprietary — private evaluation
+    license: MIT — see LICENSE; patent rights reserved — see NOTICE
     sha256: 2dfd08511081a0f06e9e6306371b75b1fdda2e49be80db3eb3b11f79bd8d1a68
   - path: pipeline/track1_vast_bootstrap.sh
-    license: proprietary — private evaluation
+    license: MIT — see LICENSE; patent rights reserved — see NOTICE
     sha256: 92963cbdc17ccda2d13b0faafa4b732bd601f5833ee280b17083ed03409c143e
   - path: pipeline/track2_donor_eval.py
-    license: proprietary — private evaluation
+    license: MIT — see LICENSE; patent rights reserved — see NOTICE
     sha256: a84ecbec84b37ea38fb4cb511524ff619eecbbd60b18900836d6af92e578a338
   - path: pipeline/track2_floor_submission.py
-    license: proprietary — private evaluation
+    license: MIT — see LICENSE; patent rights reserved — see NOTICE
     sha256: ef9546ffa97c6fb43707149082c85cb633e99621313e1097633d0d25a1790a1e
   - path: pipeline/track2_geom.py
-    license: proprietary — private evaluation
+    license: MIT — see LICENSE; patent rights reserved — see NOTICE
     sha256: 2536188ebfe315d822cc00990281501001256abacf040f6a17da495a43be783a
   - path: pipeline/track2_policy_submission.py
-    license: proprietary — private evaluation
+    license: MIT — see LICENSE; patent rights reserved — see NOTICE
     sha256: 08f4a3043628573b73c5ab96c9bb73cade03fe4e960b6bc4d8d9a6d8cbc07995
   - path: pipeline/track2_retarget_stage.py
-    license: proprietary — private evaluation
+    license: MIT — see LICENSE; patent rights reserved — see NOTICE
     sha256: 75abf724c80c51bb170f2814118be845db97da7c8458e07458a8b05d1d7a211c
   - path: pipeline/track2_roster_retarget_t2.sh
-    license: proprietary — private evaluation
+    license: MIT — see LICENSE; patent rights reserved — see NOTICE
     sha256: e2329da71d85957d03bcb8e130bf0b1491667fb0baca120f1f5a97d42269c37d
   - path: pipeline/track2_to_soma_npz.py
-    license: proprietary — private evaluation
+    license: MIT — see LICENSE; patent rights reserved — see NOTICE
     sha256: fd71e04427787aaedf3833d6617dbcbbe5a9a8219c82247d6945c36910293b52
   - path: pipeline/utils3d_numpy_compat.py
     license: vendored-utils3d-3913c65-see-file-header
     sha256: c0d721513eb27fcac36d49501c58d37b0fe5c52aac9f4b67d86749aa869d64cf
   - path: pipeline/vertex/Dockerfile
-    license: proprietary — private evaluation
+    license: MIT — see LICENSE; patent rights reserved — see NOTICE
     sha256: cca00176871b6dceabf6ce51bd9f3dfc769e25f3510db82e7a9d4bf98d94ea05
   - path: pipeline/vertex/build.sh
-    license: proprietary — private evaluation
+    license: MIT — see LICENSE; patent rights reserved — see NOTICE
     sha256: 40d9be0096a185a810bfdf4013232ed8797acb889122244c8cc423a0fef6ced3
   - path: pipeline/vertex/customjob_t4_template.yaml
-    license: proprietary — private evaluation
+    license: MIT — see LICENSE; patent rights reserved — see NOTICE
     sha256: 145328f1b77c773ac88a26af1020806e8307b1105756c0e2f52137743eac2a70
   - path: pipeline/vertex/customjob_template.yaml
-    license: proprietary — private evaluation
+    license: MIT — see LICENSE; patent rights reserved — see NOTICE
     sha256: 01027bc534ea9f05312dcf90a93375b77791dce28992de604682a167b45085d7
   - path: pipeline/vertex/drip_feed.py
-    license: proprietary — private evaluation
+    license: MIT — see LICENSE; patent rights reserved — see NOTICE
     sha256: af8622e126a8ebcf7ce18c8d760afc2a637b7143412973d092ac79b26b819847
   - path: pipeline/vertex/entrypoint.sh
-    license: proprietary — private evaluation
+    license: MIT — see LICENSE; patent rights reserved — see NOTICE
     sha256: 14c455b9b5580e52fa213ed3bd83ff81610d5217e6075e765f925da3c692c909
   - path: pipeline/vertex/submit_jobs.py
-    license: proprietary — private evaluation
+    license: MIT — see LICENSE; patent rights reserved — see NOTICE
     sha256: 94112385562b7e190f1a7a1ea528f4763603a8ad3ee928af6c92f1281941024c
   - path: pipeline/vertex/sweep_stale_locks.sh
-    license: proprietary — private evaluation
+    license: MIT — see LICENSE; patent rights reserved — see NOTICE
     sha256: 679c5287720bebd94eda3f154d18b3ba8c4a18eebb25ca91b816c1aed43f0f49
   - path: receipts/20261028/T3_MESH_CANARY_20261024.md
-    license: proprietary — private evaluation
+    license: MIT — see LICENSE; patent rights reserved — see NOTICE
     sha256: 0dc55e996b197733bd5e256b50583a6aa77728b73fcbb5dbb8e1e94d5468703b
   - path: receipts/20261028/council_t3_sharpa_smoke_20261028.md
-    license: proprietary — private evaluation
+    license: MIT — see LICENSE; patent rights reserved — see NOTICE
     sha256: 4be41e6dfde3578ca8b70c2ac649eda28e70b39b412d22afab7c309ed8ca6d10
   - path: receipts/20261028/t3_ep35_e2e_20261028.md
-    license: proprietary — private evaluation
+    license: MIT — see LICENSE; patent rights reserved — see NOTICE
     sha256: 4ef298604a4fd2bce06025d719d9a5385de0654912c8100143a9fd03f3729b8b
   - path: receipts/20261028/t3_ep6_cpu_frame_audit_20261027.json
-    license: proprietary — private evaluation
+    license: MIT — see LICENSE; patent rights reserved — see NOTICE
     sha256: 5b6f15a79533b1e7c6acf44a2c23c43f07f3ccc06e309dddd8036157aa25b4b9
   - path: receipts/20261031/audit_scorecard.json
-    license: proprietary — private evaluation
+    license: MIT — see LICENSE; patent rights reserved — see NOTICE
     sha256: 07acc26c0c3947f5df96655d1a41e50d34bf42eda1d193c2e386635f76af4d53
   - path: receipts/20261031/ep18_variant_summary.json
-    license: proprietary — private evaluation
+    license: MIT — see LICENSE; patent rights reserved — see NOTICE
     sha256: d88afccc1ecccf889923a24c6d312f2707144530354652dc79d008f25b8625f7
   - path: receipts/20261031/review_index.json
-    license: proprietary — private evaluation
+    license: MIT — see LICENSE; patent rights reserved — see NOTICE
     sha256: d38190bf271a9046cd9f93def74f839da9d9d3df6f6c9a67fbb25a854a6b601f
   - path: receipts/20261031/tier2_evidence_summary.json
-    license: proprietary — private evaluation
+    license: MIT — see LICENSE; patent rights reserved — see NOTICE
     sha256: af6bfbc658a799c86c14d3f97b5fc118336b1379ee2ebf9cbb7f85370d354749
   - path: receipts/README.md
-    license: proprietary — private evaluation
+    license: MIT — see LICENSE; patent rights reserved — see NOTICE
     sha256: 68eeefeceedb5513c4bdcc0e844badf5542b1a2ddfbb7f1d45dfe20f187f72a1
   - path: reproduce.sh
-    license: proprietary — private evaluation
+    license: MIT — see LICENSE; patent rights reserved — see NOTICE
     sha256: 9c158f2628fb87c46a2fdcc35d9f9cbe5ec5ae6ddc3110c58c4e64a4d266b12e
   - path: requirements.txt
-    license: proprietary — private evaluation
+    license: MIT — see LICENSE; patent rights reserved — see NOTICE
     sha256: e05d4607f50528e51046018d3d5f9fd62d0101f0484369ec36acd9c49b72169e
   - path: tests/test_20261031_receipts.py
-    license: proprietary — private evaluation
+    license: MIT — see LICENSE; patent rights reserved — see NOTICE
     sha256: 5410c4ec1022eb2cba8b6f244352cf2812e89da2e58097f6b841b90f61df66c8
   - path: tests/test_track2_policy_submission_guard.py
-    license: proprietary — private evaluation
+    license: MIT — see LICENSE; patent rights reserved — see NOTICE
     sha256: a9e30d7abadd485759bc9ab63a8e8ddbcb0041b5042c9d91aad63aeca6e95137
   - path: tools/generate_release_manifest.py
-    license: proprietary — private evaluation
-    sha256: 689097412d0fcce22a31c0653733b7727ac3313cac87cf409eb66bae869ad85f
+    license: MIT — see LICENSE; patent rights reserved — see NOTICE
+    sha256: 92290742cf91c6dc5e439189adf6ddeff3eb7fdfaa7f6290a8af3003c1cef6d9
 models:
   - name: nvidia/cari4d_commercial
     source: huggingface gated — fetched by consumer; pin in pins.yaml

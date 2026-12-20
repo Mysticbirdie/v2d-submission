@@ -1,5 +1,15 @@
 # V2D Technical Report — Draft Skeleton
 
+> **Release note (2026-12-19):** this report is published as a historical
+> evidence artifact, frozen as written during the campaign. The "private
+> draft" status and release gates described below record the pre-release
+> state. Since then: the enabling filings cited below remain in force
+> (USPTO provisionals 64/078,750 and 64/191,372), the secrets scan and
+> leak gate were executed for public release, the license decision is
+> resolved (MIT + patent-reservation `NOTICE` at repo root), and the
+> repository is now public. References to "private" access inside the
+> text are the as-written state, preserved unchanged by design.
+
 **Working title**: *A Declared-Edge Substrate for Queryable Video Pipelines:
 Stella on the V2D Challenge Corpus*
 

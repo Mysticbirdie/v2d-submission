@@ -4,7 +4,13 @@ Provenance and lane-classification record for all V2D Challenge submission CSVs
 that stamp commits in this repository (`code_commit_url`) and record packer
 source hashes (`packer_script_sha256`).
 
-Both repositories remain **PRIVATE**; NVIDIA is granted collaborator access.
+This repository (`v2d-submission`) is now **public** as an audit-evidence
+artifact. `Mysticbirdie/Birdhouse` remains private; `code_commit_url` links
+stamped to Birdhouse commits will not resolve for the public, but every
+stamped hash is recorded below and the packer scripts are byte-identical
+copies committed here (see the sha256 table), so the provenance chain is
+verifiable from this repository alone. NVIDIA was granted collaborator access
+during the campaign.
 
 ## Stamped commits
 

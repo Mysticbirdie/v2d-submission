@@ -3,7 +3,7 @@
 </p>
 
 <p align="center"><b>NVIDIA Video-to-Robot Challenge — producing code and audit evidence</b><br>
-Private organizer-verification repository · not a public release</p>
+Public audit-evidence release · producing code, receipts, and reproduction chain</p>
 
 ---
 
@@ -191,6 +191,12 @@ python3 -m unittest tests/test_track2_policy_submission_guard.py
 python3 tools/generate_release_manifest.py
 ```
 
+The receipt tests and manifest check need only the standard library. The
+guard test imports the retired emitter, whose module-level imports are
+`numpy`, `pandas`, and `pyarrow` — `pip install numpy pandas pyarrow`
+first, or the test fails at import time rather than at the RETIRED guard
+it is asserting.
+
 Do not replace an entry, upload a package, alter a tier label, or stamp a
 new code-commit URL onto an old artifact without an independently verified
 replacement.
@@ -210,15 +216,22 @@ episodes from video is the separate chain documented in
 
 ## License
 
-**Current access and release intent.** This repository is provided
-privately for organizer evaluation and verification; it is not yet a
-public release. If required for Innovation Award eligibility, we are
-prepared to release the applicable original submission code under
-Apache License 2.0. The required release scope will be confirmed with
-the organizers, including whether it encompasses the separately
-supplied Stella evaluator or additional implementation components.
+**Original campaign code and documentation in this repository are
+released under the MIT License** (see `LICENSE`), with one express
+reservation: **no patent license is granted** — U.S. provisional patent
+applications 64/078,750 and 64/191,372 are pending (see `NOTICE`). This
+repository contains the producing pipeline and curated audit evidence
+only: no AirTrek application code, no patent documents, and no Stella
+substrate internals are present (the `OSS_BOUNDARY` scope statement in
+`PROVENANCE.md`). The separately prepared Stella evaluator is not part
+of this release.
 Third-party components are
 consumed at run time only (fetched by the operator/evaluator, never
 redistributed here); their terms are listed in `THIRD_PARTY_NOTICES.md`
 and remain with their owners. Organizer-distributed challenge data and
 the evaluation kit are governed by the competition rules.
+This repository was prepared privately for organizer verification
+during the challenge and made public after the campaign as a durable,
+timestamped audit artifact. Dated documents inside `docs/` are
+historical evidence frozen at their dates — including frank internal
+audit rulings — and are preserved unchanged by design.

@@ -43,7 +43,7 @@ def render(paths: list[str], root: Path) -> str:
         "release:",
         "  repo: v2d-submission",
         "  team: Ajoru",
-        "  status: private — organizer verification access only",
+        "  status: public audit-evidence release — MIT + patent-reservation NOTICE",
         "",
         "# Documented leak-gate allowances (each must be justified here):",
         "allowances:",
@@ -64,7 +64,7 @@ def render(paths: list[str], root: Path) -> str:
         if not path.is_file():
             raise FileNotFoundError(rel)
         license_tag = LICENSE_OVERRIDES.get(
-            rel, "proprietary — private evaluation"
+            rel, "MIT — see LICENSE; patent rights reserved — see NOTICE"
         )
         lines.extend(
             (
