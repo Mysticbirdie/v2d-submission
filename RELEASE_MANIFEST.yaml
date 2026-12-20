@@ -110,6 +110,9 @@ files:
   - path: docs/TECHNICAL_REPORT_2PAGE.pdf
     license: MIT — see LICENSE; patent rights reserved — see NOTICE
     sha256: 01082afaf29f1e34933fc9ad24e1cab60ccaae6449afb0279cadd9bc009fb907
+  - path: docs/V3_CONTAINER_RECEIPT.md
+    license: MIT — see LICENSE; patent rights reserved — see NOTICE
+    sha256: 15cad7dd32f47deaa65b015018c8b032b7f3592e806b414d2d6ab67e3227d8d1
   - path: docs/artifact_scan_20261104.py
     license: MIT — see LICENSE; patent rights reserved — see NOTICE
     sha256: 5737014107425c91cf9abc2269578d014186d39e6556d3247b083a38d1d30cb2
